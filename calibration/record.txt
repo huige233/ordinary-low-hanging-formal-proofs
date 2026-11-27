@@ -1,0 +1,14 @@
+All 26 tabulated extinction coefficients agree with https://omlc.org/spectra/hemoglobin/summary.html
+Clean subsets with matching rational lower and upper certificates: 7800
+6 channels | 1716 designs | C=150192500000/331919959 | ties=1 | first=[540, 548, 556, 576, 580, 584]
+7 channels | 1716 designs | C=33280000000/143657073 | ties=1 | first=[552, 556, 564, 576, 580, 584, 588]
+8 channels | 1287 designs | C=121540000000/541841617 | ties=18 | first=[540, 544, 548, 564, 576, 580, 584, 588]
+9 channels | 715 designs | C=121540000000/541841617 | ties=34 | first=[540, 544, 548, 552, 564, 576, 580, 584, 588]
+10 channels | 286 designs | C=121540000000/541841617 | ties=35 | first=[540, 544, 548, 552, 556, 564, 576, 580, 584, 588]
+11 channels | 78 designs | C=121540000000/541841617 | ties=21 | first=[540, 544, 548, 552, 556, 560, 564, 576, 580, 584, 588]
+12 channels | 13 designs | C=121540000000/541841617 | ties=7 | first=[540, 544, 548, 552, 556, 560, 564, 568, 576, 580, 584, 588]
+13 channels | 1 designs | C=121540000000/541841617 | ties=1 | first=[540, 544, 548, 552, 556, 560, 564, 568, 572, 576, 580, 584, 588]
+7-channel displayed design: target above reported bound UNSAT; equality SAT
+8-channel displayed design: target above reported bound UNSAT; equality SAT
+13-channel displayed design: target above reported bound UNSAT; equality SAT
+First budget equal to all 13: 8; error at 0.001 absorbance = 121540000/541841617 micromolar (0.22430909)

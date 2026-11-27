@@ -1,0 +1,39 @@
+four-read kinetics | z3-solver 4.15.4.0
+UNSAT  positive channels give strictly decreasing positive drops
+UNSAT  rank defect equals product of drop weights and squared rate separation
+UNSAT  reciprocal noise radius splits into two positive fast-retention terms
+UNSAT  both reciprocal-radius terms strictly rise as the fast channel approaches the slow one
+UNSAT  physical minimum over every fast rate at least twice the slow rate occurs at the lower bound
+UNSAT  corrected first drop positive and fitted ratio interior
+UNSAT  alternating correction turns the three drops into a geometric progression
+UNSAT  offset certificate for positive two-channel profiles
+UNSAT  alternating fit extrapolates to the specified baseline numerator
+UNSAT  strict improvement would force two incompatible crossings of geometric drops
+UNSAT  a strictly smaller uniform error requires alternating strict drop comparisons
+UNSAT  overlap implies coordinate distance at most twice the error bound
+UNSAT  coordinate midpoint realizes half the maximum discrepancy
+UNSAT  rate ratio two reduces the normalized noise radius to a rational function
+UNSAT  endpoint p=1/4 minimizes the radius when the fast coefficient is larger
+UNSAT  endpoint p=3/4 minimizes the radius when the slow coefficient is larger
+UNSAT  endpoint reciprocal forms and crossover agree
+UNSAT  three-quarters endpoint attains its bound
+UNSAT  quarter branch derivative factors exactly
+UNSAT  three-quarters branch derivative factors exactly
+UNSAT  active quarter branch is strictly decreasing
+UNSAT  peak polynomial strictly decreases on the retention interval
+UNSAT  three-quarters branch covers the low-retention side of the peak
+UNSAT  competing corners use different mixture fractions in the crossing bracket
+UNSAT  corner equality reduces to the polynomial without extraneous positive factors
+UNSAT  explicit degree-nine polynomial agrees with the corner factor
+UNSAT  every larger design loses already at the slow-rate endpoint
+UNSAT  every smaller design loses already at the fast-rate endpoint
+UNSAT  all allowed rates at optimum reach the required lower bound for p=1/4
+UNSAT  all allowed rates at optimum reach the required lower bound for p=3/4
+ROOT   unique interior degree-nine optimum in (0.48972796, 0.48972797)
+ROOT   unique single-retention peak in (0.36018, 0.36019)
+EXACT  two unlike corners attain identical noise radius in (0.00097925269, 0.00097925271)
+UNSAT  calibration has no fit at strict radius 2/125
+SAT    calibration fit attains the closed radius 2/125
+UNSAT  calibration noise boxes disjoint for strict radius 1/125
+SAT    calibration noise boxes meet at closed radius 1/125
+TOTAL  32 UNSAT, 2 SAT, two exact univariate root isolations
