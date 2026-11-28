@@ -1,0 +1,102 @@
+PASS source check: 5 Lean sources
+$ lean --version
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+exit 0
+$ lake --version
+Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+exit 0
+$ lake build Frontiers.FieldTheory
+✔ [2/2] Built Frontiers.FieldTheory (293s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build Frontiers.StatMech
+✔ [2/2] Built Frontiers.StatMech (22s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build Frontiers.Quantum
+✔ [2/2] Built Frontiers.Quantum (4.1s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build Frontiers.PulseComb
+✔ [2/2] Built Frontiers.PulseComb (3.2s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build
+✔ [6/7] Built Frontiers (1.6s)
+Build completed successfully (7 jobs).
+exit 0
+$ lake env lean -DwarningAsError=true Audit.lean
+PulseComb.balanced_length: [propext, Classical.choice, Quot.sound]
+PulseComb.moments_append: [propext, Classical.choice, Quot.sound]
+PulseComb.clock_second_of_balanced: [propext]
+PulseComb.length_spectrum: [propext, Classical.choice, Quot.sound]
+PulseComb.three_channel_optimum: [propext, Classical.choice, Quot.sound]
+PulseComb.three_channel_census: [propext, Classical.choice, Quot.sound]
+PulseComb.row_phase_moments: [propext, Classical.choice, Quot.sound]
+PulseComb.refocuses_iff_moments: [propext, Classical.choice, Quot.sound]
+PulseComb.refocusing_lengths: [propext, Classical.choice, Quot.sound]
+PulseComb.eight_round_optimum: [propext, Classical.choice, Quot.sound]
+PulseComb.eight_round_attainment: [propext]
+PulseComb.clock_sequence_pulses: [propext, Classical.choice, Quot.sound]
+PulseComb.eight_round_sequence_optimum: [propext, Classical.choice, Quot.sound]
+PulseComb: 13 public theorem declarations checked
+Frontiers.FieldTheory.twin_trace: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.twin_floquet: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.anchored_difference: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.boundary_separates: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.gap_formula: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.weak_contrast_bound: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.weak_contrast_equality: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.strong_contrast_bound: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.strong_contrast_equality: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.strong_contrast_attainment: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.twins_inequivalent: [propext, Quot.sound]
+Frontiers.FieldTheory.short_probe_separates: [propext, Quot.sound]
+Frontiers.FieldTheory.period_twelve_classification: [propext, Quot.sound]
+Frontiers.FieldTheory: 13 public theorem declarations checked
+Frontiers.StatMech.probes_agree_of_same_polynomial: [propext, Quot.sound]
+Frontiers.StatMech.listed_of_agreement: [propext, Quot.sound]
+Frontiers.StatMech.square_witness_patterns: [propext]
+Frontiers.StatMech.square_witness_full_polynomial: [propext]
+Frontiers.StatMech.square_witness_local_response: [propext]
+Frontiers.StatMech.two_by_two_isotropic: [propext]
+Frontiers.StatMech.three_by_two_isotropic: [propext]
+Frontiers.StatMech.two_by_two_anisotropic: [propext]
+Frontiers.StatMech.three_by_two_anisotropic: [propext]
+Frontiers.StatMech.four_by_two_anisotropic: [propext]
+Frontiers.StatMech.orbit_counts: [propext]
+Frontiers.StatMech.square_three_probes: [propext]
+Frontiers.StatMech.square_witness_same_polynomial: [propext, Quot.sound]
+Frontiers.StatMech.square_anisotropic_classification: [propext, Quot.sound]
+Frontiers.StatMech.rectangle_reconstruction: [propext, Quot.sound]
+Frontiers.StatMech.SamePolynomial.symm: [propext]
+Frontiers.StatMech.square_response_reconstruction: [propext, Quot.sound]
+Frontiers.StatMech: 17 public theorem declarations checked
+Frontiers.Quantum.entry_symmetric: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.center_entry: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.edge_entry: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.center_edge_zero: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.adjacent_edges_zero: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.cycle_expansion: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.singular_norm_product: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.center_compensation: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.cycle_edge_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.cycle_half_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.rank_two_singular: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.rank_two_edge_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.rank_two_half_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.half_gap_sharp: [propext]
+Frontiers.Quantum.no_total_norm_gap: [propext]
+Frontiers.Quantum.entry_parameters: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.distance_symmetric: [propext, Quot.sound]
+Frontiers.Quantum.geometric_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.balanced_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.balanced_attainment: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.frustrated_attainment: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.sign_parity: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.geometric_parameter: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.even_code_optimum: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.odd_code_optimum: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum: 25 public theorem declarations checked
+PASS: 68 public theorem declarations across 4 studies
+exit 0
