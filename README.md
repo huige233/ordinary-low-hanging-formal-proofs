@@ -1,8 +1,10 @@
 # 一般低垂的形式化证明
 
-[English](README.en.md) · [物理文件夹](物理/README.md) · [新课题中文论文](物理/paper/paper-zh.pdf) · [English manuscript](物理/paper/paper-en.pdf)
+[English](README.en.md) · [物理分区](物理/README.md) · [化学分区](化学/README.md) · [物理中文论文](物理/paper/paper-zh.pdf) · [Physics manuscript](物理/paper/paper-en.pdf)
 
 本次的第 1、2、4 题分别研究树的四色重构、Steiner 三元系的不可排序性和带反转词公式的避免指数。每题的数学结论、Lean 定理及可重跑的计算收录在 [物理](物理/README.md)。
+
+化学分区收录三个实验设计问题：四次读数的最优采样间隔、一个波长失真时的浓度估计，以及可能丢样时的淬停排程。每题均可单独复现。[化学论文](化学/paper/paper-zh.pdf) · [逐题复现](化学/REPRODUCE.md) · [Opus 5.5 审阅与验证日志](化学/review/README.md)
 
 ## 此前的三个课题
 

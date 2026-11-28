@@ -1,8 +1,9 @@
 # 复现与证书范围 · Reproduction
 
-需要 Python 3.10 或更新版本、`z3-solver==4.15.4.0` 和 Lean 4.28.0。Lean 仅使用自带的 `Std`。从仓库根运行，若使用 elan，`lean/lean-toolchain` 会选择固定版本。首次安装工具链和 Python 包需要联网。[Lean 安装](https://lean-lang.org/install/)
+需要 Python 3.10 或更新版本、`z3-solver==4.15.4.0` 和 Lean 4.28.0。Lean 仅使用自带的 `Std`。从仓库根目录进入 `化学/` 后运行本页命令。使用 elan 时，验证脚本会在固定了工具链的 `lean/` 中启动 Lean。首次安装工具链和 Python 包需要联网。[Lean 安装](https://lean-lang.org/install/)
 
 ```sh
+cd 化学
 python -m pip install -r requirements.txt
 python scripts/verify.py all
 ```

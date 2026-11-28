@@ -1,0 +1,34 @@
+== Consecutive reaction and quench allocation ==
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+'ProcessCover.row_budget' depends on axioms: [propext, Quot.sound]
+'ProcessCover.packing_budget' depends on axioms: [propext, Quot.sound]
+'ProcessCover.replication_demand' depends on axioms: [propext, Quot.sound]
+'ProcessCover.insufficient_aliquots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProcessCover.narrow_interval_misses_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProcessCover.strict_target_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProcessCover.grid_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProcessCover.yield_superlevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProcessCover.cubic_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+UNSAT  worst-loss quadratic superlevel interval
+UNSAT  single-clock peak cap
+UNSAT  equal endpoint yields iff cubic for S=3
+SAT    existence of the physical cubic root
+UNSAT  uniqueness of the physical cubic root
+UNSAT  rational isolation of the physical cubic root
+UNSAT  rational isolation of the minimax yield
+UNSAT  seven-aliquot optimum falls below the 22 percent specification
+UNSAT  design clock [1,2] stays in scaled exposure [1,3]
+UNSAT  design clock [2,4] stays in scaled exposure [1,3]
+UNSAT  design clock [4,8] stays in scaled exposure [1,3]
+UNSAT  strictly narrower protected band cannot contain two witness speeds
+UNSAT  singleton rate cannot be protected beyond timer width
+UNSAT  6 aliquots can give two copies to each of four distinct witnesses
+UNSAT  7 aliquots can give two copies to each of four distinct witnesses
+SAT    8 aliquots can give two copies to each of four distinct witnesses
+UNSAT  eight-aliquot rational design covers an entire normalized cell
+EXACT  x=2/5, degree 17/18 Taylor bounds give B > 11/50
+EXACT  x=27/25, degree 17/18 Taylor bounds give B > 11/50
+EXACT  (9/5)^4 = 6561/625 > 8
+DESIGN N=6 and N=7 both give 0.216756571951, with two samples at each of three times
+Z3 17 queries: 15 UNSAT, 2 SAT
+Verification passed.

@@ -1,6 +1,6 @@
 # 化学实验设计的三个最坏情形界
 
-[English](README.en.md) · [中文研究稿](paper/paper-zh.pdf) · [English paper](paper/paper-en.pdf) · [逐题复现](REPRODUCE.md) · [研究先例](records/research.md)
+[English](README.en.md) · [中文研究稿](paper/paper-zh.pdf) · [English paper](paper/paper-en.pdf) · [逐题复现](REPRODUCE.md) · [Opus 5.5 审阅与验证日志](review/README.md) · [研究先例](records/research.md)
 
 四次动力学读数何时采、光谱仪保留哪些波长、一批中间体用多少份样品才能留住？三个课题都给出可执行的设计，并证明在写明的条件下，任何其他允许的方案都无法提高最坏保证。
 

@@ -1,6 +1,6 @@
 # Sharp worst-case bounds for three chemical measurement designs
 
-[中文](README.md) · [English paper](paper/paper-en.pdf) · [中文研究稿](paper/paper-zh.pdf) · [Reproduction](REPRODUCE.md) · [Prior work](records/research.md)
+[中文](README.md) · [English paper](paper/paper-en.pdf) · [中文研究稿](paper/paper-zh.pdf) · [Reproduction](REPRODUCE.md) · [Opus 5.5 review and verification logs](review/README.md) · [Prior work](records/research.md)
 
 Three experimental decisions admit both an attainable design and a matching impossibility bound under stated instrument and kinetic assumptions.
 
