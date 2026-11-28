@@ -4,6 +4,8 @@
 
 本次的第 1、2、4 题分别研究树的四色重构、Steiner 三元系的不可排序性和带反转词公式的避免指数。每题的数学结论、Lean 定理及可重跑的计算收录在 [物理](物理/README.md)。
 
+数学物理分区收录多相时钟、周期 Schrödinger 层堆、Ising 挫折和 Werner 支撑四题，以及三项后续研究。每项均可查阅 Lean 证明与独立计算。[七项研究](物理/05-mathematical-physics/README.md) · [首创性核查](物理/05-mathematical-physics/records/priority-zh.md)
+
 ## 此前的三个课题
 
 ### 图幂最优着色、等和分拆与四生成元数值半群

@@ -1,0 +1,19 @@
+Python 3.11.9
+$ python -X utf8 -B scripts/verify.py
+PASS pulse | q=1..4, 48 short lengths | eight-round counts [2, 10, 56, 370] | two 5-switch optima each | q=3 switches at 3,9,12,15,21
+field | probe (3,4), lengths 0..12: 8191 words; 224 length-12 bracelets, one ambiguous pair
+field | 156 closed-chain Hamiltonian determinants, periodic and antiperiodic
+field | 168 exact open-chain responses; sharp gaps 4 at (t,h)=(0,1) and 45 at (t,h)=(+/-1/2,3/2)
+Ising 2x2 faces: 6 orbits, 512 spin states/orbit, bivariate collisions []
+  isotropic collisions []
+Ising 3x2 faces: 24 orbits, 4096 spin states/orbit, bivariate collisions []
+  isotropic collisions [(30, 45)]
+Ising 4x2 faces: 76 orbits, 32768 spin states/orbit, bivariate collisions []
+Ising 3x3 faces: 102 orbits, 65536 spin states/orbit, bivariate collisions [(94, 118)]
+  oriented joint spectra agree for 94 and 118; bond-flip powers [32, 64]
+Werner: 192 exact partial-trace checks across four codes
+Werner: distances=(1, 1, 1), Q=3, edge_energy=6, Q/E=1/2
+Werner: distances=(2, 2, 2), Q=24, edge_energy=24, Q/E=1
+Werner: distances=(1, 4, 4), Q=21, edge_energy=24, Q/E=7/8
+Werner: distances=(1, 1, 1), Q=0, edge_energy=0, Q/E=undefined
+exit 0

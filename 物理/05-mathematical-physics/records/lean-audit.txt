@@ -1,0 +1,189 @@
+PASS source check: 11 Lean sources
+$ lean --version
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+exit 0
+$ lake --version
+Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+exit 0
+$ lake build Frontiers.FieldTheory
+✔ [2/2] Built Frontiers.FieldTheory (301s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build Frontiers.StatMech
+✔ [2/2] Built Frontiers.StatMech (25s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build Frontiers.Quantum
+✔ [2/2] Built Frontiers.Quantum (7.4s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build Frontiers.PulseComb
+✔ [2/2] Built Frontiers.PulseComb (3.9s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build Frontiers.CubicClock
+✔ [3/3] Built Frontiers.CubicClock (23s)
+Build completed successfully (3 jobs).
+exit 0
+$ lake build Frontiers.CubicSwitchBound
+✔ [4/4] Built Frontiers.CubicSwitchBound (8.3s)
+Build completed successfully (4 jobs).
+exit 0
+$ lake build Frontiers.IsingStrip
+✔ [2/2] Built Frontiers.IsingStrip (8.9s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build Frontiers.StripResponse
+✔ [3/3] Built Frontiers.StripResponse (2.2s)
+Build completed successfully (3 jobs).
+exit 0
+$ lake build Frontiers.SevenThreshold
+✔ [2/2] Built Frontiers.SevenThreshold (3.6s)
+Build completed successfully (2 jobs).
+exit 0
+$ lake build Frontiers.WernerSeven
+✔ [4/4] Built Frontiers.WernerSeven (5.3s)
+Build completed successfully (4 jobs).
+exit 0
+$ lake build
+✔ [12/13] Built Frontiers (1.7s)
+Build completed successfully (13 jobs).
+exit 0
+$ lake env lean -DwarningAsError=true Audit.lean
+PulseComb.balanced_length: [propext, Classical.choice, Quot.sound]
+PulseComb.moments_append: [propext, Classical.choice, Quot.sound]
+PulseComb.clock_second_of_balanced: [propext]
+PulseComb.length_spectrum: [propext, Classical.choice, Quot.sound]
+PulseComb.three_channel_optimum: [propext, Classical.choice, Quot.sound]
+PulseComb.three_channel_census: [propext, Classical.choice, Quot.sound]
+PulseComb.row_phase_moments: [propext, Classical.choice, Quot.sound]
+PulseComb.refocuses_iff_moments: [propext, Classical.choice, Quot.sound]
+PulseComb.refocusing_lengths: [propext, Classical.choice, Quot.sound]
+PulseComb.eight_round_optimum: [propext, Classical.choice, Quot.sound]
+PulseComb.eight_round_attainment: [propext]
+PulseComb.clock_sequence_pulses: [propext, Classical.choice, Quot.sound]
+PulseComb.eight_round_sequence_optimum: [propext, Classical.choice, Quot.sound]
+PulseComb: 13 public theorem declarations checked
+Frontiers.FieldTheory.twin_trace: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.twin_floquet: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.anchored_difference: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.boundary_separates: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.gap_formula: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.weak_contrast_bound: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.weak_contrast_equality: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.strong_contrast_bound: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.strong_contrast_equality: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.strong_contrast_attainment: [propext, Classical.choice, Quot.sound]
+Frontiers.FieldTheory.twins_inequivalent: [propext, Quot.sound]
+Frontiers.FieldTheory.short_probe_separates: [propext, Quot.sound]
+Frontiers.FieldTheory.period_twelve_classification: [propext, Quot.sound]
+Frontiers.FieldTheory: 13 public theorem declarations checked
+Frontiers.StatMech.probes_agree_of_same_polynomial: [propext, Quot.sound]
+Frontiers.StatMech.listed_of_agreement: [propext, Quot.sound]
+Frontiers.StatMech.square_witness_patterns: [propext]
+Frontiers.StatMech.square_witness_full_polynomial: [propext]
+Frontiers.StatMech.square_witness_local_response: [propext]
+Frontiers.StatMech.two_by_two_isotropic: [propext]
+Frontiers.StatMech.three_by_two_isotropic: [propext]
+Frontiers.StatMech.two_by_two_anisotropic: [propext]
+Frontiers.StatMech.three_by_two_anisotropic: [propext]
+Frontiers.StatMech.four_by_two_anisotropic: [propext]
+Frontiers.StatMech.orbit_counts: [propext]
+Frontiers.StatMech.square_three_probes: [propext]
+Frontiers.StatMech.square_witness_same_polynomial: [propext, Quot.sound]
+Frontiers.StatMech.square_anisotropic_classification: [propext, Quot.sound]
+Frontiers.StatMech.rectangle_reconstruction: [propext, Quot.sound]
+Frontiers.StatMech.SamePolynomial.symm: [propext]
+Frontiers.StatMech.square_response_reconstruction: [propext, Quot.sound]
+Frontiers.StatMech: 17 public theorem declarations checked
+Frontiers.Quantum.entry_symmetric: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.center_entry: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.edge_entry: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.center_edge_zero: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.adjacent_edges_zero: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.cycle_expansion: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.singular_norm_product: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.center_compensation: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.cycle_edge_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.cycle_half_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.rank_two_singular: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.rank_two_edge_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.rank_two_half_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.half_gap_sharp: [propext]
+Frontiers.Quantum.no_total_norm_gap: [propext]
+Frontiers.Quantum.entry_parameters: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.distance_symmetric: [propext, Quot.sound]
+Frontiers.Quantum.geometric_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.balanced_gap: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.balanced_attainment: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.frustrated_attainment: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.sign_parity: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.geometric_parameter: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.even_code_optimum: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum.odd_code_optimum: [propext, Classical.choice, Quot.sound]
+Frontiers.Quantum: 25 public theorem declarations checked
+Frontiers.CubicClock.row_cube_moments: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.clock_cube_balanced: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.refocuses_iff_moments: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.rectangular_reduction: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.four_rounds_iff_balanced: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.odd_channels_obstruction: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.rectangle_spectrum: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.length_spectrum: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.shortest_length: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.four_round_switch_formula: [propext, Quot.sound]
+Frontiers.CubicClock.four_round_lower_bound: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.four_round_attainment: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.eight_round_lower_bound: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.eight_round_attainment: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.even_shortest_switches: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.single_phase_shortest_classification: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.single_phase_shortest_switches: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.three_phase_shortest_classification: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock.three_phase_shortest_switches: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicClock: 19 public theorem declarations checked
+Frontiers.CubicSwitchBound.odd_rows_refocus: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicSwitchBound.odd_rows_switches: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicSwitchBound.odd_uniform_upper_bound: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicSwitchBound.eleven_phase_switch_lower_bound: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicSwitchBound.eleven_phase_shortest_switches: [propext, Classical.choice, Quot.sound]
+Frontiers.CubicSwitchBound: 5 public theorem declarations checked
+Frontiers.IsingStrip.partition_cut: [propext, Classical.choice, Quot.sound]
+Frontiers.IsingStrip.mirror_padding_collision: [propext, Classical.choice, Quot.sound]
+Frontiers.IsingStrip.mirror_padding_inequivalent: [propext, Quot.sound]
+Frontiers.IsingStrip.square_dihedral_inequivalent: [propext]
+Frontiers.IsingStrip.padded_orbits_injective: [propext]
+Frontiers.IsingStrip.scaled_partition_physical: [propext, Classical.choice, Quot.sound]
+Frontiers.IsingStrip.boundary_residue: [propext, Quot.sound]
+Frontiers.IsingStrip.rooted_reconstruction: [propext, Classical.choice, Quot.sound]
+Frontiers.IsingStrip.eight_probes_reconstruct: [propext, Classical.choice, Quot.sound]
+Frontiers.IsingStrip.physical_eight_probes_reconstruct: [propext, Classical.choice, Quot.sound]
+Frontiers.IsingStrip.no_context_free_replacement: [propext, Classical.choice, Quot.sound]
+Frontiers.IsingStrip.some_right_probe_separates: [propext, Classical.choice, Quot.sound]
+Frontiers.IsingStrip.projective_physical_probes_reconstruct: [propext, Classical.choice, Quot.sound]
+Frontiers.IsingStrip: 13 public theorem declarations checked
+Frontiers.StripResponse.fourth_coefficient: [propext, Classical.choice, Quot.sound]
+Frontiers.StripResponse.three_bond_readings: [propext, Classical.choice, Quot.sound]
+Frontiers.StripResponse.decode_scan: [propext, Classical.choice, Quot.sound]
+Frontiers.StripResponse.labelled_response_reconstruction: [propext, Classical.choice, Quot.sound]
+Frontiers.StripResponse.face_expansion_coefficient: [propext, Classical.choice, Quot.sound]
+Frontiers.StripResponse.face_expansion_partition: [propext, Classical.choice, Quot.sound]
+Frontiers.StripResponse: 6 public theorem declarations checked
+Frontiers.SevenThreshold.balanced_certificate: [propext, Classical.choice, Quot.sound]
+Frontiers.SevenThreshold.interior_certificate: [propext, Classical.choice, Quot.sound]
+Frontiers.SevenThreshold.interior_quartic: [propext, Classical.choice, Quot.sound]
+Frontiers.SevenThreshold.interior_root_unique: [propext, Classical.choice, Quot.sound]
+Frontiers.SevenThreshold.interior_root_exists: [propext, Classical.choice, Quot.sound]
+Frontiers.SevenThreshold: 5 public theorem declarations checked
+Frontiers.WernerSeven.seven_expansion: [propext, Classical.choice, Quot.sound]
+Frontiers.WernerSeven.nullvector_compensation: [propext, Classical.choice, Quot.sound]
+Frontiers.WernerSeven.threshold_lower: [propext, Classical.choice, Quot.sound]
+Frontiers.WernerSeven.even_code_optimum: [propext, Classical.choice, Quot.sound]
+Frontiers.WernerSeven.odd_boundary_optimum: [propext, Classical.choice, Quot.sound]
+Frontiers.WernerSeven.odd_interior_optimum: [propext, Classical.choice, Quot.sound]
+Frontiers.WernerSeven.odd_code_optimum: [propext, Classical.choice, Quot.sound]
+Frontiers.WernerSeven.seven_nonnegative: [propext, Classical.choice, Quot.sound]
+Frontiers.WernerSeven.one_copy_zero: [propext, Classical.choice, Quot.sound]
+Frontiers.WernerSeven: 9 public theorem declarations checked
+PASS: 125 public theorem declarations across 10 modules
+exit 0

@@ -4,6 +4,8 @@
 
 Topics 1, 2 and 4 address the four-colour reconstruction of caterpillars, a nonsequenceable Steiner triple system, and the avoidability index of a formula with reversal. Each topic links its mathematical proof, Lean statements and reproducible computations in [物理](物理/README.en.md).
 
+The mathematical physics section covers multiphase clocks, periodic Schrödinger stacks, Ising frustration and Werner supports. It includes Lean proofs and independent computations for the four studies and three follow-ups. [Seven studies](物理/05-mathematical-physics/README.en.md) · [Prior-art review in Chinese](物理/05-mathematical-physics/records/priority-zh.md)
+
 ## Earlier results
 
 ### Rigidity of graph powers, equal-sum partitions and numerical semigroup type

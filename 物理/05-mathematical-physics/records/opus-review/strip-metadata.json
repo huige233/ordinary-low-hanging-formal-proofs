@@ -1,0 +1,17 @@
+{
+  "topic": "strip",
+  "commit": "cadb024eb13170b71b9004da2b025dae66f8208c",
+  "requested_model": "rui3/claude-opus-5-5",
+  "response_model": "rui3/claude-opus-5-5",
+  "response_id": "msg_011ChUUCSwaMqFtuKn1HC4bc",
+  "http_status": 200,
+  "finish": "completed",
+  "elapsed_seconds": 161,
+  "usage": {
+    "input_tokens": 28894,
+    "output_tokens": 16087,
+    "total_tokens": 44981
+  },
+  "wire": "responses",
+  "corpus_sha256": "342ad79ec97a19b9b985b4aad5c567aec20b9e2e11d8c37cf16e69567b36d994"
+}

@@ -1,8 +1,14 @@
-# 物理 · 第 1、2、4 题
+# 物理分区
 
-[English](README.en.md) · [中文论文 PDF](paper/paper-zh.pdf) · [English paper](paper/paper-en.pdf) · [逐题复现](REPRODUCE.md)
+[English](README.en.md)
 
-这个目录保存三个离散数学课题。下表列出可独立编译的 Lean 结论；手稿给出数学证明、相应的文献来源和仍待解决的问题。
+## 数学物理的逆问题与极值问题
+
+四项原题研究多相时钟、周期 Schrödinger 层堆、Ising 挫折和 Werner 支撑。三项后续分别给出共同三次漂移下的时钟翻转界、任意长 Ising 条带的单端反演，以及七位置 Werner 支撑的分段锐界。七项研究使用 Lean 4.28.0。[证明、论文与复现](05-mathematical-physics/README.md) · [首创性核查](05-mathematical-physics/records/priority-zh.md)
+
+## 离散数学 · 第 1、2、4 题
+
+下表列出三个课题可独立编译的 Lean 结论。手稿给出数学证明、相应的文献来源和仍待解决的问题。[中文论文 PDF](paper/paper-zh.pdf) · [English paper](paper/paper-en.pdf) · [逐题复现](REPRODUCE.md)
 
 | 课题 | 已通过 Lean 的结果 | 代码与实测记录 |
 | --- | --- | --- |
@@ -10,7 +16,7 @@
 | **2　是否存在不可排序的 27 阶 Steiner 三元系？** | 一个有 117 个块的循环三元系满足：删去任意三个点，余下 24 点都能分成八个块。因此任何排序的最后 24 点就是可分拆的真连续段。 | [构造与证书](02-steiner) · [验证记录](records/steiner.txt) |
 | **4　带反转公式 $\psi_4$ 的避免指数是多少？** | 恰为 **5**。显式构造了五字母无限避免词。四字母词中存在长 29 的避免词，每个长 30 的词都包含该公式。 | [上下界与证书](04-reversal) · [验证记录](records/reversal.txt) |
 
-## 第 1 题的证明范围
+### 第 1 题的证明范围
 
 沿四个脊点分别挂 $x,y,z,w$ 片叶，两端至少各有一片。$P(q)$ 对每个合法四色着色赋权 $q^{\text{全部顶点的颜色之和}}$，颜色编号为 $0,1,2,3$。
 
