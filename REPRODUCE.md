@@ -1,4 +1,6 @@
-# Reproducing the three results
+# Reproducing the results
+
+For caterpillar reconstruction, the 27-point Steiner triple system and reversal formula avoidance, use the [separate verification instructions for topics 1, 2 and 4](物理/REPRODUCE.md). The commands below reproduce the earlier graph, partition and semigroup results.
 
 The Lean project uses the Lean 4.11.0 standard distribution with no external packages. The numerical checks use Python 3.11 and its standard library. Run the following commands from a fresh checkout with Lean's `elan` and Python on `PATH`.
 

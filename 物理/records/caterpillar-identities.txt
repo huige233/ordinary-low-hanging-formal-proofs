@@ -1,0 +1,7 @@
+python -I -X utf8 derive.py --boundary
+Verified symbolic variance differences and positive/zero-spine coefficients at degrees 9, 10, 11.
+P(2) modulo 11 on (10, 11, 12, 6) and (9, 10, 13, 7): (5, 9)
+P(2) modulo 11 on (5, 11, 6, 32) and (7, 12, 4, 31): (4, 10)
+P(2) modulo 11 on (5, 11, 21, 32) and (22, 27, 4, 16): (4, 10)
+Exceptional family, P_a(7)-P_b(7) modulo 11 for j = 0,...,9: [1, 6, 3, 3, 4, 4, 2, 3, 1, 6]
+exit status 0

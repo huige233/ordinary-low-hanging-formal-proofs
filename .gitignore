@@ -1,4 +1,5 @@
 lean/.lake/
+.lake/
 *.olean
 *.ilean
 __pycache__/
@@ -12,3 +13,7 @@ paper/*.blg
 paper/*.log
 paper/*.out
 paper/*.synctex.gz
+物理/paper/*.aux
+物理/paper/*.log
+物理/paper/*.out
+物理/paper/*.synctex.gz

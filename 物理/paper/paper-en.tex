@@ -1,0 +1,15 @@
+\documentclass[11pt]{article}
+\input{../../paper/preamble.tex}
+\begin{document}
+\masthead{Four-color tree reconstruction, triple system orderings, and a formula with reversal}
+  {Proofs and formal verification for three problems in discrete mathematics}
+  {Research manuscript\quad 28 November 2026}
+\abstracttext{Abstract.}{Whether the ordinary four-color principal specialization distinguishes all caterpillars remains open. For trees with four spine vertices, we use special values and low coefficients to prove reconstruction in unbounded families and verify all orders through 100. We give a cyclic Steiner triple system of order 27 in which deleting any three points leaves a perfect matching, implying nonsequenceability. For the word formula with reversal $\psi_4$, we determine its avoidability index as five and the sharp forcing length over four letters as 30. Each section gives the proof, its relation to the literature and the scope of its Lean verification.}
+\input{caterpillar-en}
+\clearpage
+\input{steiner-en}
+\clearpage
+\setcounter{section}{3}
+\input{reversal-en}
+\brk\textit{Reproducibility and manuscript status.} The \href{https://github.com/huige233/ordinary-low-hanging-formal-proofs}{project repository} contains the Lean sources, independent computations and verification transcripts for each problem. This AI-assisted research manuscript has not undergone journal peer review.
+\end{document}

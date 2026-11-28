@@ -1,0 +1,59 @@
+Topic 1 | 01-caterpillars
+Lean (version 4.11.0, x86_64-w64-windows-gnu, commit ec3042d94bd1, Release)
+
+lake build
+exit status 0
+
+lake env lean -DwarningAsError=true --stdin
+FourSpine.thick_five_reconstruct {a b : FourSpine.Spine} (ha : FourSpine.thick 5 a) (hb : FourSpine.thick 5 b)
+  (same : FourSpine.ordinary a = FourSpine.ordinary b) : a = b ∨ a = FourSpine.reverse b
+'FourSpine.thick_five_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourSpine.thick_seven_reconstruct {a b : FourSpine.Spine} (ha : FourSpine.thick 7 a) (hb : FourSpine.thick 7 b)
+  (same : FourSpine.ordinary a = FourSpine.ordinary b) : a = b ∨ a = FourSpine.reverse b
+'FourSpine.thick_seven_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourSpine.Cyclotomic.imbalance_sq_of_ordinary {a b : FourSpine.Spine} (ha : FourSpine.thick 5 a)
+  (hb : FourSpine.thick 5 b) (same : FourSpine.ordinary a = FourSpine.ordinary b) :
+  FourSpine.imbalance a ^ 2 = FourSpine.imbalance b ^ 2
+'FourSpine.Cyclotomic.imbalance_sq_of_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourSpine.Cyclotomic.three_leaf_alternative {a b : FourSpine.Spine} (ha : FourSpine.thick 3 a)
+  (hb : FourSpine.thick 3 b) (same : FourSpine.ordinary a = FourSpine.ordinary b) :
+  FourSpine.imbalance a ^ 2 = FourSpine.imbalance b ^ 2 ∨
+    6 ∣ FourSpine.Cyclotomic.absoluteGap a ∧ 6 ∣ FourSpine.Cyclotomic.absoluteGap b
+'FourSpine.Cyclotomic.three_leaf_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourSpine.Moment.second_moment (a : FourSpine.Spine) :
+  9 * FourSpine.Moment.centeredSecond (FourSpine.ordinary a) (FourSpine.Moment.center a) =
+    3 ^ FourSpine.weight a *
+      (FourSpine.Moment.baseMoment (FourSpine.total a) (FourSpine.ends a) (FourSpine.imbalance a ^ 2) +
+        5 * FourSpine.Moment.residual a)
+'FourSpine.Moment.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourSpine.five_coefficients_same_side {a b : FourSpine.Spine} (ha : FourSpine.thick 8 a) (hb : FourSpine.thick 8 b)
+  (side : FourSpine.interiorHeavy a ∧ FourSpine.interiorHeavy b ∨ FourSpine.endHeavy a ∧ FourSpine.endHeavy b)
+  (e :
+    ∀ (k : ℕ), 7 ≤ k → k ≤ 11 → Polynomial.coeff (FourSpine.ordinary a) k = Polynomial.coeff (FourSpine.ordinary b) k) :
+  a = b ∨ a = FourSpine.reverse b
+'FourSpine.five_coefficients_same_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourSpine.four_spine_reconstruction {a b : FourSpine.Spine} (ha : FourSpine.thick 8 a) (hb : FourSpine.thick 8 b)
+  (sa : FourSpine.interiorHeavy a) (sb : FourSpine.interiorHeavy b) (e : FourSpine.ordinary a = FourSpine.ordinary b) :
+  a = b ∨ a = FourSpine.reverse b
+'FourSpine.four_spine_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourSpine.Thin.two_evaluations_iff (x w x' w' t : ℕ) :
+  Polynomial.eval 1 (FourSpine.ordinary (x, t, t, w)) = Polynomial.eval 1 (FourSpine.ordinary (x', t, t, w')) ∧
+      Polynomial.eval 2 (FourSpine.ordinary (x, t, t, w)) = Polynomial.eval 2 (FourSpine.ordinary (x', t, t, w')) ↔
+    x = x' ∧ w = w' ∨ x = w' ∧ w = x'
+'FourSpine.Thin.two_evaluations_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourSpine.Thin.equal_middle_reconstruct {x w x' w' t : ℕ}
+  (same : FourSpine.ordinary (x, t, t, w) = FourSpine.ordinary (x', t, t, w')) : x = x' ∧ w = w' ∨ x = w' ∧ w = x'
+'FourSpine.Thin.equal_middle_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourSpine.Census.reconstruct_up_to_one_hundred {x y z w x' y' z' w' : ℕ} (hx : 0 < x) (hw : 0 < w) (hx' : 0 < x')
+  (hw' : 0 < w') (bound : x + y + z + w + 4 ≤ 100)
+  (same : FourSpine.ordinary (x, y, z, w) = FourSpine.ordinary (x', y', z', w')) :
+  (x, y, z, w) = (x', y', z', w') ∨ (x, y, z, w) = (w', z', y', x')
+'FourSpine.Census.reconstruct_up_to_one_hundred' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+exit status 0
+
+python census.py
+Vertices 6..100: 1806728 reversal classes, all exact P(2) values distinct within each order.
+exit status 0

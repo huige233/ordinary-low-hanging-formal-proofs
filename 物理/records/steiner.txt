@@ -1,0 +1,25 @@
+Topic 2 | 02-steiner
+Lean (version 4.11.0, x86_64-w64-windows-gnu, commit ec3042d94bd1, Release)
+
+lake build
+exit status 0
+
+lake env lean -DwarningAsError=true --stdin
+Steiner27.design_is_steiner : Steiner27.IsSteinerTripleSystem
+'Steiner27.design_is_steiner' depends on axioms: [propext, Quot.sound]
+Steiner27.every_three_point_deletion (first second third : Steiner27.Point) (hfs : first ≠ second) (hft : first ≠ third)
+  (hst : second ≠ third) : ∃ cover, Steiner27.CoversDeletion cover first second third
+'Steiner27.every_three_point_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Steiner27.every_ordering_has_partitioned_suffix (order : Steiner27.Point → Steiner27.Point)
+  (ho : Steiner27.IsOrdering order) : ∃ cover, cover.length = 8 ∧ Steiner27.PartitionsInterval order 3 27 cover
+'Steiner27.every_ordering_has_partitioned_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Steiner27.nonsequenceable_STS27 : Steiner27.IsSteinerTripleSystem ∧ ¬Steiner27.Sequenceable
+'Steiner27.nonsequenceable_STS27' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit status 0
+
+python search.py
+Order 27, cyclic design 1, base blocks [(0, 9, 18), (0, 1, 3), (0, 4, 11), (0, 5, 15), (0, 6, 14)]
+117 blocks; 109 translation orbits of all three-point deletions covered
+325 rooted certificates, 8 blocks in each
+2925 unordered three-point deletions rechecked directly
+exit status 0

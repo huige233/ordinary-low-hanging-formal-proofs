@@ -1,0 +1,113 @@
+\section{The avoidability index of the reversal formula \texorpdfstring{$\psi_4$}{psi4}}
+\label{sec:reversal4}
+
+An occurrence of $\psi_4$ in a word $w$ consists of nonempty words
+$X,Y_1,\ldots,Y_4$ for which $XY_1Y_2Y_3Y_4X$ and all four reversals
+$Y_i^R$ are factors of $w$. The five factors may occur at different positions
+and may overlap. The avoidability index is the least alphabet size of an
+infinite word without such an occurrence. A square is a factor $ZZ$ with
+$Z$ nonempty.
+
+\paragraph{Theorem.}
+The avoidability index of $\psi_4$ is $5$. More precisely, let $\mu$ be
+Ochem's uniform morphism
+\[
+  0\mapsto\mathtt{0120123},\qquad
+  1\mapsto\mathtt{0130134},\qquad
+  2\mapsto\mathtt{0140142}.
+\]
+For every right-infinite ternary word $u$, the word $\mu(u)$ avoids
+$\psi_4$ if and only if $u$ is square-free.
+
+Currie, Mol and Rampersad reported four-letter unavoidability in
+\S4 and established a six-letter upper bound in Corollary~3.2. Their
+\S5 asks for the exact indices of $\psi_k$ and suggests $5$ for all
+$k\geq2$. For $k=4$, Ochem's conjectural family specializes to the three
+codewords displayed here. He reported experiments on ternary words avoiding
+exponents strictly greater than $7/4$ and explicitly left avoidance by
+the proposed morphisms unproved. Our literature search located no later
+proof for this specific morphism. The argument below settles the $k=4$
+case within the cited problem statement.
+\href{https://doi.org/10.1142/S0218196717500242}{[Currie--Mol--Rampersad, 2017]}
+\href{https://doi.org/10.1016/j.tcs.2021.10.013}{[Ochem, 2021, \S1]}
+
+\paragraph{Direction and alignment.}
+Every adjacent pair in $\mu(u)$, including pairs across codeword boundaries,
+belongs to
+\[
+  E=\{01,12,13,14,20,30,40,23,34,42\}.
+\]
+The reverse of each pair in $E$ lies outside $E$. A factor of length at
+least two occurring in both orientations would supply a pair and its
+reverse. Thus all four $Y_i$ have length one, as in Ochem's directed-word
+criterion (Remark~4). Write $m=|X|$. The copies of $X$ start at positions
+$n$ and $n+P$, where $P=m+4$.
+
+Project $2,3,4$ to a single symbol $C$. Every codeword projects to
+$T=01C01CC$. If $m\geq7$, matching seven consecutive projected symbols
+makes rotation by $P$ preserve $T$. Its unique cyclic occurrence of $CC$
+then forces $7\mid P$. For $1\leq m<7$, the possible starting residues
+$r=n\bmod7$ for agreement are as follows. Each entry compares
+$T_{r+j}$ and $T_{r+m+4+j}$ for $0\leq j<m$, with subscripts modulo 7.
+\[
+\begin{array}{c|cccccc}
+ m&1&2&3&4&5&6\\ \hline
+ r&\varnothing&\varnothing&\{0,\ldots,6\}&\varnothing&\varnothing&\varnothing
+\end{array}
+\]
+The sole surviving short length gives $P=7$ as well.
+
+\paragraph{Decoding in both directions.}
+Write $P=7q$, so $q\geq1$ and $m=7(q-1)+3$. At offsets $2$ and $5$,
+the codeword of $a$ carries $2+a$. At offset $6$ it carries
+$2+((a+1)\bmod3)$. Each map is injective, and every three consecutive
+positions contain one of these offsets. Choose $e\in\{0,1,2\}$ so that
+$(n+e)\bmod7$ is such an offset and put $b=\lfloor(n+e)/7\rfloor$.
+For every $0\leq j<q$, the offset $e+7j$ is less than $m$. Comparison in
+the two copies of $X$ at that offset recovers $u_{b+j}=u_{b+q+j}$.
+These $q$ equalities exhibit a square in $u$. Conversely, a square $ZZ$ in
+$u$ gives two copies of $\mu(Z)$, of length $7|Z|$ each. Write $\mu(Z)=XA$
+with $|A|=4$. Then $X$ is nonempty and $XAX$ is a factor. The four letters
+of $A$ supply the $Y_i$ and their reversals. This proves the equivalence.
+
+\paragraph{An explicit infinite witness.}
+Let $t_0=0$, $t_{2n}=t_n$, $t_{2n+1}=1-t_n$, and set
+$u_n=1+t_{n+1}-t_n$. To see why $t$ is overlap-free, suppose that
+$t_{s+j}=t_{s+p+j}$ for $0\leq j\leq p$ and choose the least positive
+such $p$ over all starts. If $p$ is even, sampling $j=0,2,\ldots,p$ and
+using the two recurrences yields an overlap of period $p/2$ starting at
+$\lfloor s/2\rfloor$. If $p$ is odd, an equal adjacent pair between $s$
+and $s+p$ would also occur $p$ positions later. Such a pair can start only
+at an odd index. The segment must therefore alternate, contradicting
+$t_s=t_{s+p}$ at odd distance. Now a square of half-length $p$ in $u$
+would make $t_{s+p+j}-t_{s+j}=D$ constant for $0\leq j\leq p$.
+Its endpoints give $2D=t_{s+2p}-t_s\in\{-1,0,1\}$. Hence $D=0$,
+giving the forbidden overlap. This proves that $u$ is square-free and
+$\mu(u)$ is the required infinite witness. At zero-based index $22$, $u$
+contains $\mathtt{01210201210}$, a factor of length $11$ and period $6$.
+Its exponent is at least $11/6>7/4$, an explicit separation from Ochem's
+experimental hypothesis. The overlap argument, the characterization and
+the infinite witness are all proved in Lean.
+
+\paragraph{The four-letter bound is sharp at length 30.}
+Enumerate prefixes over four letters, labelling previously unseen letters
+in order of first appearance. A branch terminates when the prefix contains
+the main fragment and all four reverse fragments. At a prefix using letters
+$0,\ldots,r-1$, its canonical children append one of the $r$ old letters
+or the new letter $r$ when $r<4$. This covers every continuation up to a
+permutation of the alphabet that fixes the letters already used. Start with
+the empty prefix and apply this rule inductively. Each terminal witness
+specifies the two copies of $X$, the four lengths and a starting position
+for each reverse. To verify a witness, compare the two copies, split their
+gap at the four recorded lengths, and read each specified factor backwards.
+All five factors must fit in the prefix. Each internal node accounts for
+every canonical child. The certificate has $69{,}371$ prefix nodes and
+$52{,}011$ terminal witnesses, with no internal node at depth 30.
+Every word of length $30$ over at most four letters
+has an occurrence. The word
+$\mathtt{00000122312301230123122300000}$ of length $29$ avoids the formula.
+Lean~4.11.0 checks the length-$30$ certificate with
+\texttt{native\_decide}, which uses \texttt{Lean.ofReduceBool}. For the
+length-$29$ word the kernel checks avoidance directly with \texttt{decide}.
+In particular no four-letter infinite avoider exists, completing the
+proof of the index.

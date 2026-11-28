@@ -1,0 +1,16 @@
+\documentclass[11pt]{article}
+\def\ChineseEdition{}
+\input{../../paper/preamble.tex}
+\begin{document}
+\masthead{四色树重构、三元系排序与反转词公式}
+  {三个离散数学问题的证明与形式验证}
+  {研究手稿\quad 2026 年 11 月 28 日}
+\abstracttext{摘要}{四色着色多项式能否分辨所有毛虫树，仍是一个公开问题。我们研究脊长为四个顶点的情形，用多项式的特殊值和低次系数证明若干无界子族的重构，并验证到 100 个顶点。对于一个 27 阶循环 Steiner 三元系，我们证明删去任意三点后都有完美匹配，因而它没有可行排序。对于带反转的词公式 $\psi_4$，我们确定其避免指数为 5，并证明四字母表上保证出现该公式的最短长度为 30。各节给出证明、与文献的对照及相应的 Lean 验证范围。}
+\input{caterpillar-zh}
+\clearpage
+\input{steiner-zh}
+\clearpage
+\setcounter{section}{3}
+\input{reversal-zh}
+\brk\textit{复现与稿件状态。} 三题的 Lean 源码、独立计算和逐题验证记录均收入\href{https://github.com/huige233/ordinary-low-hanging-formal-proofs}{项目仓库}。本稿由 AI 辅助完成，尚未经期刊同行评审。
+\end{document}

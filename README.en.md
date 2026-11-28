@@ -1,4 +1,12 @@
-# Rigidity of graph powers, equal-sum partitions and numerical semigroup type
+# 一般低垂的形式化证明
+
+[中文](README.md) · [New topics](物理/README.en.md) · [English manuscript](物理/paper/paper-en.pdf) · [中文论文](物理/paper/paper-zh.pdf)
+
+Topics 1, 2 and 4 address the four-colour reconstruction of caterpillars, a nonsequenceable Steiner triple system, and the avoidability index of a formula with reversal. Each topic links its mathematical proof, Lean statements and reproducible computations in [物理](物理/README.en.md).
+
+## Earlier results
+
+### Rigidity of graph powers, equal-sum partitions and numerical semigroup type
 
 [中文](README.md) · [English paper](paper/paper-en.pdf) · [中文论文](paper/paper-zh.pdf) · [Reproduction](REPRODUCE.md)
 

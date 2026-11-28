@@ -1,0 +1,333 @@
+\section{Reconstructing caterpillars with four spine vertices}
+\label{sec:caterpillar}
+
+Let $T_a$ be obtained from a four-vertex path by attaching
+$a=(x,y,z,w)$ leaves in order, with $x,w\geq 1$ and $y,z\geq 0$.
+The nonleaves induce the original path, so two such trees are isomorphic
+exactly when their tuples agree up to reversal. A proper coloring $f$ uses
+colors from $\{0,1,2,3\}$. The ordinary four-color principal specialization
+of its chromatic symmetric function is
+\[
+ P_a(q)=\sum_{f\text{ proper}}q^{\sum_{v\in V(T_a)}f(v)},
+ \qquad C_k(a)=[q^k]P_a(q).
+\]
+Bingham, Celano, Commins, Orellana, Pan and Simone ask whether this
+specialization distinguishes all caterpillars (Conjecture~6.2). Their
+Theorem~5.1 reconstructs caterpillars with three spine vertices from a
+three-color specialization retaining the parameter $t$. Their computations
+for the ordinary four-color specialization cover all caterpillars through
+25 vertices and those with five internal vertices at orders
+$30,35,40,45,50$. Their leaf-component sizes are $a_i+1$.
+\href{https://arxiv.org/html/2610.31785v1#S2}{[Definition 2.1]}
+\href{https://arxiv.org/html/2610.31785v1#S5}{[Theorem 5.1]}
+\href{https://arxiv.org/html/2610.31785v1#S6}{[Conjecture 6.2 and computations]}
+
+\paragraph{Reconstruction results.}
+If each entry of two four-tuples is at least four, equality of their
+polynomials implies equality up to reversal. If all entries are at least
+eight, the five coefficients $C_7,\ldots,C_{11}$ suffice whenever both
+tuples have fewer leaves at the two ends than at the two interior vertices,
+or both have more.
+The parameters may be arbitrarily large in either statement.
+
+\paragraph{Coordinates and a transfer formula.}
+Put $N=x+y+z+w$, $H=x+w$, $D=x+z-y-w$ and $U=x-w$. The inverse is
+\[
+ 2(x,y,z,w)=(H+U,\ N-H+U-D,\ N-H-U+D,\ H-U).
+\]
+Reversal fixes $(N,H)$ and negates $(D,U)$. Thus $N,H,D^2,U^2,DU$
+recover the tuple up to reversal. Indeed, the squares give the two
+absolute values, and the product fixes their relative sign whenever both
+are nonzero. If one vanishes, the other sign is free under reversal.
+Let $F_c=\sum_{0\leq j\leq3,\,j\ne c}q^j$. Once the spine colors
+$c_1,\ldots,c_4$ have been fixed, the leaves can be colored independently.
+Hence
+\begin{equation}
+ P_a(q)=\sum_{\substack{c_i\in\{0,1,2,3\}\\ c_i\ne c_{i+1}\ (i<4)}}
+ q^{\sum_i c_i}\prod_{i=1}^4 F_{c_i}^{a_i}.
+ \label{eq:cat-transfer}
+\end{equation}
+The sum has $4\cdot3^3=108$ terms, so $P_a(1)=4\cdot3^{N+3}$ determines $N$.
+
+\paragraph{A third root of unity recovers $D^2$.}
+Set $\Phi=1+q+q^2$, $X=1+q^2+q^3$, $Y=1+q+q^3$ and $A=x+z$.
+The four leaf factors are $q\Phi,X,Y,\Phi$, respectively. If each
+$a_i\geq5$, every spine using $0$ or $3$ contributes a multiple of
+$\Phi^5$. The two remaining spines alternate between $1$ and $2$. Thus
+\[
+ P_a\equiv q^6(X^A Y^{N-A}+X^{N-A}Y^A)\pmod{\Phi^5}.
+\]
+Suppose distinct unordered splits give the same residue. Choose their
+larger entries $A>A'\geq N/2$ and set $d=A-A'$, $e=A+A'-N$, both
+positive. Subtracting the two representatives gives
+\[
+ q^6(XY)^{N-A}(X^d-Y^d)(X^e-Y^e).
+\]
+At a primitive cube root $\omega$, both $X(\omega)=2+\omega^2$ and
+$Y(\omega)=2+\omega$ are nonzero. For $R=X/Y$ the identity
+$X'Y-XY'=-(q^2-3q+1)\Phi$ shows that $R'$ has a simple zero at
+$\omega$, since $\omega^2-3\omega+1=-4\omega$. For each $j>0$ the
+derivative of $R^j-1$ is $jR^{j-1}R'$ and has a simple zero there too.
+Thus $X^j-Y^j=Y^j(R^j-1)$ either does not vanish there or vanishes to
+order exactly two. The difference has order at most four, contrary to
+divisibility by $\Phi^5$. We have recovered the split and $D^2=(2A-N)^2$.
+
+The same split can be recovered with only four leaves at each position.
+The congruence now holds modulo $\Phi^4$. For distinct splits its two
+difference factors must both vanish to order two. Since $R(\omega)=-\omega$
+has order six, $d,e$ are positive multiples of six. For every such $j$,
+the derivative calculation gives
+\[
+ \left|\left.\frac{R^j-1}{\Phi^2}\right|_{q=\omega}\right|
+ =\frac{j\,|(R'/\Phi)(\omega)|}{2|\Phi'(\omega)|}
+ =\frac{2j}{3\sqrt3}.
+\]
+Indeed $|(R'/\Phi)(\omega)|=4/3$ and $|\Phi'(\omega)|=\sqrt3$.
+The alternating-spine difference divided by $\Phi^4$ therefore has
+magnitude $3^{N/2}\,4de/27$. Every other surviving term uses just one
+color $0$ or $3$, on a vertex with exactly four leaves. Fix this vertex
+and the colors on the other three. Choices $0$ and $3$ have equal spine
+weight at $\omega$, and their leaf factors after division add to
+$\omega^4+1$, of magnitude one. Each such pair thus has magnitude
+$3^{(N-4)/2}$. There are at most $2+4+4+2=12$ pairs per tree, since
+removing an endpoint leaves one alternating path, and removing an interior
+vertex leaves two. Equality of the polynomials implies
+$3^{N/2}4de/27\leq24\cdot3^{(N-4)/2}$, hence $de\leq18$. This
+contradicts $de\geq36$ and proves recovery of $D^2$ at thickness four.
+
+At thickness three the congruence modulo $\Phi^3$ still gives a
+restriction. If the splits differ, both difference factors must vanish
+at $\omega$, since either factor has order at most two. Thus $6\mid d$
+and $6\mid e$. The absolute imbalances of the two tuples are $d+e$ and
+$|e-d|$, both multiples of six. If either imbalance is not divisible
+by six, equality of the polynomials therefore forces equality of $D^2$.
+This implication is also verified in Lean.
+
+\paragraph{Coefficients at the origin.}
+Suppose $a_i\geq b\geq4$. A spine containing exactly one zero has weight
+at least four on the three remaining spine vertices, two of which are
+adjacent, and at least $b$ on the leaves attached to the zero. Two zeros
+force weight at least $2b\geq b+4$. Thus $C_k$ through degree $b+3$
+uses only the 24 proper spines on $1,2,3$. Let $J_k(N,H,D,U)$ denote
+their contribution. The following formula specifies all the normalizations
+in the calculation, including at nonintegral arguments. For
+$\{i,j\}=\{1,2,3\}\setminus\{c\}$, write $(m)_h=m(m-1)\cdots(m-h+1)$,
+with $(m)_0=1$, and put
+\[
+ G_{c,t}(m)=\sum_{ir+js=t}\frac{(m)_{r+s}}{r!s!},\qquad
+ J_k=\sum_{\substack{c\ \mathrm{proper}\\ c_i\in\{1,2,3\}}}
+ \ \sum_{t_1+\cdots+t_4=k-\sum c_i}\prod_{i=1}^4G_{c_i,t_i}(a_i).
+\]
+All summation indices for exponents are nonnegative. The multinomial
+theorem gives $G_{c,t}(a_i)=[q^t]F_c^{a_i}$. Each spine has weight at
+least six, so $k\leq11$ requires only $t\leq5$. Put $v=D^2$ and
+$K_k(N,H,v)=J_k(N,H,D,0)$. Reversal makes the latter polynomial even
+in $D$. Expanding the displayed finite sums gives
+\begin{align*}
+ J_7&=N+6,\qquad 4J_8=v-8H+N^2+18N+32,\\
+ 24J_9&=(3N-6)v+24H^2-48HN+72H+N^3+42N^2+224N+144,\\
+ J_{10}-K_{10}&=\tfrac34 U^2-DU,\\
+ J_{11}-K_{11}&=(H/8+N/2+3/4)U^2-(H/2+N/2+1)DU.
+\end{align*}
+These identities can also be checked by interpolating the positive-spine
+contribution in $x,y,z,w$. Its total degree is at most $k-6$ since each
+$G_{c,t}$ has degree at most $t$. Values on the 126 nonnegative tuples
+of sum at most five determine every polynomial of degree at most five,
+since the products $\prod_i\binom{a_i}{h_i}$ form a triangular basis on those
+tuples. This interpolation uses the positive-spine sum even when $a_i$ is small.
+
+\paragraph{The second moment and the seven-leaf bound.}
+Choose a proper coloring uniformly. Starting at any root, color it
+uniformly and each child independently and uniformly among the three
+colors different from its parent. The resulting distribution is uniform
+because every proper coloring has the same probability. A vertex color
+has mean $3/2$ and variance $5/4$. Given parent color $i$, the conditional
+mean of the centered child color is $r(i-3/2)$, where $r=-1/3$.
+Rooting at either of two vertices and iterating along their path gives
+covariance $(5/4)r^{\operatorname{dist}(u,v)}$. Consequently, for the
+sum $S$ of all vertex colors and the sum $W$ over unordered pairs of
+distinct vertices,
+\[
+ W=\sum_{\{u,v\}}r^{\operatorname{dist}(u,v)},\qquad
+ \tfrac54(N+4+2W)=\operatorname{Var}S
+ =\frac{P_a''(1)+P_a'(1)}{P_a(1)}-\left(\frac{P_a'(1)}{P_a(1)}\right)^2.
+\]
+Group pairs by the spine vertex to which each member belongs. Within one
+group the two distances are one and two. Between groups $i,j$, each leaf
+endpoint adds one to their spine distance $j-i$. This gives
+\begin{align*}
+ W&=rN+r^2\sum_i\binom{a_i}{2}+\sum_{i<j}r^{j-i}(1+ra_i)(1+ra_j),\\
+ 486W&=18D^2-24DU+28H^2-24HN-48H+9N^2-99N+20U^2-396.
+\end{align*}
+For $a_i\geq7$, $C_8=J_8$ determines $H$ from $N,D^2$, and
+$C_{10}=J_{10}$ gives $L=3U^2/4-DU$. The expression for $486W$ determines
+$20U^2-24DU$. Subtracting $24L$ gives $2U^2$, after which $L$ gives
+$DU$. The inverse coordinates prove reconstruction when all entries are
+at least seven.
+
+\paragraph{Extension to five leaves at every spine vertex.}
+Assume two polynomials agree. We still recover $N$ from $P_a(1)$,
+$D^2$ from the cyclotomic residue, $H$ from $C_8$, and $20U^2-24DU$
+from the variance.
+If $D=0$, this gives $U^2$ and completes reconstruction. Otherwise
+orient the tuples separately so that they have the same $D>0$. If their
+$U$ values differ, call the larger one $U_a$ and the smaller $U_b$.
+Factoring the difference of the variance invariants gives
+$U_a+U_b=6D/5$. The integers $U_a,U_b$ have the same parity as $H$.
+Hence $D=5k$, $U_a=3k+t$, $U_b=3k-t$ for integers $k,t\geq1$. In
+terms of the original leaves,
+\[
+ x_b=w_a+3k,\quad z_a=y_b+2k,\qquad
+ (x_a,y_a,z_b,w_b)=(x_b+t,y_b+t,z_a+t,w_a+t).
+\]
+Thus at a common lower bound $m$ for all eight entries only $w_a$ and
+$y_b$ can equal $m$.
+
+Write $[E]$ for the indicator of $E$ and $\Delta$ for the value on $a$
+minus its value on $b$. For $m\geq4$, a zero spine color can first
+contribute at degree $m+4$. A zero with $m$ attached leaves
+contributes one there at an end (the other colors are $1,2,1$), and two
+at an inner vertex (a single $1$ and either order of $1,2$ on the adjacent
+pair). Two zeros have total weight at least $2m+2>m+4$. Since $\Delta J_9=0$,
+\[
+ 0=\Delta C_9=[w_a=5]-2[y_b=5].
+\]
+Both indicators vanish, so all entries are at least six. Now
+$\Delta J_{10}=-kt$, whence
+$0=\Delta C_{10}=-kt+[w_a=6]-2[y_b=6]$. This forces $k=t=1$,
+$w_a=6$ and $y_b=j\geq7$. The candidate pair is
+\[
+ a=(10,j+1,j+2,6),\qquad b=(9,j,j+3,7).
+\]
+Evaluate \eqref{eq:cat-transfer} at $q=7$ modulo eleven. The four leaf
+factors are $3,8,10,2$, all nonzero, so the two evaluations depend only
+on $j\bmod 10$. For $j=0,\ldots,9$ the respective residues of
+$P_a(7)-P_b(7)$ are $1,6,3,3,4,4,2,3,1,6$. Every difference is
+nonzero, excluding the entire family and proving the five-leaf result.
+
+\paragraph{The four-leaf boundary.}
+Assume henceforth all entries are at least four and $P_a=P_b$. We have
+the same $N,D^2,W$. If $H_a=H_b$, the variance argument just given
+applies: either the tuples agree up to reversal or their only possible
+entries equal to four are $w_a,y_b$. Since $J_8$ now agrees as well,
+$0=\Delta C_8=[w_a=4]-2[y_b=4]$. All entries are therefore at least
+five, a case already settled.
+
+Suppose instead $H_b-H_a=h>0$, interchanging the trees if needed.
+Orient them to have the same signed $D$. The coordinate change $b-a$
+then has the form $(\alpha,-\beta,-\alpha,\beta)$, with
+$\alpha+\beta=h$. Simultaneously reversing the tuples permits
+$\alpha\geq\beta$. Write
+$M_4(a)=[x=4]+2[y=4]+2[z=4]+[w=4]$. The degree-eight equation is
+$M_4(b)-M_4(a)=2h$, since $C_8=J_8+M_4$.
+
+If $\beta>0$, only the two interior vertices can increase $M_4$,
+so $2h\leq4$ and $\alpha=\beta=1$. Both interior counts of $a$ must
+be five, and its endpoint counts must be at least five. Substitution
+in the displayed expression for $486W$ gives
+$486(W_b-W_a)/16=4H_a-29>0$. If $\beta=0$, only the third position can
+increase $M_4$, so $\alpha=1$, $z_a=5$, $x_a\geq5$. Here the same
+variance difference divided by $16/486$ is $3x_a+w_a-15>0$.
+
+It remains to take $\beta=-t$, $t\geq1$. The third and fourth positions
+can increase $M_4$ by at most three in total, so $h=1$ and $\alpha=t+1$.
+To gain two requires $z_b=4$, $y_a>4$ and $[x_a=4]=[w_b=4]$. Thus
+\[
+ a=(x,y,t+5,w+t),\qquad b=(x+t+1,y+t,4,w).
+\]
+Equality of the variances becomes
+\begin{equation}
+ (2t-1)w=(2t+3)x+3ty-12t-15.\label{eq:cat-four-var}
+\end{equation}
+Taking $x=w=4$ would give $3t(y-4)+1=0$. Hence $x,w\geq5$.
+In degree nine the zero-color contribution on $a$ is $[x=5]+2[y=5]$.
+On $b$ it is $[w=5]+12+(x+t+1)+(y+t)$. To see the latter constant,
+fix a zero at the third vertex. The two minimum-weight triples $121,211$
+on the remaining positions contribute $8+(x+t+1)+(y+t)$ in the next
+degree, and four triples of weight five each contribute one. Combining
+these terms with $J_9(b)-J_9(a)=2H_a-2N+4$ gives
+\[
+ y=x+7+[w=5]-[x=5]-2[y=5].
+\]
+Its right side is at least nine. By \eqref{eq:cat-four-var},
+$(2t-1)(w-x)=4x+3t(y-4)-15>0$. Thus $w>x$ and $y=x+7-[x=5]$.
+For $x=5$ this gives $y=11$ and $(2t-1)w=31t$. Since
+$\gcd(t,2t-1)=1$, only $(t,w)=(1,31),(16,16)$ remain. In both cases
+\eqref{eq:cat-transfer} gives $(P_a(2),P_b(2))\equiv(4,10)\pmod{11}$.
+
+Finally assume $x\geq6$. Then $y=x+7$, $w\geq7$. The degree-ten
+zero-color contribution on $a$ is $[x=6]+2[t=1]\leq3$. On $b$ only
+the third position can have color zero. Put $X_0=x+t+1$, $Y_0=y+t$.
+Its contribution $E$ is
+\[
+ \sum_{\substack{i,j,k\in\{1,2,3\}\\ i\ne j,\ i+j+k\leq6}}
+ [q^{6-i-j-k}]\,\Phi^4 F_i^{X_0}F_j^{Y_0}F_k^w
+ =\tfrac12(X_0^2+13X_0+Y_0^2+13Y_0+8w+84).
+\]
+This uses coefficients only through degree two. With $y=x+7$, the
+positive-spine sum gives $J_{10}(b)-J_{10}(a)+E=-tw+3tx+5t+3w+x+12$.
+Eliminating $w$ by \eqref{eq:cat-four-var} reduces this to
+\[
+ \frac{t^2x+t^2+11tx+61t+8x-57}{2t-1}>3.
+\]
+Indeed, the numerator minus $3(2t-1)$ is at least $7t^2+121t-6>0$.
+This exceeds the available zero-color contribution on $a$, contradicting
+$C_{10}(a)=C_{10}(b)$. This exhausts the four-leaf boundary.
+
+\paragraph{Reconstruction from five coefficients.}
+Under the eight-leaf assumptions all five $C_k$ equal $J_k$. Comparing
+$C_7$ fixes $N$ for both tuples. Use $C_8$ to eliminate $v$ from the
+comparison of $C_9$. The result factors as
+$(H-H')(H+H'-N+1)=0$. The leaf counts are integers, so $2H<N$ gives
+$2H\leq N-1$, and likewise for $H'$. If $H+H'=N-1$, both inequalities
+are equalities and again $H=H'$. On the other permitted side,
+$2H,2H'>N$ gives $H+H'>N$ and the second factor cannot vanish.
+Again $H=H'$, so $C_8$ fixes $v$. The two rows
+from $J_{10}-K_{10}$ and $J_{11}-K_{11}$, in the unknowns $U^2,DU$,
+have determinant $(N-2H)/8\ne0$. They determine both unknowns and hence
+the original tuple up to reversal.
+
+\paragraph{Two evaluations with fixed equal middle counts.}
+Fix any integer $t\geq0$. For tuples $(x,t,t,w)$ and $(x',t,t,w')$,
+the values at $q=1,2$ agree if and only if the unordered endpoint pairs
+agree. This includes $t=0$ and the same argument allows either endpoint
+count to vanish. The value at $1$ gives $x+w$ since
+$t$ is fixed. At $2$ write $b_c=15-2^c$. In \eqref{eq:cat-transfer}
+the weight $2^{\sum c_i}b_{c_2}^tb_{c_3}^t$ is positive and unchanged
+by spine reversal. Adding the sum to its reversal expresses $2P_a(2)$
+as a positive weighted sum of
+$B_{r,s}(x,w)=r^xs^w+r^ws^x$, where $r=b_{c_1}$ and $s=b_{c_4}$.
+For $x\geq w\geq1$,
+\[
+ B_{r,s}(x+1,w-1)-B_{r,s}(x,w)
+ =(rs)^{w-1}(r-s)(r^{x-w+1}-s^{x-w+1})\geq0.
+\]
+The spine $(0,1,2,3)$ has $(r,s)=(14,7)$, giving strict inequality.
+Thus $P_a(2)$ strictly increases as an endpoint at least as large gains
+one leaf from the smaller. At fixed endpoint sum this orders all
+unordered pairs. Reversal gives the converse.
+
+\paragraph{Exact enumeration through 100 vertices.}
+Here the ends need only be positive and the two inner counts may vanish.
+At $q=2$ put $V_m(c)=2^c(15-2^c)^m$,
+$L_c=V_y(c)\sum_{b\ne c} V_x(b)$ and $R_c=V_z(c)\sum_{d\ne c}V_w(d)$.
+Equation~\eqref{eq:cat-transfer} then gives the integer
+$P_a(2)=(\sum L_c)(\sum R_c)-\sum L_cR_c$. Enumerating one orientation
+per reversal class gave distinct integers within each order from 6 to
+100. For fixed $N$ the number of ordered tuples is $\binom{N+1}{3}$,
+and a reversal-fixed tuple exists only for even $N$, when there are $N/2$
+choices. The class count over all orders agrees with
+\[
+ \frac12\left(\binom{98}{4}+\sum_{j=1}^{48}j\right)=1{,}806{,}728.
+\]
+For comparison of the polynomials across orders, $P_a(1)$ already
+recovers $N$. The finite enumeration also covers thin tuples beyond the
+hypotheses of the unbounded results.
+
+\paragraph{Formal verification.}
+Lean's kernel checks \texttt{FourSpine.thick\_five\_reconstruct} using the
+cyclotomic congruence, the second moment from the differentiated transfer
+formula, and the boundary check modulo eleven. It also checks the
+five-coefficient and two-evaluation criteria. The order-100 theorem
+proves the evaluation formula and checks the census with \texttt{native\_decide}.
+The fourth-order estimate and the four-leaf boundary analysis are paper proofs.

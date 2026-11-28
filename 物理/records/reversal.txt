@@ -1,0 +1,28 @@
+Topic 4 | 04-reversal
+Lean (version 4.11.0, x86_64-w64-windows-gnu, commit ec3042d94bd1, Release)
+
+lake build
+exit status 0
+
+lake env lean -DwarningAsError=true --stdin
+Reversal4.ochem_avoids_iff (source : Nat → Fin 3) :
+  ¬Reversal4.OccursPsi4 (Reversal4.ochemImage source) ↔ Reversal4.SquareFree source
+'Reversal4.ochem_avoids_iff' depends on axioms: [propext, Quot.sound]
+Reversal4.five_avoidable : ∃ w, ¬Reversal4.OccursPsi4 w
+'Reversal4.five_avoidable' depends on axioms: [propext, Quot.sound]
+Reversal4.four_letters_by_thirty (w : Nat → Fin 4) : Reversal4.OccursBy w 30
+'Reversal4.four_letters_by_thirty' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Reversal4.sharp29_any_extension (w : Nat → Fin 4) (agree : ∀ (k : Nat), k < 29 → w k = Reversal4.sharpWord29 k) :
+  ¬Reversal4.OccursBy w 29
+'Reversal4.sharp29_any_extension' depends on axioms: [propext, Quot.sound]
+Reversal4.four_letter_prefix_threshold (n : Nat) : (∀ (w : Nat → Fin 4), Reversal4.OccursBy w n) ↔ 30 ≤ n
+'Reversal4.four_letter_prefix_threshold' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Reversal4.avoidability_index_five (size : Nat) : Reversal4.Avoidable size ↔ 5 ≤ size
+'Reversal4.avoidability_index_five' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+exit status 0
+
+python lower_certificate.py
+69371 prefix nodes, 52011 terminal witnesses, maximum surviving prefix length 29
+Full-width avoiding words of maximum length, up to alphabet relabelling: 00000122312301230123122300000 00000122312301230123122302000 00010211321302130213211300000 00010211321302130213211301000
+Certificate payload SHA-256: 3268743e2cf6946f0933c55cf86cf3b2c6304e461c751aa204de1aa5bb923e4e
+exit status 0

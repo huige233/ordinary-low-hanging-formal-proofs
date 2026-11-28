@@ -1,4 +1,12 @@
-# 图幂最优着色、等和分拆与四生成元数值半群
+# 一般低垂的形式化证明
+
+[English](README.en.md) · [物理文件夹](物理/README.md) · [新课题中文论文](物理/paper/paper-zh.pdf) · [English manuscript](物理/paper/paper-en.pdf)
+
+本次的第 1、2、4 题分别研究树的四色重构、Steiner 三元系的不可排序性和带反转词公式的避免指数。每题的数学结论、Lean 定理及可重跑的计算收录在 [物理](物理/README.md)。
+
+## 此前的三个课题
+
+### 图幂最优着色、等和分拆与四生成元数值半群
 
 [English](README.en.md) · [中文论文](paper/paper-zh.pdf) · [English paper](paper/paper-en.pdf) · [复现指南](REPRODUCE.md)
 
