@@ -1,0 +1,20 @@
+\usepackage[a4paper,left=24mm,right=24mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec}
+\ifchinese
+  \usepackage{xeCJK}
+  \IfFontExistsTF{FandolSong-Regular.otf}{
+    \setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+  }{\setCJKmainfont[AutoFakeBold=2]{SimSun}}
+  \renewcommand{\CJKttdefault}{\CJKrmdefault}
+  \renewcommand{\refname}{参考文献}
+\fi
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\paperhead}[2]{{\LARGE\bfseries #1\par}\vspace{4pt}{\large #2\par}\vspace{4pt}\hrule\vspace{5pt}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proofref}[2]{\par\smallskip\begingroup\small\textbf{Lean}\quad\code{#1}\quad\code{#2}\par\endgroup}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}

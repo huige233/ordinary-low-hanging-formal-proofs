@@ -1,0 +1,17 @@
+{
+  "topic": "cubic",
+  "commit": "cadb024eb13170b71b9004da2b025dae66f8208c",
+  "requested_model": "rui3/claude-opus-5-5",
+  "response_model": "rui3/claude-opus-5-5",
+  "response_id": "msg_011ChUTztmkn88g1Q1RRGfR7",
+  "http_status": 200,
+  "finish": "completed",
+  "elapsed_seconds": 77,
+  "usage": {
+    "input_tokens": 49500,
+    "output_tokens": 7003,
+    "total_tokens": 56503
+  },
+  "wire": "responses",
+  "corpus_sha256": "06b5eb40c0815f15048693076be115eb251d59fe59eac60748f1e4a441e8adc8"
+}

@@ -4,6 +4,8 @@
 
 Topics 1, 2 and 4 address the four-colour reconstruction of caterpillars, a nonsequenceable Steiner triple system, and the avoidability index of a formula with reversal. Each topic links its mathematical proof, Lean statements and reproducible computations in [物理](物理/README.en.md).
 
+The mathematical physics section covers multiphase clocks, periodic Schrödinger stacks, Ising frustration and Werner supports. It includes Lean proofs and independent computations for the four studies and three follow-ups. [Seven studies](物理/05-mathematical-physics/README.en.md) · [Prior-art review in Chinese](物理/05-mathematical-physics/records/priority-zh.md)
+
 The chemistry section covers optimal timing for four decay measurements, concentration recovery with one faulty wavelength, and quench schedules that tolerate sample loss. Each result has its own verification command. [Chemistry paper](化学/paper/paper-en.pdf) · [Reproduction](化学/REPRODUCE.md) · [Opus 5.5 review and verification logs](化学/review/README.md)
 
 ## Earlier results

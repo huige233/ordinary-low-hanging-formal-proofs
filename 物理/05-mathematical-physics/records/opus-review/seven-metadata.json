@@ -1,0 +1,17 @@
+{
+  "topic": "seven",
+  "commit": "cadb024eb13170b71b9004da2b025dae66f8208c",
+  "requested_model": "rui3/claude-opus-5-5",
+  "response_model": "rui3/claude-opus-5-5",
+  "response_id": "msg_011ChUUCN2AT7J8utF2PSQqD",
+  "http_status": 200,
+  "finish": "completed",
+  "elapsed_seconds": 110,
+  "usage": {
+    "input_tokens": 40721,
+    "output_tokens": 11023,
+    "total_tokens": 51744
+  },
+  "wire": "responses",
+  "corpus_sha256": "a6e81d6bedb00c17bd6e4bab5af2f35fd6089e218c769a08d79a9b9f9176b05e"
+}

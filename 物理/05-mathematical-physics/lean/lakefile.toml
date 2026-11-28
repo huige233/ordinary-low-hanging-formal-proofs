@@ -1,0 +1,9 @@
+name = "physics_frontiers"
+version = "1.0.0"
+defaultTargets = ["Frontiers"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Frontiers"

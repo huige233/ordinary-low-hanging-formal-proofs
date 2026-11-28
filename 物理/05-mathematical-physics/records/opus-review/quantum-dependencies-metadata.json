@@ -1,0 +1,17 @@
+{
+  "topic": "quantum-dependencies",
+  "commit": "cadb024eb13170b71b9004da2b025dae66f8208c",
+  "requested_model": "rui3/claude-opus-5-5",
+  "response_model": "rui3/claude-opus-5-5",
+  "response_id": "msg_011ChUURjUcqnbJkFNTbt3Jw",
+  "http_status": 200,
+  "finish": "completed",
+  "elapsed_seconds": 63,
+  "usage": {
+    "input_tokens": 30071,
+    "output_tokens": 5155,
+    "total_tokens": 35226
+  },
+  "wire": "responses",
+  "corpus_sha256": "1311171fd8c9f4291384696862a12dc401709699aa0a93f9ad6cc3878b9fac5e"
+}
