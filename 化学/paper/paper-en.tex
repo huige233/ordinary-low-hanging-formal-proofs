@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\newif\ifchinese\chinesefalse
+\input{layout}
+\hypersetup{pdftitle={Sharp worst-case bounds for three chemical measurement designs},pdflang={en}}
+\begin{document}
+\paperhead{Sharp worst-case bounds for three chemical measurement designs}{1. When should four decay readings be taken?}
+Consider a positive two-channel decay with an unknown constant background. Its slow rate $k$ lies in $[k_0,2k_0]$, its fast rate is at least $2k$, and the slow component supplies between one quarter and three quarters of the initial decay amplitude. A competing single exponential has free nonnegative amplitude and offset. At four equally spaced times $0,\Delta,2\Delta,3\Delta$, both models admit an arbitrary absolute error $\varepsilon$ per reading.
+
+\point{Optimal spacing} Let $S_{\min}>0$ be the lower bound on initial total decay amplitude. The unique optimal spacing is $-\log(q_*)/k_0\simeq0.7139052152/k_0$, where $q_*\in(0.48972796,0.48972797)$ is the unique root in $(0,1)$ of
+\[\kinroot .\]
+The threshold is $\varepsilon_*=S_{\min}W(q_*)$. Exact root isolation gives $0.00097925269<W(q_*)<0.00097925271$. At equality a single set of observations fits both models.
+
+\point{Four-point distance} Write $y_n=B+P r^n+Q s^n$ with $0<s<r<1$, $P,Q>0$ and $B\ge0$. Set $d_i=y_i-y_{i+1}$. The least possible maximum residual of a physical single exponential is
+\[R=\frac{d_0d_2-d_1^2}{2(d_0+2d_1+d_2)}.\]
+Subtract $(-1)^nR$ from $y_n$. The corrected drops form a geometric progression with ratio $(d_1+d_2)/(d_0+d_1)$, positive amplitude and an offset at least $B$. A strictly better fit would have to cross this fit between every pair of readings. Its three drops would exceed, fall below and then exceed the respective drops of the first fit. Two nonnegative geometric progressions cannot do that. The midpoint of the two closest signals attains the symmetric noise threshold $R/2$.
+
+\point{Optimizing the design} At fixed slow retention and amplitudes the smallest distance occurs at the closest admissible fast rate, $2k$. Put $x=e^{-k\Delta}$, $A=1+x$, $B_1=(1+x^2)^2$, $D_1=A+3B_1$ and $D_3=3A+B_1$. The component fraction giving the smallest radius is an endpoint. The normalized worst radius becomes
+\[W(x)=\frac{3\numx}{16\max(D_1,D_3)}.\]
+Writing $q=e^{-k_0\Delta}$, the admissible $x$ range is $[q^2,q]$. Derivative signs of the two rational branches show that $W$ increases to a single peak and then decreases. Its minimum over the interval is at an endpoint. Equalizing the endpoint heights gives the polynomial above. The slow-rate/fraction pairs $(k_0,1/4)$ and $(2k_0,3/4)$ both attain the optimum's worst case. The repository supplies the branch identities, exact root isolations and direct real-arithmetic counterexample checks for all competing spacings.
+
+\point{Example} If $k_0=0.1\,\mathrm{min}^{-1}$ and $S_{\min}=1000$, read at approximately 0, 7.139, 14.278 and 21.417 min. The absolute error must be below approximately 0.97925 signal units. The spacing optimum concerns this equally spaced design class.
+
+{\small Related work: \href{https://doi.org/10.3390/math9080862}{Cabello Sánchez et al. (2021), four-point exponential approximation}, and \href{https://doi.org/10.1016/j.jspi.2006.03.015}{Biedermann et al. (2007), discrimination designs for exponential regression}.}
+\newpage
+\paperhead{Sharp worst-case bounds for three chemical measurement designs}{2. How many wavelengths survive a detector fault?}
+The absorbance at each selected channel is linear in a target concentration, an interferent concentration, a baseline intercept and a slope. At most one channel reports an arbitrary value. On the remaining channels $|y_i-M_i\theta|\le\varepsilon$. The aim is to estimate $\theta_1$ and find the smallest channel set that retains the precision of the full instrument under these errors.
+
+\point{Risk over all estimators} For a set $T$ of shared good channels put $K(T)=\sup\{h_1: |M_i h|\le1,\ i\in T\}$. If $|D|\ge2$ and $\varepsilon>0$, the optimal worst-case absolute error on the design $D$ is exactly
+\[\risk(D)=\varepsilon\max_{i\ne j\in D} K(D\setminus\{i,j\}).\]
+Two samples that explain the same observations can assign their faults to different locations. Their predictions on all other channels therefore differ by at most $2\varepsilon$. The midpoint of the extreme feasible target concentrations achieves the stated upper bound whenever finite. Conversely, consider $\theta_0\pm\varepsilon h$. Choose a common center large enough that both mixtures have nonnegative concentrations. On shared good channels take the midpoint of the two predictions. At the other two channels use the predictions from opposite samples. Both explanations are then feasible, so every estimator incurs at least half their target separation on one sample. An unbounded feasible direction gives infinite worst-case risk.
+
+\point{A tabulated spectrum} Take a 1 cm path, tabulated aqueous oxyhemoglobin and deoxyhemoglobin extinction coefficients, concentrations in $\mu\mathrm M$, and a wavelength grid from 540 to 588 nm in steps of 4 nm. The rows are $M_w=(10^{-6}e_{O,w},10^{-6}e_{D,w},1,w)$. Exact optimal coefficients are
+\begin{center}\begin{tabular}{crr}
+Channels & $\risk/\varepsilon$ in $\mu\mathrm{M}$ per absorbance unit & Minimizers\\\hline
+7 & $33280000000/143657073$ & 1\\
+8 & $121540000000/541841617$ & 18\\
+13 & $121540000000/541841617$ & 1
+\end{tabular}\end{center}
+Eight channels suffice, and seven cannot match all thirteen. One optimal choice is 540, 544, 548, 564, 576, 580, 584 and 588 nm. An absorbance error of at most 0.001 on each good channel gives a sharp oxyhemoglobin radius of approximately $0.22430909\,\mu\mathrm M$. This calculation holds the tabulated spectra fixed and assumes an affine baseline. Instrument bandwidth, scattering and calibration errors would require their own terms.
+
+\point{A second response pair} For $t=-6,\ldots,6$ use $1/(1+t^2)$ and $1/(1+(t-3)^2)$ as the target and interfering responses. Nine channels first reach the full coefficient $42772/9891$. The best eight still have coefficient $740/171$. For each calibration the program evaluates all 5,812 designs of sizes six through thirteen. Rational contrasts and matching compatible directions certify the finite shared-channel radii. A null vector certifies the sole unbounded shared set of the Lorentzian example. Lean checks the indistinguishability equivalence and the midpoint bounds. Z3 separately checks selected exact extrema.
+
+{\small Data: \href{https://omlc.org/spectra/hemoglobin/summary.html}{Scott Prahl, OMLC extinction tables}. See also \href{https://pubmed.ncbi.nlm.nih.gov/9864449/}{earlier work on wavelength selection with background interference}.}
+\newpage
+\paperhead{Sharp worst-case bounds for three chemical measurement designs}{3. When should aliquots be quenched?}
+A closed consecutive first-order reaction $A\to B\to C$ starts with pure $A$. Its rates are $\lambda$ and $r\lambda$ with $0<L\le\lambda\le U$ and $0<r\le2$. Fix $N$ quench times in advance. The actual time of aliquot $i$ is $q_i t_i$ with each $q_i\in[q_-,q_+]$, $q_->0$. Up to $f<N$ aliquots may be lost. The objective is the worst-case fraction of $B$ in the best surviving aliquot.
+
+\point{Exact budget and schedule} Put $m=f+1$, $k=\lfloor N/m\rfloor$, $D=(U/L)^{1/k}$ and $S=(q_+/q_-)D$. Let $z\in(0,1)$ be the unique root of $z+z^S=1$ and let $a=-\log z$. The largest guarantee achievable by any fixed schedule is
+\[V=z(1-z).\]
+Assign $m$ aliquots to each time $a/(q_- L D^i)$ for $i=0,\ldots,k-1$. Any remaining aliquots may be scheduled arbitrarily. The objective can improve only when the budget reaches another multiple of $m$.
+
+\point{Attainment} In dimensionless time $x=\lambda t$, the fraction of $B$ equals $\int_0^x e^{-u}e^{-r(x-u)}\,du$. It decreases with $r$, so its worst curve is $e^{-x}(1-e^{-x})$ at $r=2$. At $x=a$ and $x=Sa$ the respective survivals are $z$ and $1-z$, giving the same fraction $V$. The curve stays above that level between the endpoints. For rates in $[LD^i,LD^{i+1}]$, the entire timing-error interval of the $i$th group is inside $[a,Sa]$. At least one aliquot in that group survives.
+
+\point{Impossibility of improvement} For any strictly higher attainable target the admissible dimensionless times form a narrower interval $[a',b']$ with $b'/a'<S$. Once timing uncertainty is accounted for, one aliquot can guarantee that target over a rate ratio strictly below $D$. If $U>L$, choose $k+1$ witness rates $L,LD,\ldots,LD^k=U$. Each aliquot guarantees the target at most once among these witnesses. Every witness must receive $m$ guarantees, since independent clocks can spoil all uncovered aliquots and all $f$ covered aliquots could then be lost. This would require $(k+1)m>N$. When $L=U$, the narrower interval cannot even span the clock uncertainty at that rate. If $S=1$, the original level is already the peak $1/4$.
+
+\point{Example} Take $L=1,U=8,q_-=0.8,q_+=1.2$ and $f=1$. With six or seven aliquots, $k=3$, $S=3$ and $V\simeq0.21675657$. Quench two aliquots each at about 0.11945159, 0.23890318 and 0.47780636 time units. To guarantee 22\% in at least one surviving aliquot requires eight aliquots. Objectives involving pooled yield or adaptive timing require a different optimization.
+
+Lean checks the counting obstruction for arbitrary budgets, the coverage and the algebra of yield levels. The kinetic integral, monotonicity and logarithmic transformation are justified analytically. These results concern the stated deterministic models. Literature priority and experimental performance remain separate research questions. For the baseline kinetic equations see the \href{https://websites.umich.edu/~elements/7e/powerpoints/2022lectures/Lecture%2012-Multiple%20reactions.pdf\#page=22}{University of Michigan lecture on multiple reactions}.
+\end{document}

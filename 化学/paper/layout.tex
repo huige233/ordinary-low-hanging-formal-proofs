@@ -1,0 +1,19 @@
+\usepackage[a4paper,top=22mm,bottom=25mm,left=24mm,right=24mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec}
+\ifchinese
+  \usepackage{xeCJK}
+  \IfFileExists{gbsn00lp.ttf}{\setCJKmainfont[BoldFont=gbsn00lp.ttf,BoldFeatures={FakeBold=1.55}]{gbsn00lp.ttf}}{\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}}
+  \linespread{1.15}
+\else
+  \linespread{1.07}
+\fi
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\paperhead}[2]{{\large #1\par}\smallskip {\LARGE\bfseries #2\par}\smallskip\hrule\medskip}
+\newcommand{\point}[1]{\par\smallskip{\bfseries #1}\quad}
+\newcommand{\kinroot}{4-q^2-13q^3-19q^4-25q^5-22q^6-15q^7-8q^8-3q^9=0}
+\newcommand{\numx}{x^2(1-x)^3}
+\newcommand{\risk}{\operatorname{risk}}
