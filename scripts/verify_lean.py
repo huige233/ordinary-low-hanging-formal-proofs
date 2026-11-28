@@ -1,4 +1,4 @@
-"""Build the four Lean modules and audit the transitive dependencies of their theorems."""
+"""Build each Lean module and audit the transitive dependencies of its theorems."""
 
 import os
 from pathlib import Path
@@ -8,7 +8,8 @@ import subprocess
 
 
 LEAN_DIR = Path(__file__).resolve().parents[1] / "lean"
-MODULES = ("FieldTheory", "StatMech", "Quantum", "PulseComb")
+MODULES = ("FieldTheory", "StatMech", "Quantum", "PulseComb", "CubicClock", "CubicSwitchBound",
+           "IsingStrip", "StripResponse", "SevenThreshold", "WernerSeven")
 
 
 def run(command):

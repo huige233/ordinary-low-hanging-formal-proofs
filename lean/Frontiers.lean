@@ -2,3 +2,9 @@ import Frontiers.PulseComb
 import Frontiers.FieldTheory
 import Frontiers.StatMech
 import Frontiers.Quantum
+import Frontiers.CubicClock
+import Frontiers.CubicSwitchBound
+import Frontiers.IsingStrip
+import Frontiers.StripResponse
+import Frontiers.SevenThreshold
+import Frontiers.WernerSeven

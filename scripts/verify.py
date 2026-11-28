@@ -1,15 +1,18 @@
-"""Run one study or all four with the Python standard library."""
+"""Run individual studies, the three follow-ups, or every independent calculation."""
 
 import argparse
 from importlib import import_module
 
 
 def main():
-    topics = ("pulse", "field", "ising", "quantum")
+    original = ("pulse", "field", "ising", "quantum")
+    followups = ("cubic", "strip", "seven")
+    topics = original + followups
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("topic", nargs="?", choices=("all", *topics), default="all")
+    parser.add_argument("topic", nargs="?", choices=("all", "followups", *topics), default="all")
     selected = parser.parse_args().topic
-    for topic in topics if selected == "all" else (selected,):
+    groups = {"all": topics, "followups": followups}
+    for topic in groups.get(selected, (selected,)):
         import_module(f"verify_{topic}").main()
 
 

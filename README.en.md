@@ -2,7 +2,17 @@
 
 [中文](README.md) · [English paper](paper/paper-en.pdf) · [中文论文](paper/paper-zh.pdf) · [Reproduction guide](REPRODUCE.md) · [Prior-art review](records/research.md)
 
-Can one boundary input distinguish two periodic stacks with identical Floquet spectra? Do partition functions at every pair of couplings determine which plaquettes of a spin glass are frustrated? The two inverse problems have different answers. Two further studies give sharp results for digital dephasing control and a six-cell Werner witness. Each study has its own Lean module, independent calculation and literature record.
+Can one boundary input distinguish two periodic stacks with identical Floquet spectra? Can partition functions at every pair of couplings identify the frustrated plaquettes of a spin glass? Four studies address these questions, digital dephasing control and the Werner endpoint. Three follow-ups extend the results to cubic drift, strips of unbounded length and a seventh Werner cell. Each study includes Lean proofs, independent calculations and a literature record.
+
+## Follow-up results
+
+| Study | Result | Proof and prior art |
+| --- | --- | --- |
+| Shared cubic clock drift | The full length spectrum is classified for every phase count $q$. The minimum is 16 ticks for one phase, $4q$ for $4\mid q$, and $8q$ otherwise. At their respective shortest lengths, one phase and every even phase count require exactly 10 switches. Three phases require 12. A budget of 18 suffices for every odd phase count and is necessary for eleven phases. | [Length spectrum, switch costs and prior art](records/cubic-followup.md) · [Lean proof](lean/Frontiers/CubicClock.lean) · [Odd-phase bound](lean/Frontiers/CubicSwitchBound.lean) |
+| Ising strips of $w\times3$ faces | At width $w=2k+3$ there are at least $8^k$ pairs of frustrations with identical full bivariate partition polynomials, with no geometric orbit shared between pairs. At one coupling point, append each of the eight known frustration columns to the labelled right end. Seven exact partition-function ratios recover both the unknown width and every face sign. Three marked single-bond responses per column give a separate reconstruction from one fourth-order coefficient. | [Collision family, inversion and census](records/strip-followup.md) · [Boundary inversion](lean/Frontiers/IsingStrip.lean) · [Fourth-order response](lean/Frontiers/StripResponse.lean) |
+| Seven-cell Werner support | Adding the reverse cell $2\to1$ gives an attained, three-branch formula for the minimum expectation divided by weighted edge energy, at Schmidt rank at most two, for every matched code and copy count in the model. A one-copy qutrit has $Q=0,E=4$, lowering the sharp uniform factor from $1/2$ to zero. | [Sharp formula and equality cases](records/seven-followup.md) · [Lean](lean/Frontiers/WernerSeven.lean) · [Quartic root](lean/Frontiers/SevenThreshold.lean) |
+
+## Original results
 
 | Study | Theorem | Evidence |
 | --- | --- | --- |
@@ -19,7 +29,7 @@ For the words `011001101001` and `011010011001`, take half-contrast $h=1$ and se
 
 ## Verification
 
-All four modules built independently with Lean 4.28.0 and its bundled libraries. The transitive axiom audit passed for 68 public theorems, with 13, 13, 17 and 25 in table order. Four independent Python checks use polynomial division, spin-energy multiplicities and direct matrix computations. [Lean transcript](records/lean-audit.txt) · [Calculation output](records/numerical-check.txt) · [Commands](REPRODUCE.md)
+All ten modules compile with Lean 4.28.0 and its bundled libraries. All 125 public theorems passed the recursive axiom audit. Seven independent Python programs check polynomial divisibility and switch costs, spin-energy multiplicities, boundary responses and matrix partial traces. Run `python -X utf8 -B scripts/verify.py followups` for the three extensions. [Lean audit](records/lean-audit.txt) · [Original calculations](records/numerical-check.txt) · [Follow-up calculations](records/followup-check.txt) · [Commands](REPRODUCE.md)
 
 ```sh
 cd lean

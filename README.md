@@ -2,7 +2,17 @@
 
 [English](README.en.md) · [中文论文](paper/paper-zh.pdf) · [English paper](paper/paper-en.pdf) · [复现指南](REPRODUCE.md) · [查新记录](records/research.md)
 
-一次边界读数能分开两个周期谱完全相同的层堆吗？知道一个自旋玻璃在所有横纵耦合下的配分函数，能还原每个面的挫折吗？这两道逆问题各有不同答案。另两题分别求出数字退相干控制的最短长度和 Werner 六环支撑的锐界。每题有单独的 Lean 模块、独立算例和文献对照。
+一次边界读数能分开两个周期谱完全相同的层堆吗？知道一个自旋玻璃在所有横纵耦合下的配分函数，能还原每个面的挫折吗？本仓库给出四道数学物理问题的证明，并把其中三题推进到共同三次漂移、任意长 Ising 条带及七位置 Werner 支撑。各题都有 Lean 证明、独立计算和文献对照。
+
+## 三项后续研究
+
+| 课题 | 结果 | 证明与查新 |
+| --- | --- | --- |
+| 共同三次漂移的多相时钟 | 任意相数 $q$ 的全部可行长度已分类。最短拍数在单相时为 16，在 $4\mid q$ 时为 $4q$，其余为 $8q$。在各自最短长度上，单相及所有偶相数最少翻转 10 次，三相最少 12 次。所有奇相数至多需要 18 次，十一相恰好需要 18 次。 | [长度谱、翻转数与查新](records/cubic-followup.md) · [Lean 主证明](lean/Frontiers/CubicClock.lean) · [奇相数统一界](lean/Frontiers/CubicSwitchBound.lean) |
+| $w\times3$ 面 Ising 条带 | 长度 $w=2k+3$ 时有至少 $8^k$ 对不共用几何轨道、完整双变量配分多项式相同的挫折构型。在同一耦合点向有标记的右端分别附加八种已知挫折列，七个精确配分函数比值就能同时恢复未知长度与每个面的挫折。另可从每列三条标记键的四阶响应逐面恢复。 | [同谱族、反演和枚举](records/strip-followup.md) · [边界反演](lean/Frontiers/IsingStrip.lean) · [四阶响应](lean/Frontiers/StripResponse.lean) |
+| Werner 七位置支撑 | 在六环上增加反向边 $2\to1$ 后，针对任意拷贝数、每组匹配码求出了秩至多二时的最小期望与加权边能量之比。答案分三支，每支均取到。单份三能级已能达到 $Q=0,E=4$，跨码的最优统一系数因而从 $1/2$ 降到 0。 | [分段公式与取等矩阵](records/seven-followup.md) · [Lean](lean/Frontiers/WernerSeven.lean) · [四次根](lean/Frontiers/SevenThreshold.lean) |
+
+## 原四题
 
 | 课题 | 已证明的结论 | 证据 |
 | --- | --- | --- |
@@ -19,7 +29,7 @@
 
 ## 证明与复现
 
-四题均已在 Lean 4.28.0 下单独构建并通过。公理审计逐项检查了 68 条公开定理；按表中顺序分别为 13、13、17、25 条。四个独立 Python 程序另用多项式除法、格点自旋枚举和矩阵计算核对结果。[公理审计](records/lean-audit.txt) · [独立算例](records/numerical-check.txt) · [运行方法](REPRODUCE.md)
+十个模块均已通过 Lean 4.28.0 编译，其中 125 条公开定理全部通过递归公理审计。七个独立 Python 程序分别核对时钟多项式和最优次数、层堆响应、Ising 自旋能量谱及 Werner 部分迹。新增三题可单独运行，也可用 `python -X utf8 -B scripts/verify.py followups` 一次复现。[Lean 审计逐项输出](records/lean-audit.txt) · [原四题计算](records/numerical-check.txt) · [后续三题计算](records/followup-check.txt) · [运行方法](REPRODUCE.md)
 
 ```sh
 cd lean

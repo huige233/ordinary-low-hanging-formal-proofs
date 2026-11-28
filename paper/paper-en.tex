@@ -3,7 +3,7 @@
 \input{preamble}
 \begin{document}
 \paperhead{Four inverse and extremal problems in physics}{Pulse switches, boundary readout, Ising frustration and Werner cycles}
-We ask how short a refocusing sequence can be, how closely two isospectral stacks can agree at a boundary, which spin-glass samples have identical thermodynamics, and how much of a rank-two state's edge energy a Werner witness retains. Each question leads to a separately checkable Lean theorem.
+We study refocusing times, isospectral stacks, spin-glass reconstruction and a rank-two Werner witness. Sections 5--7 extend the results to cubic drift, strips of arbitrary length and a seventh Werner cell. Each study includes a Lean proof and an independent calculation.
 
 \section{How many clock ticks and pulse switches suffice?}
 On tick $j=r+qk$, with $0\le r<q$ and $q\ge1$, an ideal longitudinal noise source contributes phase $s_j(a_r+b_r k+cj^2)$ with a selectable sign $s_j=\pm1$. Each phase has its own offset and linear drift. The quadratic coefficient is common to all phases. Refocusing means zero total phase for every choice of coefficients. A switch is a sign change between consecutive ticks.
@@ -73,9 +73,85 @@ For odd $s$, rank at most two gives $abc=-uvw$. The central form plus $\sum_e |z
 \proofref{Quantum.lean}{odd_code_optimum}
 
 \newpage
-\section*{Questions left open}
-Three extensions have distinct mathematical obstacles. Add a shared cubic term to the quadratic drift model and determine all feasible lengths and switching costs. Classify thermodynamic collisions on $w\times3$ Ising strips for unbounded $w$, including whether finitely many local substitutions generate them. Add one reverse cross cell to the Werner cycle and seek a uniform quantitative bound at every copy number. These extensions remain conjectural directions.
+\section{A clock with shared cubic drift}
+Add $dj^3$ to the phase model of Section 1, with the same $d$ for all phases. With $M_i(r)=\sum_k k^i s_{r+qk}$, the row constraints are still $M_0(r)=M_1(r)=0$. Expanding the common quadratic and cubic terms gives two further constraints
+\[
+\sum_r M_2(r)=0,\qquad q\sum_r M_3(r)+3\sum_r rM_2(r)=0.
+\]
+The second equation retains the order of the phases. For instance, the five-switch, three-phase schedule in Section 1 fails this equation.
 
-The repository's \code{records/} directory compares each headline result to prior work. AI generated the derivations, formal proofs and text. The work has not undergone peer review. Priority and publishability remain undetermined.
+\textbf{Complete length spectrum.} Every feasible positive length is $N=4qb$. Conversely the following list is exhaustive, and every entry admits an explicit construction:
+\[
+\begin{array}{c|l|c}
+q & \text{allowed values of }b &\text{shortest }N\\\hline
+1 & b\text{ even},\ b\ge4 & 16\\
+q\ge3\text{ odd} & b\text{ even},\ b\ge2 &8q\\
+q\equiv2\pmod4 & b\ge2 &8q\\
+4\mid q & b\ge1 &4q
+\end{array}
+\]
+For necessity, a balanced row has length $4b$, with $4\mid M_2$ and $M_3\equiv6b\pmod{12}$. If both $q$ and $b$ are odd, the cubic constraint fails modulo 12. In four rounds each row is a sign multiple of $+--+$. Its phase signs must have vanishing zeroth and first moments, which requires $4\mid q$. A single eight-round row cannot cancel all four moments. For sufficiency, pair a row of vanishing moments through degree two with its negative on another phase. The three-phase eight-round block with second moments $(8,-16,8)$ and third moments $(84,-168,84)$ has zero weighted second moment as well. Concatenation supplies the remaining lengths. The single-phase spectrum appears in Table 1 of Buhler et al.~\cite{buhler}.
+
+\textbf{Switches at the shortest length.} In four rounds write the sequence as $e,-e,-e,e$ in chronological order. If the phase-sign word $e$ has $v$ internal switches, the total is $4v+2$ for even $v$ and $4v+1$ for odd $v$. Balance forces $v\ge2$, and $e=+^k-^{2k}+^k$ attains ten switches for $q=4k$. An exact finite computation at the respective shortest lengths gives
+\[
+\begin{array}{c|rrrrrrrrrrr}
+q&1&2&3&4&5&6&7&8&9&10&11\\\hline
+\text{switches}&10&10&12&10&12&10&15&10&12&10&18
+\end{array}
+\]
+Any feasible eight-round schedule needs at least ten switches. For even $q$, two consecutive groups of $q/2$ phases with opposite rows $T=$\code{+--+-++-} and $-T$ attain ten. Every even phase count therefore requires ten at its shortest length. The two shortest single-phase schedules also cost ten. For $q=2n+3$ put $n$ copies of $T$ before the three-phase block and $n$ copies of $-T$ after it. This costs 12 switches at $q=3$ and 18 for $n\ge1$. At $q=11$, Lean excludes every schedule with at most 17 switches by propagating reachable moment scores for each initial row and remaining switch budget. An independent count finds 30 optimizers among 4,076,884 feasible schedules. Hence 18 is the sharp uniform budget for odd phase counts. The optimum as a function of odd $q$ remains open.
+\proofref{CubicClock.lean}{even_shortest_switches}
+\proofref{CubicSwitchBound.lean}{eleven_phase_shortest_switches}
+
+\newpage
+\section{Indistinguishable strips and two ways to recover them}
+Take the open lattice of Section 3 with $w$ columns of three faces. A column is a number from 0 to 7, with bit weights $1,2,4$ from top to bottom. For a column word $U$, let $U^\dagger$ reverse the column order and reflect each column top to bottom. For every $U$ the following two strips have equal full bivariate partition polynomials, and belong to different geometric orbits:
+\[
+U\,[6,3,1]\,U^\dagger,\qquad U\,[6,6,1]\,U^\dagger .
+\]
+At $w=2k+3$ this construction gives $8^k$ pairs sharing no geometric orbits, with the variables kept in their original order. To see equality, cut at the central column. The boundary vectors from $U$ and $U^\dagger$ are reflections of the same vector. Substitution into the eight-state transfer form gives the same scalar for the two central triples. The absolute difference between the numbers of columns 3 and 6 separates the two cores. The ordered outer columns of each core also distinguish the surrounding words up to rectangle symmetry. The axis exchange on the three-by-three square is checked separately. Earlier work gives the forward dependence on face signs and transfer matrices for narrow strips~\cite{langfeld,khrapov}.
+
+\textbf{Seven ratios recover the width and every face sign.} At $(x,y)=(3/4,1/4)$, append each of the eight known frustration columns $g$ to the labelled right end. The seven exact ratios $P_{Wg}/P_{W0}$, $g=1,\ldots,7$, determine both $w$ and $W$. The common physical normalization cancels. A Walsh inversion gives the terminal boundary vector up to scale. In integer units the reference reading is 1 modulo 3. On undoing a transfer step, residues relative to the zeroth component give the signs of the last column. The empty strip is detected when all seven off-zero components of the inverse step vanish. Repeating this operation reads the strip back to its left end. In particular, no nontrivial equal-length substitution preserves the polynomial in all surroundings.
+
+\textbf{A fourth-order alternative.} The coefficient $C_{22}=[x^2y^2]P$ is the sum of all face signs, since the possible boundaries of that degree are individual plaquettes. For each column with face signs $(s_1,s_2,s_3)$, separately reverse the top horizontal bond, the horizontal bond between the first two faces, and the bottom horizontal bond. The changes in $C_{22}$, taken as original minus modified, are
+\[
+(2s_1,\quad 2(s_1+s_2),\quad 2s_3).
+\]
+A single reference coefficient and three marked changes per column recover the full strip. A related inverse theorem of Galashin and Pylyavskyy reconstructs positive Ising couplings on reduced planar networks from boundary spin correlations~\cite{galashin}. Here the unknowns are discrete face signs and the end probes measure partition functions.
+
+\textbf{Exact finite census.} At $w=4,5,6$ there are respectively 1,120, 8,640 and 66,816 frustration orbits and 0, 13 and 0 collision pairs. For each of the 13 pairs, a direct spin calculation agrees on every horizontal and vertical energy multiplicity. The construction above accounts for eight of those pairs. Classifying all collisions at arbitrary $w$ remains open.
+\proofref{IsingStrip.lean}{projective_physical_probes_reconstruct}
+\proofref{StripResponse.lean}{labelled_response_reconstruction}
+
+\newpage
+\section{The sharp Werner bound after adding one reverse cell}
+Keep the matched codes and operator $W$ of Section 4. Add the allowed cell $2\to1$ and let $d_{ij}$ be the three pairwise Hamming distances. Write $a=2^{d_{12}}, b=2^{d_{23}}, c=2^{d_{31}}$, $s=d_{12}+d_{23}+d_{31}$. The cross-edge energy is now
+\[E=2^f\bigl[a(|C_{12}|^2+|C_{21}|^2)+b|C_{23}|^2+c|C_{31}|^2\bigr].\]
+For every such code at any copy number, minimize $Q/E$ over complex coefficient matrices with these seven allowed cells, rank at most two and $E>0$. Each of the following minima is attained:
+\[
+\min Q/E=\begin{cases}
+1&s\text{ even},\\
+1-2/a&s\text{ odd and }a^2\le4bc,\\
+1-\rho&s\text{ odd and }a^2>4bc,
+\end{cases}\qquad
+(bc)^2\rho^4-abc\rho^3+1=0.
+\]
+The quartic in the third branch has a unique root in $(2/a,1/\sqrt{bc})$. All seven amplitudes can be nonzero at equality in that branch.
+
+\textbf{Why the threshold changes.} Expanding the tensor matrix elements gives $Q=E+2^f H$, where $H$ is a quadratic form in the three diagonal amplitudes and its interference signs are $(-1)^{d_{ij}}$. At even $s$, $H$ is a squared modulus. At odd $s$, fix a nonzero vector in the right kernel of the coefficient matrix. The first and third rows each determine one cross amplitude. Weighted Cauchy--Schwarz bounds the energy of the two cross amplitudes in the second row. For $K=a\rho,\ U=bc\rho^2$, the remaining positivity certificate is
+\[4(U+Kz)\ \le\ K^2U(1+z)^2\qquad(z\ge0).\]
+For $K=2, U\ge1$, the difference is $8(U-1)z+4Uz^2$. For $0<U<1$ choose $KU=1+U^2$; multiplying the difference by $U$ gives the square $[KU(1+z)-2]^2$. This identity yields the quartic. A separate equality construction produces the null vector and the amplitudes. The Lean proofs include the zero-component cases and prove existence of the interior root from order completeness. Related matrix-positivity criteria appear in Hou et al.~\cite{hou}.
+
+\textbf{A one-copy witness.} For three distinct one-copy labels take
+\[
+C=\begin{pmatrix}1&1&0\\1&1&0\\0&0&2\end{pmatrix},\qquad E=4,\qquad Q=0.
+\]
+Thus the best uniform coefficient over the seven-cell model is zero. This is an exact equality at positive edge energy. The independent partial-trace computation checks 119 samples across seven codes, including rational, full-support witnesses within $10^{-20}$ of each of two interior optima. The theorem concerns the seven specified cells. General many-copy Werner distillability remains open.
+\proofref{WernerSeven.lean}{odd_code_optimum}
+\proofref{SevenThreshold.lean}{interior_root_exists}
+
+\newpage
+\section*{Sources and verification}
+The repository's \code{records/} directory gives the prior-art comparison for each result, a per-theorem Lean axiom audit, and the outputs of the independent calculations. The single-phase spectrum, the twelve-layer trace pair, Ising gauge invariance and several positivity criteria have documented precedents. Priority of the refinements remains unconfirmed. AI produced the derivations, formal proofs and text. The work has not undergone peer review.
 \begingroup\small\bibliographystyle{unsrt}\bibliography{references}\endgroup
 \end{document}
