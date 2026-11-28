@@ -2,7 +2,13 @@
 
 需要 Git、Python 3.10 或以上版本，以及能调用 `lake` 的 Lean 环境。三个子目录均用 `lean-toolchain` 固定 Lean 4.11.0。第 1 题的 `lake-manifest.json` 固定 mathlib 及其依赖；第 2、4 题只用 Lean 自带的库。
 
-Run these commands from `物理/` with Python 3.10+ and Lean's `elan` on `PATH`. Only topic 1 uses mathlib. On the first checkout, the following optional step downloads the compiled mathlib cache and shortens that build.
+从仓库根目录进入本组。后续各代码块都从这里开始。From the repository root, enter this directory before running the commands below.
+
+```sh
+cd 数学/trees-designs-words
+```
+
+Use Python 3.10+ and Lean's `elan` on `PATH`. Only topic 1 uses mathlib. On the first checkout, the following optional step downloads the compiled mathlib cache and shortens that build.
 
 ```sh
 cd 01-caterpillars
@@ -30,9 +36,10 @@ The two large finite computations (the order-100 census and the four-letter uppe
 
 ## 中文和英文论文
 
-在 `物理/paper/` 中运行以下命令。排版沿用仓库 `paper/preamble.tex`。Tectonic 首次运行可能下载字体和宏包。
+从本组目录进入 `paper/` 编译两种语言的手稿。Tectonic 首次运行可能下载字体和宏包。两份手稿使用同一份[数学分区排版前言](../tex/preamble.tex)。
 
 ```sh
+cd paper
 tectonic -X compile --bundle https://data1b.fullyjustified.net/tlextras-2022.0r0.tar paper-zh.tex
 tectonic -X compile --bundle https://data1b.fullyjustified.net/tlextras-2022.0r0.tar paper-en.tex
 ```

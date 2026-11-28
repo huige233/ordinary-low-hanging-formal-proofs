@@ -1,0 +1,11 @@
+# Mathematics
+
+[中文](README.md) · [Repository home](../README.en.md)
+
+## Caterpillar trees, Steiner triple systems and words with reversal (topics 1, 2 and 4)
+
+Topic 1 studies reconstruction of caterpillar trees with four spine vertices from their four-color polynomial. Topic 2 constructs a nonsequenceable Steiner triple system of order 27. Topic 4 determines that the avoidability index of the formula $\psi_4$ is 5 and that 30 is the sharp forcing length on four letters. [Results and proofs](trees-designs-words/README.en.md) · [English paper](trees-designs-words/paper/paper-en.pdf) · [Chinese paper](trees-designs-words/paper/paper-zh.pdf) · [Reproduction](trees-designs-words/REPRODUCE.md)
+
+## Optimal colorings of graph powers, equal-sum partitions and four-generated numerical semigroups
+
+The three studies classify all optimal colorings for a family of integer distance graph powers, construct block sizes that satisfy the prefix inequalities yet admit no equal-sum partition, and determine sharp thresholds for the Apéry and pseudo-Frobenius formulas in a family of numerical semigroups. [Results and proofs](graphs-partitions-semigroups/README.en.md) · [English paper](graphs-partitions-semigroups/paper/paper-en.pdf) · [Chinese paper](graphs-partitions-semigroups/paper/paper-zh.pdf) · [Reproduction](graphs-partitions-semigroups/REPRODUCE.md)

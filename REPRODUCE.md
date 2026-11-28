@@ -1,51 +1,14 @@
-# Reproducing the results
+# 复现总览 / Reproducing the results
 
-For caterpillar reconstruction, the 27-point Steiner triple system and reversal formula avoidance, use the [separate verification instructions for topics 1, 2 and 4](物理/REPRODUCE.md). The commands below reproduce the earlier graph, partition and semigroup results.
+[中文首页](README.md) · [English home](README.en.md)
 
-The Lean project uses the Lean 4.11.0 standard distribution with no external packages. The numerical checks use Python 3.11 and its standard library. Run the following commands from a fresh checkout with Lean's `elan` and Python on `PATH`.
+按项目选择指南。每份指南列出所需工具、命令的工作目录，以及逐题核验步骤。
 
-## Lean 4
+Choose a project for its prerequisites, working directory and verification commands.
 
-```sh
-cd lean
-lake build
-lake env lean -DwarningAsError=true Audit.lean
-```
-
-`lean-toolchain` pins the compiler. `lakefile.toml` treats warnings as errors. `Audit.lean` prints theorem statements and transitive axiom dependencies. Only `propext`, `Classical.choice` and `Quot.sound` occur in those dependencies. The archived run used a fresh copy of the Lean source tree with all `.lake` directories and compiled objects excluded. [Complete transcript](records/lean-audit.txt)
-
-| To build a single topic in `lean/` | What the entry points prove |
-| --- | --- |
-| `lake build Subcritical` | `NextGraph.graph_power_chromatic` gives an existence equivalence for every palette size. `NextGraph.graph_power_rigidity` classifies the fibers of every optimal coloring of the infinite graph defined by walks. |
-| `lake build Band` | `ShiftedPartitions.shifted_band` constructs the profile at every admissible point. `ShiftedPartitions.all_rational_slopes` produces one beyond any prescribed bound on every reduced slope in the band. `Equitable` requires an actual partition of all labels. |
-| `lake build TightThreshold` | `TruncatedSemigroup.apery_table_exact` and `pf_table_exact` separately characterize the two tables for every admissible family. `type_exact`, `all_indices_are_pseudo`, `enumeration_injective` and `type_regimes` enumerate and count the gaps at or above the second threshold. |
-
-`lake build PackingAll` builds the companion coloring theorem with one special color. `lake build RectangularSemigroup` builds the full-rectangle formulas, including the case of two rows. In the semigroup declarations `last`, `stride`, `tail` and `dilation` denote $M,h,c,d$. `Family.bezout` expresses $\gcd(Mh+c,d)=1$ by an integer Bézout identity. `PseudoFrobenius` quantifies over every positive member of the semigroup.
-
-## Independent numerical checks
-
-Run each command from the repository root with Python assertions enabled. All three terminate locally and require no downloads.
-
-```sh
-python scripts/check_graph.py
-python scripts/check_partitions.py
-python scripts/check_semigroups.py
-```
-
-1. Breadth-first search constructs each radius ball using the four graph steps, finds the least admissible pair gap and residue modulus, and checks every possible midpoint in a tight triple. It scans all 29 integers $4\le p\le32$.
-2. The partition check sums the actual largest unused labels for every prefix and counts the large labels individually. It checks two lattice points for each of the 20 reduced slopes in the interval with denominator at most 25.
-3. Dijkstra's algorithm uses the generators as weights on residues modulo $A$. The shortest path from zero gives the actual Apéry element in each residue. The script tests each candidate $w-A$ by adding all four generators, then compares both entire sets with the proposed tables. Its main scan covers $3\le h\le19$, $2\le M<h$, $1\le c\le h$, $1\le d\le h+1$ and $\gcd(A,d)=1$. Extra scans cover full rectangles through $h=32$ and the higher-dilation range reported in the transcript. These scans overlap and their counts are reported separately.
-
-The numerical transcript contains outputs and exit status for all three commands. The universal quantifiers and the necessity of both thresholds are proved in Lean. [Numerical transcript](records/numerical-check.txt)
-
-## Manuscripts
-
-Both editions are typeset from TeX with a shared bibliography and preamble. The following commands select the Tectonic bundle used for the checked PDFs. A first run may fetch the bundle's fonts and packages.
-
-```sh
-cd paper
-tectonic -X compile --bundle https://data1b.fullyjustified.net/tlextras-2022.0r0.tar paper-zh.tex
-tectonic -X compile --bundle https://data1b.fullyjustified.net/tlextras-2022.0r0.tar paper-en.tex
-```
-
-The repository's PDFs used `SOURCE_DATE_EPOCH=1795824000`. The numbered statements and sources can also be checked directly in either TeX file. [Chinese manuscript](paper/paper-zh.pdf) · [English manuscript](paper/paper-en.pdf) · [Literature comparison](records/research.md)
+| 项目 / Project | Lean | 指南 / Guide |
+| --- | --- | --- |
+| 数学 · 毛虫树、Steiner 三元系与带反转的词 | 4.11.0 | [第 1、2、4 题 / Trees, designs and words](数学/trees-designs-words/REPRODUCE.md) |
+| 数学 · 图幂、等和分拆与数值半群 | 4.11.0 | [图幂、分拆与半群 / Graph powers, partitions and semigroups](数学/graphs-partitions-semigroups/REPRODUCE.md) |
+| 物理 · 数学物理的逆问题与极值问题 | 4.28.0 | [四题与三项后续研究 / Seven mathematical physics studies](物理/05-mathematical-physics/REPRODUCE.md) |
+| 化学 · 衰减测量、浓度估计与淬停排程 | 4.28.0 | [三个实验设计问题 / Three experimental design problems](化学/REPRODUCE.md) |
