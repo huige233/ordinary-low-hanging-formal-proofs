@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\hypersetup{pdftitle={Three theorems on extremal discrete structures},pdflang={en}}
+\begin{document}
+\masthead{Three theorems on extremal discrete structures}{Rigidity of graph powers, equal-sum partitions and numerical semigroup type}{Research manuscript\quad · \quad 28 November 2026\quad · \quad Prior to peer review}
+\abstracttext{Abstract.}{We determine the chromatic number of a power of each integer distance graph $D(1,2p)$ and classify all its optimal colorings. We give a fixed set of block sizes and a uniform finite threshold for unsolvable equal-sum partitions along a band of shifted rational slopes. For a family of four-generated numerical semigroups, we determine the exact dilation thresholds for a truncated grid to give the Apéry set and for its four boundary segments to give the pseudo-Frobenius set. The thresholds can differ by one. At or above the second threshold, fixing the number of preceding full rows leaves three possible types, distinguished by the length of the last row. Each result has a separate Lean proof and an independent numerical check.}
+
+\section{Optimal colorings of integer distance graph powers}
+Let $D(1,2p)$ have vertex set $\Z$ and allowed jumps $\pm1,\pm2p$. Its $s$th power joins distinct vertices at graph distance at most $s$. All colors obey this same distance bound.
+\claim{Theorem}{Let $p\ge4$, $s=2p-4$ and $W=p(2p-5)+1$. Then $\chi(D(1,2p)^s)=W$. In any proper coloring $f$ with $W$ available labels, $f(x)=f(y)$ if and only if $x\equiv y\pmod W$ for every $x,y\in\Z$. In particular, every optimal coloring has least positive period $W$.}
+\fieldheading{Distances.}Write $a=2pb+r\ge0$ with $0\le r<2p$. The distance to $a$ is $\min\{b+r,b+1+2p-r\}$. Indeed, the net number $u$ of long steps yields the cost $|u|+|a-2pu|$. On $u\le b$ and $u\ge b+1$ the least costs occur at $b$ and $b+1$, respectively. Set $v=p-3$ and $L=2pv+p=W-1$. If $0<a<L$ and $b<v$, the distance is at most $b+p\le s$. Otherwise $b=v,r<p$ and the distance is again at most $s$. Five further evaluations give
+\[
+\begin{array}{c|ccccc}
+ a&W&W+1&2W-2&2W-1&2W\\\hline
+ d(0,a)&s+1&s&s-1&s&s+1 .
+\end{array}
+\]
+The greatest displacement in $s$ steps is $2ps$ and $3W-2ps=(2p-1)(p-3)>0$. Thus no nonzero multiple of $W$ is reachable within $s$ steps. Reduction modulo $W$ gives a proper coloring.
+
+\fieldheading{Three points and equality.}Take $x<y<z$ of one color. Their successive gaps are at least $W-1$. The two smallest possible spans, $2W-2$ and $2W-1$, are forbidden, so $z-x\ge2W$. At equality the two gaps are both $W$, since an unequal pair would include the forbidden gap $W+1$. Each block of $2W$ consecutive vertices therefore contains at most two of any color, proving the lower bound $W$.
+
+With $W$ available labels every such block contains exactly two of each. Sliding a block one place gives $f(x+2W)=f(x)$. The other occurrence inside the original block now makes a triple of minimum span, so it is at $x+W$. No $y$ strictly between $x$ and $x+W$ can have that same color, by the three-point bound. Each $W$-vertex window therefore uses all labels, and periodicity proves the biconditional.\finish
+
+El Kouabli and Faouzi give the distance formula in Lemma 2.1. Their Theorem 4.1 specializes to the lower bound $W-1$ here, and their exact Corollary 4.2 assumes $s\ge2p-2$~\cite{graph}. Our first three values are $13,26,43$ at $p=4,5,6$. The repository also includes a companion formal result with one color of separation radius one and the remaining colors of radius $s$. Its long and short block construction is related to work on circulant independence numbers~\cite{circulants}.
+
+\section{Equal-sum obstructions on a band of shifted slopes}
+Partition $1,\ldots,n$ into $k$ blocks of prescribed sizes with common sum $S=n(n+1)/(2k)$. Order the sizes increasingly and let $T_j$ be the sum of the first $j$ sizes. Those blocks can receive at most the $T_j$ largest labels in aggregate, giving the necessary inequalities
+\[ D_j=T_j(2n+1-T_j)-2jS\ge0\qquad(0\le j\le k). \]
+\claim{Theorem}{Whenever $k\ge1000$, $29/10\le(n+1)/k\le3$, and $S$ is integral, there is an unsolvable profile with sizes in $\{2,3,6,7\}$ satisfying every inequality $D_j\ge0$. For every rational $a$ in this interval there are unboundedly many admissible lattice points on $n=ak-1$.}
+\fieldheading{Construction.}Use $e,6,u,v$ blocks of sizes $2,3,6,7$, respectively, with
+\[e=\left\lfloor\frac{2n+1-S-4}{2}\right\rfloor,\qquad v=n-6k+4e+18,\qquad u=k-e-6-v.\]
+Put $a=(n+1)/k$, $H=2n+1-S-2e\in\{4,5\}$ and $g=3n-2S=(3-a)n$. Eliminating $2S=an$ gives
+\[4e=(4-a)n+2(1-H),\qquad v=k(a-2)(3-a)+15+a-2H.\]
+Hence $0<v\le k/10+10$ and $2.9k-9\le4e\le3.3k$. In particular $e,u,v>0$. The block count is $k$ and their total size is $n$.
+
+\fieldheading{All prefixes.}Within a run of equal sizes $b$, the slack after $t$ added blocks is a concave quadratic with leading term $-b^2t^2$. It suffices to check run endpoints. The initial and final slacks vanish. After the pairs the slack is $2eH$. After the triples it is
+\[(2e+18)(S+H-18)-2(e+6)S=2eH+36H-342-12g.\]
+This is at least $8e-12g-198>0$ since $g\le0.3k$ and $k\ge1000$. Immediately before the sevens the slack is $v(2S-49v-7)\ge0$, using $2S\ge2.9(2.9k-1)$ and $v\le k/10+10$.
+
+\fieldheading{The obstruction.}Call an integer at least $S-n$ large. Each pair needs two large labels and each triple needs one, since $3(S-n-1)<S$. Demand is at least $2e+6$ while supply is $2n+1-S=2e+H$. The deficit is one or two.
+
+For a reduced slope $a=P/Q$ take $k=Q\ell$ and $n=P\ell-1$. If $P$ is odd, choose $P\ell\equiv1\pmod{2Q}$; if $P$ is even, choose $P\ell\equiv1\pmod Q$. These inverses exist and each progression yields arbitrarily large $\ell$ with $S=P(P\ell-1)/(2Q)$ integral.\finish
+
+At the left endpoint, $(n,k,S)=(3160,1090,4582)$ gives sizes $(2^{867},3^6,6^{111},7^{106})$, where exponents denote multiplicities. The blocks require at least $1740$ large labels and have only $1739$. Ebrahem, Hoory and Kotlar gave the large-label obstruction and examples at several shifted slopes (Theorem 4.2 and Question 7.1)~\cite{partitions}. Hoory and Kotlar's Theorem 1.10 gives families over a wider interval of fixed ratios $n/k$. The strict asymptotic estimates in their argument allow fixed shifts~\cite{band}. The refinement here specifies one threshold, covers every integral-target point in the band, and uses four fixed sizes with exactly six triples.
+
+\section{Apéry and pseudo-Frobenius sets of truncated grids}
+Fix integers $2\le M<h$, $1\le c\le h$ and $d\ge1$. Put $A=Mh+c$, assume $\gcd(A,d)=1$, and let
+\[H=\langle A,A+d,A+hd,A+(h+1)d\rangle.\]
+Write $0\le r<A$ as $ih+j$, $0\le j<h$. Rows $0,\ldots,M-1$ are full and row $M$ has $0\le j<c$. Each integer has unique coordinates $qA+dr$, since multiplication by $d$ permutes the residues modulo $A$. Write $K=\max(i,j)$ and $w_{ij}=KA+dr$. The Apéry set $\operatorname{Ap}(H,A)$ consists of the least member of $H$ in each residue class modulo $A$. A pseudo-Frobenius number is an integer $x\notin H$ such that $x+y\in H$ for every positive $y\in H$. Their number is the type.
+
+\claim{Theorem}{Put
+\[
+D_{\mathrm A}=\min\{h-c,\max(0,h-M-2)\},\qquad D_{\mathrm P}=\min\{h-c,h-M-1\}.
+\]
+The values $w_{ij}$ give the Apéry set if and only if $d\ge D_{\mathrm A}$. Equivalently, the membership test $qA+dr\in H\iff q\ge K$ holds at every cell exactly in this range. For the four boundary segments displayed below, the values $w_{ij}-A$ give the entire pseudo-Frobenius set if and only if $d\ge D_{\mathrm P}$.
+\[
+\begin{array}{ll}
+i<M,\ j=h-1, & i=M,\ j=c-1,\\
+i=M,\ 0\le j<\min(c-1,M), & i=M-1,\ c\le j<M-1.
+\end{array}
+\]
+In this latter range the type is $2M+1$ if $c>M$, $2M$ if $c=M$, and $2M-1$ if $c<M$.}
+
+\fieldheading{The Apéry threshold.}The sums of $k$ generators are precisely $kA+d(uh+v)$ with $0\le u,v\le k$. One may assign both offsets to $\min(u,v)$ summands and the remaining offsets separately. In particular $q\ge K$ suffices. If such a sum equals $qA+dr$, coprimality gives an integer $b$ with
+\[uh+v=r+bA=(i+bM)h+j+bc,\qquad q=k+bd.\]
+Since $uh+v\ge0$ and $r<A$, we have $b\ge0$. Thus $k\le q$. In particular the four generators, all at level one, are irreducible.
+
+Suppose $q<K$. Then $v\le k\le q\le h-2$, so $u$ is the quotient on division of $r+bA$ by $h$. Hence $u\ge i+bM$, $i\le q$, and $q<j$. If $b=0$, the remainder would be $v=j$, which is impossible. As $j+bc>v$, the displayed equation gives $u\ge i+bM+1$. Consequently $h-2\ge q\ge M+1+d$, so $d<h-M-2$. Also
+\[uh+v=(i+b(M+1))h+j-b(h-c).\]
+The last term $j-b(h-c)$ is less than $h$, giving $u\le i+b(M+1)$ and $j\le v+b(h-c)$. Since $v+bd\le q<j$ and $b>0$, this forces $d<h-c$. Thus an exception requires $d<D_{\mathrm A}$.
+
+Conversely, if $d<D_{\mathrm A}$, put $k=h-2-d$. Then $k\ge M+1$ and $k\ge c-1$. The identity
+\[(h-2)A+d(h-1)=kA+d\bigl((M+1)h+c-1\bigr)\]
+puts $w_{0,h-1}-A$ in $H$. Hence $w_{0,h-1}$ fails the Apéry test.
+
+\fieldheading{The four boundary segments.}Assume $d\ge D_{\mathrm P}\ge D_{\mathrm A}$. Adding $A$ to a pseudo-Frobenius number puts it in $H$, so its level is $K-1$. For such a gap it suffices to test the four generators, since every positive member of $H$ contains one as a summand. These tests ask whether $KA+dz\in H$ for $z=(i+e)h+j+f$, $e,f\in\{0,1\}$.
+
+First consider the listed cells and $z<A$. On the full rows with $j=h-1$, both canonical digits of $z$ are at most $h-1=K$. At the final corner $(M,c-1)$ only $e=f=0$ stays below $A$. On the other listed parts of the last two rows, $e=1$ crosses $A$ and $e=0$ gives $j+f\le i=K$. Each of these sums belongs to $H$.
+
+If $z\ge A$, the new level is $K+d$ and the new residue coordinate is $t=z-A$. A crossing requires $i\ge M-1$. When $i=M-1$ it requires $e=1$, giving $0\le t=j+f-c\le j\le K$. When $i=M,e=0$, the only crossing has $t=0$. When $i=M,e=1$ we have $t=h+j+f-c\le h$. The case $t=h$ has canonical digits $(1,0)$. In the remaining cases $t\le h-1$ and $K\ge M$, so $t-K\le h-M-1$. For $f=0$ we have $j+f\le K$. For $f=1$, the inequality $t<h$ gives $j<c-1$, where the listed final-row cells satisfy $j<M$, so again $j+f\le K$. Thus $t-K\le h-c$ as well, and $t\le K+D_{\mathrm P}\le K+d$. All crossings therefore pass the generator test.
+
+For exhaustiveness consider a pseudo-Frobenius cell with $i<M$ and $j<h-1$. Its right neighbor is valid and has height at most $K$, forcing $j<i$. If $i<M-1$, its diagonal neighbor then has height $K+1$. If $i=M-1$ and $j<c$, its upper neighbor has height $K+1$. This leaves exactly the listed penultimate-row segment. On the final row with $j<c-1$, the right neighbor similarly forces $j<M$. The four disjoint sets have total size $M+1+\min(c-1,M)+\max(0,M-1-c)$, giving the three stated types.
+
+\fieldheading{Necessity for the pseudo-Frobenius table.}Suppose the four sets give the pseudo-Frobenius numbers. They include $X=w_{0,h-1}-A=(h-2)A+d(h-1)$ and $C=w_{M,c-1}-A$. Since the corner has $r=A-1$, putting $J=\max(M,c-1)$ gives
+\[C+(A+hd)=(J+d)A+d(h-1)\in H.\]
+If $d<D_{\mathrm P}$, then $M+d\le h-2$ and $c-1+d\le h-2$. Adding $(h-2-J-d)A$ to this member of $H$ puts $X$ in $H$, contradicting the fact that $X$ is a gap. This proves necessity directly from the two listed cells.\finish
+
+For $(M,h,c)=(2,6,1)$, $A=13$, $D_{\mathrm A}=2$ and $D_{\mathrm P}=3$. At $d=1$ the proposed gap $57=3\cdot19$ is in $H$. At $d=2$ the Apéry formula holds, but the proposed corner gap $37$ satisfies $37+25=62=4\cdot13+2\cdot5\notin H$, since cell $(0,5)$ requires level five. At $d=3$ both tables hold and the pseudo-Frobenius set is $\{49,67,85\}$.
+For $M=3$ and $h=d=5$, the values $c=2,3,4$ give types $5,6,7$. At $c=3$ the pseudo-Frobenius set is $\{74,99,111,116,121,124\}$.
+
+\fieldheading{Prior calculations.}The full rectangle $A=mh$, $d=1$, $2\le m\le h$ has type $2m-1$ and conductor $(h-1)mh$. A separate formal proof covers $m=2$ as well. The case $h=m+1$ gives the Arslan semigroups. Dung calculated their pseudo-Frobenius monomials and type in Example 3.13~\cite{dung}. Saha, Sengupta and Srivastava give their Apéry and pseudo-Frobenius sets in Lemmas 3.3--3.4 and their type in Remark 3.6~\cite{arslan}. The $e=4,q=0$ concatenation family of Mehta, Saha and Sengupta has $h=n+1$, $M=c=h-1$, $A=h^2-1$ and $d=1$. These parameters satisfy both threshold conditions. Substitution recovers their computation in Theorems 3.2--3.3~\cite{concat,mss}.
+
+O'Neill and Pelayo's Theorem 3.3 uses minimum factorization lengths to compute an Apéry set for large shifts~\cite{shifted}. Its hypothesis here would be $A>((h+1)d)^2$, whereas $A\le h^2$ throughout our family. The weighted Theorem 6.5 of Kerstetter and O'Neill gives the same sufficient bound at unit weights~\cite{weighted}.
+
+\brk The repository provides separate Lean entry points, finite graph searches, direct prefix checks and residue shortest-path computations. The manuscript was prepared with AI assistance. Priority and journal peer review are separate from these checks.
+\biblio
+\end{document}

@@ -1,0 +1,52 @@
+import Subcritical
+import Band
+import TightThreshold
+import RectangularSemigroup
+import PackingAll
+
+#check NextGraph.graph_power_chromatic
+#check NextGraph.graph_power_rigidity
+#print axioms NextGraph.graph_power_chromatic
+#print axioms NextGraph.graph_power_rigidity
+#check GeneralPacking.all_even_packing_exact
+#print axioms GeneralPacking.all_even_packing_exact
+
+#check ShiftedPartitions.ValidCounterexample
+#check ShiftedPartitions.shifted_band
+#check ShiftedPartitions.all_rational_slopes
+#print axioms ShiftedPartitions.shifted_band
+#print axioms ShiftedPartitions.all_rational_slopes
+
+#check TruncatedSemigroup.coordinates
+#check TruncatedSemigroup.coordinates_unique
+#check TruncatedSemigroup.membership_iff
+#check TruncatedSemigroup.generators_irreducible
+#check TruncatedSemigroup.apery_iff
+#check TruncatedSemigroup.pseudoFrobenius_iff
+#check TruncatedSemigroup.type_exact
+#check TruncatedSemigroup.all_indices_are_pseudo
+#check TruncatedSemigroup.enumeration_injective
+#check TruncatedSemigroup.type_regimes
+#check TruncatedSemigroup.apery_table_exact
+#check TruncatedSemigroup.pf_table_exact
+#print axioms TruncatedSemigroup.apery_table_exact
+#print axioms TruncatedSemigroup.pf_table_exact
+#print axioms TruncatedSemigroup.coordinates
+#print axioms TruncatedSemigroup.coordinates_unique
+#print axioms TruncatedSemigroup.membership_iff
+#print axioms TruncatedSemigroup.generators_irreducible
+#print axioms TruncatedSemigroup.apery_iff
+#print axioms TruncatedSemigroup.pseudoFrobenius_iff
+#print axioms TruncatedSemigroup.type_exact
+#print axioms TruncatedSemigroup.all_indices_are_pseudo
+#print axioms TruncatedSemigroup.enumeration_injective
+#print axioms TruncatedSemigroup.type_regimes
+
+#check RectangularSemigroup.integer_type_exact
+#check RectangularSemigroup.all_indices_are_pseudo
+#check RectangularSemigroup.frobenius_exact
+#check RectangularSemigroup.atom_iff_generator
+#print axioms RectangularSemigroup.integer_type_exact
+#print axioms RectangularSemigroup.all_indices_are_pseudo
+#print axioms RectangularSemigroup.frobenius_exact
+#print axioms RectangularSemigroup.atom_iff_generator

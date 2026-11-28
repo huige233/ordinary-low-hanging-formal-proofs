@@ -1,0 +1,14 @@
+lean/.lake/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+paper/.tectonic/
+paper/.build/
+paper/.preview-*.png
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz

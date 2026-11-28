@@ -1,0 +1,25 @@
+name = "extremal_discrete_structures"
+version = "1.0.0"
+defaultTargets = ["Subcritical", "Band", "TightThreshold", "RectangularSemigroup", "PackingAll"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "EvenPacking"
+
+[[lean_lib]]
+name = "Subcritical"
+
+[[lean_lib]]
+name = "Band"
+
+[[lean_lib]]
+name = "TruncatedSemigroup"
+
+[[lean_lib]]
+name = "TightThreshold"
+
+[[lean_lib]]
+name = "RectangularSemigroup"
+
+[[lean_lib]]
+name = "PackingAll"

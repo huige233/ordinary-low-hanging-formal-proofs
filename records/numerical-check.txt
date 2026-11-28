@@ -1,0 +1,38 @@
+Python standard library. Each command was run separately from the repository root.
+
+$ python scripts/check_graph.py
+p  step  radius  least_gap  least_period  tight_midpoint
+ 4     8       4         12            13              13
+ 5    10       6         25            26              26
+ 6    12       8         42            43              43
+ 7    14      10         63            64              64
+ 8    16      12         88            89              89
+32    64      60       1888          1889            1889
+Breadth-first search verified every parameter from 4 through 32.
+[exit 0]
+
+$ python scripts/check_partitions.py
+29/10  n,k,S,e,f,r,v,min_proper_slack,demand,available = (3160, 1090, 4582, 867, 6, 111, 106, 1737, 1740, 1739)
+35/12  n,k,S,e,f,r,v,min_proper_slack,demand,available = (3744, 1284, 5460, 1012, 6, 160, 106, 2027, 2030, 2029)
+47/16  n,k,S,e,f,r,v,min_proper_slack,demand,available = (3712, 1264, 5452, 984, 6, 192, 82, 1971, 1974, 1973)
+74/25  n,k,S,e,f,r,v,min_proper_slack,demand,available = (3625, 1225, 5365, 941, 6, 221, 57, 1884, 1888, 1886)
+3  n,k,S,e,f,r,v,min_proper_slack,demand,available = (3002, 1001, 4503, 749, 6, 236, 10, 1500, 1504, 1502)
+20 reduced slopes with denominator <= 25, two instances per slope: passed
+[exit 0]
+
+$ python scripts/check_semigroups.py
+Rectangles, 2 <= m <= h <= 32: 496 cases
+Conservative range: 6502 cases; Apery entries: 781991
+Cases by c<M, c=M, c>M: [3146, 353, 3003]
+Sharp range: 20903 cases; Apery entries: 3002463
+Dilation below, at, and above the Apery threshold: [4085, 968, 15850]
+Dilation below, at, and above the PF threshold: [4715, 1067, 15121]
+Neither table, only Apery table, both tables: [4085, 630, 16188]
+Rectangle m=3, h=5: ((15, 16, 20, 21), [25, 26, 49, 54, 59], 59)
+M=3, h=5, c=2, d=5: ((17, 22, 42, 47), [71, 96, 109, 114, 121], 121)
+M=3, h=5, c=3, d=5: ((18, 23, 43, 48), [74, 99, 111, 116, 121, 124], 124)
+M=3, h=5, c=4, d=5: ((19, 24, 44, 49), [77, 102, 113, 118, 123, 127, 128], 128)
+M=2, h=8, c=1, d=3: ((17, 20, 41, 44), [147], 147)
+M=2, h=8, c=1, d=4: ((17, 21, 49, 53), [130, 162], 162)
+M=2, h=8, c=1, d=5: ((17, 22, 57, 62), [97, 137, 177], 177)
+[exit 0]

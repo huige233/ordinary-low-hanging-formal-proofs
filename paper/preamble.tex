@@ -1,0 +1,32 @@
+\usepackage[a4paper,top=23mm,bottom=24mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{fontspec}
+\ifdefined\ChineseEdition
+  \usepackage{xeCJK}
+  \setCJKmainfont[Script=Default,AutoFakeBold=1.5]{gbsn00lp.ttf}
+  \setCJKmonofont[Script=Default]{gbsn00lp.ttf}
+  \linespread{1.14}
+  \renewcommand{\refname}{参考文献}
+\fi
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.5pt plus .3pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sseq}{(1,s,s,\ldots)}
+\newcommand{\brk}{\medskip\noindent}
+\newcommand{\finish}{\unskip\nobreak\hfill\(\square\)\par}
+\newcommand{\codeword}[1]{\mbox{\normalfont\small\ttfamily\detokenize{#1}}}
+\newcommand{\fieldheading}[1]{\brk{\bfseries #1}\enspace}
+\newcounter{claim}[section]
+\newcommand{\claim}[2]{\refstepcounter{claim}\brk{\bfseries #1~\thesection.\arabic{claim}.}\enspace #2\par\smallskip}
+\newcommand{\masthead}[3]{%
+  \begingroup\centering
+  {\LARGE\bfseries #1\par}\vspace{5pt}
+  {\large #2\par}\vspace{7pt}
+  {\small #3\par}\endgroup\medskip}
+\newcommand{\abstracttext}[2]{\noindent{\bfseries #1}\enspace #2\par\medskip}
+\newcommand{\biblio}{\bibliographystyle{abbrv}\bibliography{references}}
