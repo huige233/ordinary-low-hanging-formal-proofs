@@ -2,6 +2,10 @@
 
 [中文](README.md) · [Repository home](../README.en.md)
 
+## Parallel addition-subtraction chains for variable-base scalar multiplication
+
+At minimum depth, one, three and nine targets attain the three largest signed work values for $k\ge6$. Subtraction saves exactly one group operation for $2^k-9$ when $k\ge5$, and two for $2^k-17$ when $k\ge7$. [Proofs and reproduction instructions (Chinese)](parallel-scalar-chains/README.md) · [English paper](parallel-scalar-chains/paper/paper-en.pdf) · [Chinese paper](parallel-scalar-chains/paper/paper-zh.pdf) · [Prior-art review (Chinese)](parallel-scalar-chains/records/priority-zh.md)
+
 ## Caterpillar trees, Steiner triple systems and words with reversal (topics 1, 2 and 4)
 
 Topic 1 studies reconstruction of caterpillar trees with four spine vertices from their four-color polynomial. Topic 2 constructs a nonsequenceable Steiner triple system of order 27. Topic 4 determines that the avoidability index of the formula $\psi_4$ is 5 and that 30 is the sharp forcing length on four letters. [Results and proofs](trees-designs-words/README.en.md) · [English paper](trees-designs-words/paper/paper-en.pdf) · [Chinese paper](trees-designs-words/paper/paper-zh.pdf) · [Reproduction](trees-designs-words/REPRODUCE.md)

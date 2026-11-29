@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\input{../../tex/preamble.tex}
+\hypersetup{pdftitle={Work at minimum depth in parallel addition-subtraction chains},pdflang={en}}
+\begin{document}
+\masthead{Work at minimum depth in parallel\\addition-subtraction chains}{The three highest work levels and the families $2^k-9$, $2^k-17$}{Research manuscript\quad · \quad 30 November 2026\quad · \quad Prior to peer review}
+\abstracttext{Abstract.}{When only a run-time point is available, how much work can subtraction save at minimum depth? We classify the three largest signed work values on $2^{k-1}<n\le 2^k$. At $k\ge6$, one, three and nine targets attain these respective values. Subtraction saves exactly one gate for $2^k-9$ at $k\ge5$ and exactly two for $2^k-17$ at $k\ge7$. The six-round target $47$ saves one. Width two attains the bounds. A finite classification of pairs of required inputs supplies lower bounds at every width. Lean~4 checks the constructions and the induction over all depths.}
+
+\section{Model and results}
+A schedule starts with the positive integer $1$. In each round a gate reads two previously retained values $a,b$ and produces $a+b$ or, in the signed model, $|a-b|>0$. Doubling uses one gate. Gates in one round may share inputs and can read only the stock at the start of the round. All results remain available. Work counts gates, width bounds the gates per round, and depth counts rounds. With a run-time point $P$ in an abelian group, $a$ stands for $[a]P$ and negation is free. The target is the integer coefficient itself. No multiples of $P$ are supplied and no reduction modulo a point order is used.
+
+Fix $2^{k-1}<n\le2^k$. After $r$ rounds every value is at most $2^r$. The construction in Section~2 attains depth $k$, so $k$ is minimal. Let $W_+(k,n)$ and $W_\pm(k,n)$ denote the least work at that depth over all widths in the pure and signed models.
+
+\claim{Theorem}{Write $d=2^k-n$. For $k\ge3$ the greatest value of $W_\pm$ is $2k-2$, attained only at $d=1$. For $k\ge4$ the second-largest value is $2k-3$, attained precisely at $d\in\{2,3,5\}$.}
+\claim{Theorem}{For every $k\ge5$, at $n=2^k-9$ we have
+\[
+ W_+(k,n)=2k-3,\qquad W_\pm(k,n)=2k-4 .
+\]}
+\claim{Theorem}{For $k\ge6$, the third-largest value is $2k-4$, attained exactly at deficits $d\in T=\{4,6,7,9,10,11,13,19,21\}$.}
+\claim{Theorem}{At $n=2^k-17$ the pure and signed optima are $(2k-3,2k-5)$ for $k\ge7$. At $k=6$ they are $(8,7)$.}
+For Theorem~1.2 at $k=5$, one lane builds $7$ from $8$ and the original input while the other doubles $8$. Columns give the values produced in each round.
+\begin{center}
+\begin{tabular}{lccccc r}\toprule
+Model & 1 & 2 & 3 & 4 & 5 & Work\\\midrule
+Pure   & 2 & 3, 4 & 7, 8 & 16 & 23 & 7\\
+Signed & 2 & 4    & 8    & 7, 16 & 23 & 6\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Two-lane upper bounds}
+For $n<2^k$ write $h$ for its binary Hamming weight. Compute the powers $2,\ldots,2^{k-1}$ in one lane. In the other lane start with the least selected power and accumulate the selected powers in increasing order. A power at bit $i$ is available after round $i$ and can join the running sum in round $i+1$. The previous partial sum is ready by then. This uses $k-1$ doublings and $h-1$ additions, a minimum-depth binary construction already in the literature~\cite{gashkov,huang}. The endpoint $n=2^k$ takes $k$ doublings.
+
+\claim{Lemma}{If $n=2^k-1-2^j$ with $3\le j\le k-2$, a signed schedule reaches $n$ in $k$ rounds with at most $2k-1-j$ gates.}
+In round $j+1$ compute $2^j-1$ and $2^{j+1}$ from the available powers. Then accumulate $2^{j+1},\ldots,2^{k-1}$ in that order. The $k-1$ doublings, one subtraction and $k-1-j$ additions give the bound. Equivalently the signed digits represent
+\[
+ n=-1+2^j+\sum_{i=j+1}^{k-1}2^i .
+\]
+Such right-to-left signed accumulations fit the scheduling model of Phalakarn, Phalakarn and Suppakitpaisarn~\cite{parallel}.\finish
+
+If two or more bits among the $k$ digits are zero, the binary work is at most $2k-4$. For a single zero at $j=0,1,2$, the deficits are $2,3,5$ and the binary work is $2k-3$. Every other single zero saves at least one further gate by the lemma. For the endpoint $k\le2k-4$ when $k\ge4$. With $j=3$ these constructions give both upper bounds in Theorem~1.2.
+
+\fieldheading{The Mersenne endpoint.}
+Producing $2^r-1$ at round $r\ge2$ requires the unordered pair $2^{r-1},2^{r-1}-1$. A difference cannot cross the previous maximum; an addition has total deficit one from twice that maximum. Producing the maximum $2^{r-1}$ forces a doubling. Applying these observations backwards forces
+\[
+ \{1\}\ \cup\ \{2^i,\,2^i-1:1\le i<k\}\ \cup\ \{2^k-1\}.
+\]
+For $k\ge2$ this set has $2k-1$ distinct values, including the free input. The ladder produces it in $2k-2$ gates. This pure ladder and its uniqueness already appear in Gashkov and Sergeev~\cite[Section~9]{gashkov}; the same parent argument survives subtraction. A single extra round permits the serial schedule of $k$ doublings followed by one subtraction.
+
+At $k=2$, both $3$ and $4$ take two gates. At $k=3$, each of $5,6,8$ takes three gates and $7$ takes four. These give the small endpoints of the first assertion in Theorem~1.1.
+
+\newpage
+\section{Lower bounds from pairs of parents}
+Let $s$ denote the gate model. For $1\le d\le9$ define $A_s(d)$ by the first two rows below. Write $B_s(d)$ for the minimum work through round four needed to hold some pair $16-i,16-j$ with $i,j\ge0$ and $i+j=d$. Equal parents may be read twice.
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}\toprule
+$d$ & 1&2&3&4&5&6&7&8&9\\\midrule
+$A_+(d)$   &1&2&2&3&2&3&3&4&2\\
+$A_\pm(d)$ &1&2&2&3&2&3&3&4&3\\
+$B_+(d)$   &7&6&6&5&6&5&5&4&6\\
+$B_\pm(d)$ &7&6&6&5&6&5&5&4&5\\\bottomrule
+\end{tabular}
+\end{center}
+The bottom rows are reproducible by starting with the stock $\{1\}$. For each stock $S$ at a given depth, form $C_s(S)$, the set of legal gate outputs. Enumerate each $S\cup T$ with $T\subseteq C_s(S)\setminus S$. Repeating four times gives 1929 pure and 1945 signed stocks. The cost of a stock is $|S|-1$ after duplicate computations are removed. Minimize this cost over stocks containing a valid pair for each column. Lean checks the needed lower bounds independently via certificates for joint availability of two values. At depth four the same check gives work at least five for each of $11,13,14$.
+
+\claim{Lemma}{Let $r\ge5$ and $1\le d\le9$. Before a final gate producing $2^r-d$ at round $r$, the prefix costs at least $2r-2-A_s(d)$. Thus the full schedule costs at least $2r-1-A_s(d)$.}
+The target exceeds $2^{r-1}$, so its parents sum to it. Write them as $2^{r-1}-i,2^{r-1}-j$ where $i+j=d$. At $r=5$, the table gives $B_s(d)=8-A_s(d)$, the required prefix bound. For $r\ge6$, both parents exceed $2^{r-2}$ since $i,j\le9<2^{r-2}$. Both must be produced in round $r-1$, costing at least $2-e$ gates there, where $e=1$ if $i=j$ and $0$ otherwise. For either row $A_s$, direct substitution for $0\le i\le j$, $1\le i+j\le9$, gives a positive $t\in\{i,j\}$ with $A_s(t)+e\le A_s(i+j)$. Applying the induction hypothesis before the gate for the parent of deficit $t$ gives a prefix bound
+\[
+ 2(r-1)-2-A_s(t)+(2-e)\ \ge\ 2r-2-A_s(d).
+\]
+The final gate costs at least one more.\finish
+
+For $d=2,3,5$ the lemma gives $2k-3$ in the signed model at $k\ge5$. The depth-four check covers $k=4$. Section~2 bounds every other non-Mersenne target by $2k-4$. For $d=9$ the two entries $2$ and $3$ give the respective lower bounds $2k-3$ and $2k-4$. This proves Theorems~1.1 and~1.2. The signed row already gives the third-level lower bound at $d=4,6,7,9$. The next section also covers $d=10,11,13,19,21$.
+
+\newpage
+\section{Joint lower bounds for the third level and for $2^k-17$}
+At round $r\ge6$ consider two required values $2^r-i,2^r-j$ with $0\le i<j$. Each row assigns a base cost $q$ to the indicated pairs. Use the greatest applicable cost. A pair outside all rows has cost zero.
+\begin{center}\small
+\begin{tabular}{lccp{7.3cm}}\toprule
+Gates & $q$ & $i+j\le$ & Conditions in addition to $i<j$\\\midrule
+Pure & 10 & 17 & If $i=0$, then $j\in\{1,2,3,5,9,17\}$. Exclude $(4,8),(4,12)$.\\
+Signed & 9 & 21 & If $i=0$, exclude $j\in\{8,12,14,15,16,17,18,20\}$.\\
+Signed & 8 & 17 & Exclude $(0,16)$.\\\bottomrule
+\end{tabular}\end{center}
+\claim{Lemma}{Holding a listed pair after round $r\ge6$ costs at least $q+2(r-6)$ gates.}
+For $r=6$, both values exceed $32$ and need distinct new gates. It suffices to inspect five-round prefixes costing at most seven, since eight prefix gates already give ten total. Starting at $\{1\}$, at each round choose any subset of previously unavailable legal outputs within the remaining budget. For every resulting stock $S$, form the list of $d\le21$ for which $64-d$ is a possible new output. Check $q\le |S|-1+2$ for every listed pair in this list. The same enumeration checks $|S|-1+1\ge8$ for each signed $d\in T$ and for pure $d=17$, and $|S|-1+1\ge7$ for signed $d=17$. Removing repeated gates can only reduce the prefix cost. Both retention and subtraction are allowed throughout the prefix in the signed model.
+
+For the induction, write $i=a+b$, $j=c+e$, where $a\le b$, $c\le e$. Each output exceeds the previous maximum, so each split comes from an addition. For every such split of a listed pair, the four parent deficits contain a listed pair of cost at least $q$. This finite assertion follows by testing $0\le a\le\lfloor i/2\rfloor$, $0\le c\le\lfloor j/2\rfloor$ against the three rows. Applying the induction hypothesis to that pair and charging two distinct new gates proves the lemma.\finish
+
+For a final deficit $17$, all splits are unequal. Every split pair has base cost at least $10$ for pure gates and $8$ for signed gates. Adding the final gate at $k=r+1$ gives $2k-3$ and $2k-5$. For $d\in T$, every unequal split has signed cost at least $9$. Equal splits occur only at $d=4,6,10$, where the single parent has deficit $2,3,5$, respectively. Its cost at depth $r$ is at least $2r-3$ by Section~3. Each case gives $2k-4$ after the final gate.
+
+\newpage
+\section{Attainment and exclusion across the interval}
+The pure binary chain for $2^k-17$ costs $2k-3$ and the signed construction of Section~2 with $j=4$ costs $2k-5$. At $k=6$ both models attain the initial lower bounds from Section~4. The pure chain saves one more gate here by building $21$ and $26$ from a shared $13$.
+\begin{center}
+\begin{tabular}{lccccccr}\toprule
+Model & 1 & 2 & 3 & 4 & 5 & 6 & Work\\\midrule
+Pure & 2 & 4 & 5,8 & 13 & 21,26 & 47 & 8\\
+Signed & 2 & 4 & 8 & 16 & 15,32 & 47 & 7\\\bottomrule
+\end{tabular}\end{center}
+For example, $111=128-17$ has optima $(11,9)$. The cheap six-round pure chain for $47$ does not also produce $64$. In order to extend an upper bound, we retain the power of two together with the second value.
+
+Write $E=\{1,2,3,5\}\cup T$. We show that for $r\ge6$, $0<n\le2^r$ and $2^r-n\notin E$, a two-lane signed schedule holds both $2^r$ and $n$ within $2r-4$ gates. At depth six, generate the powers through $64$. One spare gate by round five may produce a value from
+\[
+ \{3,5,6,7,9,10,12,14,15,17,18,20,24\}.
+\]
+Testing these choices and one final gate for $n$ covers every required $1\le n\le64$. The Lean witness records which earlier round holds the spare gate for each target.
+
+Now pass from $r$ to $r+1$. For $n>2^r$, apply the induction hypothesis to $n-2^r$, which has the same deficit relative to $2^r$. Double the retained power and add it to the retained target in parallel. For $n\le2^r$ and $2^r-n\notin\{1,2,3,5\}$, the two-output construction in \codeword{sharp_pair} holds $2^r,n$ within $2r-3$ gates. One further doubling suffices. For $b=2^r-n\in\{1,2,3,5\}$, prepare $b$ alongside the powers by round three, using at most one extra gate. Compute $2^r-b$ and $2^{r+1}$ together in round $r+1$. The cost is at most $r+3\le 2(r+1)-4$.
+
+If $n<2^k$, omit the last doubling that produces $2^k$. This leaves at most $2k-5$ gates outside $E$. The endpoint $2^k$ takes $k$ gates. At the nine deficits in $T$, Section~2 already gives the matching $2k-4$ upper bound. The larger two tiers occupy exactly the other four deficits in $E$. This proves the equivalence on the entire interval.
+
+\newpage
+\section{Prior results and scope of the claims}
+Gashkov and Sergeev give the minimum-depth binary construction in Section~3, the pure Mersenne ladder in Section~9, and a five-round, seven-gate chain for $27=32-5$ in their discussion of depth~\cite{gashkov}. Thus the second tier already has a published instance with the right upper bound. Lemma~4 of Huang, Zhang and Lin gives the two-row binary construction~\cite{huang}. Substituting the bit weight $k-1$ gives the pure upper bound $2k-3$ for both missing-bit families. The eight-gate schedule for $47$ improves that bound by one.
+
+Theorem~1 of~\cite{parallel} records the minimum round count with two processors. Section~3 optimizes time for right-to-left signed-digit representations. Counting the operations of Section~2's digits within that architecture recovers the signed upper bound for $2^k-9$. The $q$-based chains in~\cite{qbased} use multi-operand steps. Volger~\cite{volger} and Moody and Tall~\cite{moody} treat sequential length. For instance $23=2^4+7$ already has optimal signed length six by the upper and lower bounds in~\cite[Theorem~1.1 and Proposition~2.1.6]{moody}. The schedule on page~1 attains it in five rounds. The weight-three result following their Theorem~1.1 likewise gives the signed lower bound five for $11,13,14$. For $k\ge7$, computing $2^k$, then subtracting $8$ and $1$, uses $k+2<2k-4$ gates at depth $k+2$. Thus sequential bounds alone cannot prove the signed lower bound in Theorem~1.2.
+
+The same family already separates sequential lengths for sufficiently large $k$. Indeed, its Hamming weight is $k-1$. Applying Sch\"onhage's pure-chain bound~\cite{schonhage} gives $\ell_+(2^k-9)\ge\log_2(2^k-9)+\log_2(k-1)-2.13>k+2$ for $k\ge19$, while the two subtractions above give $\ell_\pm\le k+2$. This is a consequence of the published bound; its gap need not be one. Theorem~1.2 fixes the depth first.
+
+Abbas and Gustafsson impose a depth constraint in an integer program; their example with $23$ has three simultaneous targets~\cite[Sections~III-C and IV]{abbas}. Vos, Conti and Erkin optimize addition chains at bounded depth by MaxSAT~\cite[Section~5]{vos}. With unit weights, an exact exponent and just the initial power, their solver covers the pure single-target problem for each fixed $n$. Our search through 29 November 2026 found no statement of the unrestricted-width equivalence for the second-largest signed optimum in Theorem~1.1 or of both all-$k$ optima in Theorem~1.2. These two statements are the candidates for novelty. The accompanying priority review records sources, locations and the limits of this assessment.
+
+N\"ocker's Algorithm~2 gives an earlier two-processor binary construction~\cite{noecker}. At $47$ the published sequential tables give pure and signed lengths eight and seven~\cite{tables}. The schedules in Section~5 attain these at depth six. The signed table also gives length eight for $53,55,57,58$, four of the nine initial third-tier targets. Our extended search on 30 November 2026 located no general fixed-depth two-gate separation for $2^k-17$ or signed classification by the set $T$.
+
+\fieldheading{Points and coordinates.}
+Every gate acts on $[a]P,[b]P$ by the additive group laws. A separate ring lemma uses the extended twisted Edwards formula for $a=-1$~\cite{hisil}. Write $XY=ZT$ and $Y^2-X^2=Z^2+\delta T^2$. Negation sends $(X,Y,Z,T)$ to $(-X,Y,Z,-T)$ and preserves both equations. The proof checks the cross-multiplied affine addition and subtraction identities over every commutative ring, as well as $X'Y'=Z'T'$ for the output. Reading affine fractions requires invertible denominators. When linear operations and fixed-scalar products are free, the formula factors into two successive layers of four independent variable products each.
+
+\newpage
+\section*{Formalization and reproducibility}
+The topic README gives the build and axiom-audit commands for Lean~4.28.0. The three classifications in \codeword{Chains.lean} are \codeword{highest_iff}, \codeword{second_iff} and \codeword{third_iff}. The two separation theorems are \codeword{separation} and \codeword{separation_seventeen}. The boundary case is \codeword{forty_seven}. Each optimum includes a width-two witness and an arbitrary-width lower bound.
+
+The finite search in \codeword{JointSearch.lean} covers all prefixes within budget. Lean checks its certificates in \codeword{JointBase.lean} and the induction in \codeword{Joint.lean}. Independent Python code checks both widths and models through target $32$, deficit $17$ at depths $6$--$10$, and the pair table and its closure. It tests all signed deficits $0$--$31$ at depths $6$--$10$, including the full six-round interval. A separate script checks 512 point operations over $\mathbb F_{17}$. AI assistance was used in drafting and formalization.
+\begingroup\small\biblio\endgroup
+\end{document}

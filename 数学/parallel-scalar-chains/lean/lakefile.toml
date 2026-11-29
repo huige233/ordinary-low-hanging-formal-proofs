@@ -1,0 +1,9 @@
+name = "parallel_scalar_chains"
+version = "0.1.0"
+defaultTargets = ["Chains"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Chains"
