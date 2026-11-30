@@ -4,7 +4,7 @@
 
 ## 未知基点标量乘法的并行加减链
 
-固定任意正整数 $d$，对 $2^k-d$ 的最小深度标量乘法，纯加、加减的最优工作量最终逐轮恰增两门。若 $d$ 有 $L$ 个二进制位，$k\ge5L+1$ 即可。专题还给出 $1\le d\le33$ 从七轮起的精确值，并分类整个区间中加减工作量最高的三层。[Lean 证明、坐标引理与复现](parallel-scalar-chains/README.md) · [中文论文](parallel-scalar-chains/paper/paper-zh.pdf) · [English paper](parallel-scalar-chains/paper/paper-en.pdf) · [首创性核查](parallel-scalar-chains/records/priority-zh.md)
+固定任意正整数 $d$，对 $2^k-d$ 的最小深度标量乘法，纯加、加减的最优工作量最终逐轮恰增两门。若 $d$ 有 $L$ 个二进制位，$k\ge5L+1$ 即可。在每个合法深度，$\lceil10L/3\rceil$ 个通道足以达到无限宽最优值。专题还给出 $1\le d\le33$ 从七轮起的精确工作量和最少通道数，并分类加减工作量最高的三层。[Lean 证明、坐标引理与复现](parallel-scalar-chains/README.md) · [中文论文](parallel-scalar-chains/paper/paper-zh.pdf) · [English paper](parallel-scalar-chains/paper/paper-en.pdf) · [首创性核查](parallel-scalar-chains/records/priority-zh.md)
 
 ## 毛虫树、Steiner 三元系与带反转的词（第 1、2、4 题）
 

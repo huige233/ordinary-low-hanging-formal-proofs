@@ -4,7 +4,7 @@
 
 ## Parallel addition-subtraction chains for variable-base scalar multiplication
 
-For every fixed positive $d$, the minimum-depth work for $2^k-d$ eventually rises by exactly two gates per round in the pure and signed models. If $d$ has $L$ binary digits, $k\ge5L+1$ suffices. The topic gives exact values for deficits through 33 from depth seven and classifies the three highest signed work levels on the full interval. [Proofs and reproduction instructions (Chinese)](parallel-scalar-chains/README.md) · [English paper](parallel-scalar-chains/paper/paper-en.pdf) · [Chinese paper](parallel-scalar-chains/paper/paper-zh.pdf) · [Prior-art review (Chinese)](parallel-scalar-chains/records/priority-zh.md)
+For every fixed positive $d$ with $L$ binary digits, the minimum-depth work for $2^k-d$ rises by exactly two gates per round from $k=5L+1$ in both models. At every admissible depth, $\lceil10L/3\rceil$ lanes suffice to attain unrestricted minimum work. The topic gives exact work and widths for deficits through 33 from depth seven and classifies the three highest signed work levels. [Proofs and reproduction instructions (Chinese)](parallel-scalar-chains/README.md) · [English paper](parallel-scalar-chains/paper/paper-en.pdf) · [Chinese paper](parallel-scalar-chains/paper/paper-zh.pdf) · [Prior-art review (Chinese)](parallel-scalar-chains/records/priority-zh.md)
 
 ## Caterpillar trees, Steiner triple systems and words with reversal (topics 1, 2 and 4)
 

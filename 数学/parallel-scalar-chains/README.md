@@ -49,6 +49,14 @@ $K$ 给出可计算的充分阈值。下表的**最早稳定深度**由 Python �
 | 35 | 纯加 | 10 → 12 | 7 | $2k-4$ |
 | 35 | 加减 | 9 → 11 | 7 | $2k-5$ |
 
+## 达到最优工作量需要多少个通道
+
+设单个目标 $n$ 的最小深度是 $k$，无限宽下的最少门数为 $C$。在纯加和加减模型中，只要 $2(C-k+1)\le3w$，就存在宽度至多 $w$、在 $k$ 轮恰用 $C$ 门的调度。特别地，$C\le k+2$ 时两个通道就够。例如 $23P$ 的五轮纯加最优值为七门，正好满足这一判据。[宽度判据及重排证明](lean/Chains/Width.lean)
+
+对 $2^k-d$，若 $d>0$ 有 $L$ 个二进制位，**每个合法深度** $k\ge L+1$ 都可用 $\lceil10L/3\rceil$ 个通道达到无限宽最优值。给定 $w\ge2$，要判定这个宽度是否对该 $d$ 的所有深度都够，只需检查 $L+1\le k\le5L+1$。该上界可以宽松。对 $1\le d\le33$、$k\ge7$，最少通道数恰为二，唯一例外是七轮计算 $96P$，连续倍增到 $64P$ 再加已保留的 $32P$ 即可。[统一宽度上界](lean/Chains/Width.lean) · [前 33 个亏损的精确分类](lean/Chains.lean)
+
+按每个标量自己的最小深度，Python 对 $2\le n\le1024$ 的全部 1023 个目标逐一比较。两种模型各有 55 个目标单通道可达最优，968 个目标恰需双通道。任意标量上双通道是否总能达到无限宽最优仍未解决。若存在反例，它必须同时满足 $n\ge1025$ 和 $C\ge k+3$。前一个限制来自有限计算，后一个来自一般定理。[有限枚举脚本](scripts/width_frontier.py)
+
 ## 33 个固定亏损的最优工作量
 
 令 $d=2^k-n$，$h(x)$ 表示 $x$ 的二进制展开中有多少个 $1$。在每一个 $k\ge7$，知道 $d$ 就能读出两种最优值。
@@ -71,7 +79,7 @@ $K$ 给出可计算的充分阈值。下表的**最早稳定深度**由 Python �
 
 ## 论文与首创性核查
 
-两版论文第 6 节给出前 33 个亏损的精确值，第 7 节证明任意固定正亏损的最终稳定律，第 8 节解释如何求最早稳定深度。Altman 的顺序稳定定理研究固定整数反复倍增后的链长。Gashkov–Sergeev 的渐近构造对本问题允许多一轮。已查来源中尚未定位到这里固定最小深度、对任意正亏损给出增量二与显式阈值的定理。[中文 TeX](paper/paper-zh.tex) · [English TeX](paper/paper-en.tex) · [共用参考文献](paper/references.bib) · [逐项文献核查](records/priority-zh.md)
+两版论文第 6 节给出前 33 个亏损的精确值，第 7 节证明任意固定正亏损的最终稳定律，第 8 节解释如何求最早稳定深度，第 9 节给出达到无限宽最优值的宽度条件。Altman 的顺序稳定定理研究固定整数反复倍增后的链长。Gashkov–Sergeev 的渐近构造对本问题允许多一轮。已查来源中尚未定位到这里固定最小深度、对任意正亏损给出增量二与显式阈值的定理。[中文 TeX](paper/paper-zh.tex) · [English TeX](paper/paper-en.tex) · [共用参考文献](paper/references.bib) · [逐项文献核查](records/priority-zh.md)
 
 ## 复现
 
@@ -86,7 +94,7 @@ python scripts/check_chains.py
 python scripts/check_edwards.py
 ```
 
-[加减链脚本](scripts/check_chains.py)独立枚举前四轮的可达集合，再从所需输出倒推父节点集合。在目标仍能沿用或取正差的轮次，脚本完整枚举这些选择。纯加和加减各按宽度二、无限宽运行，覆盖 $2\le n\le32$、第六轮的亏损 $1$ 至 $31$，以及第七至十一轮的亏损 $1$ 至 $33$。无限宽复算从六轮精确成本生成归纳下界，运行 `python scripts/check_chains.py --print-certificate` 可逐行对照 Lean 的十六进制表。[坐标脚本](scripts/check_edwards.py)在 $\mathbb F_{17}$、$d=3$ 的曲线上核对 512 次有符号点加。[公理审计](lean/Audit.lean)列出 25 项定理的传递公理依赖。首次编译五轮前缀的有限证书需要几分钟。
+[加减链脚本](scripts/check_chains.py)独立枚举前四轮的可达集合，再从所需输出倒推父节点集合。在目标仍能沿用或取正差的轮次，脚本完整枚举这些选择。纯加和加减各按宽度二、无限宽运行，覆盖 $2\le n\le32$、第六轮的亏损 $1$ 至 $31$，以及第七至十一轮的亏损 $1$ 至 $33$。无限宽复算从六轮精确成本生成归纳下界，运行 `python scripts/check_chains.py --print-certificate` 可逐行对照 Lean 的十六进制表。[坐标脚本](scripts/check_edwards.py)在 $\mathbb F_{17}$、$d=3$ 的曲线上核对 512 次有符号点加。[公理审计](lean/Audit.lean)列出 32 项定理的传递公理依赖。首次编译五轮前缀的有限证书需要几分钟。
 
 [稳定阈值脚本](scripts/stability_onset.py)给出纯加、加减两种模型从哪个深度起逐轮增二。默认无限宽，传 `--width 2` 可查双通道，`--threshold-only` 直接返回通用充分阈值。精确搜索的规模随亏损增长。复算第 8 节的表可运行：
 
@@ -94,6 +102,8 @@ python scripts/check_edwards.py
 python scripts/stability_onset.py 34 35
 python scripts/stability_onset.py --width 2 34 35
 ```
+
+运行 `python scripts/width_frontier.py --max-depth 10` 可复算第 9 节的 1023 个目标。程序先求双通道的最优门数，再检查无限宽能否少用至少一门。每个前缀分别记录已持有的值和下一轮可得的值。倒推时将所需输入取并集，同一输入可以被多个门共用。
 
 在专题目录中运行以下命令，使用与其他数学专题相同的 TeX 模板及字体包重建双语论文。
 

@@ -74,6 +74,12 @@ private theorem binary_work (s : Bool) (allows : WidthAllows bound 2) (hk : 2 �
   · exact run
   · exact allow_subtraction run
 
+theorem least_binary_work (s : Bool) (allows : WidthAllows bound 2) (hk : 2 ≤ k)
+    (pos : 0 < n) (hi : n ≤ 2^k) : ∃ cost, LeastWork s bound k n cost ∧ cost ≤ 2*k-2 := by
+  obtain ⟨_,witness,cheap⟩ := binary_work s allows hk pos hi
+  obtain ⟨cost,attains,lower⟩ := least_exists witness
+  exact ⟨cost,⟨attains,lower⟩,Nat.le_trans (lower _ witness) cheap⟩
+
 private theorem target_bounds (hk : stabilityThreshold d ≤ k) : 2 ≤ k ∧ d < 2^k := by
   unfold stabilityThreshold at hk
   exact ⟨by omega, Nat.lt_of_lt_of_le Nat.lt_log2_self (Nat.pow_le_pow_right (by decide) (by omega))⟩
@@ -103,11 +109,10 @@ theorem fixed_deficit_eventually (s : Bool) (bound : Option Nat) (allows : Width
     (pos : 0 < d) : ∃ initial, ∀ k, stabilityThreshold d ≤ k →
       LeastWork s bound k (2^k-d) (initial + 2*(k-stabilityThreshold d)) := by
   obtain ⟨depth,hi⟩ := target_bounds (Nat.le_refl (stabilityThreshold d))
-  obtain ⟨_,realized,_⟩ := binary_work s allows depth (by omega : 0 < 2^(stabilityThreshold d)-d) (by omega)
-  obtain ⟨initial,attains,minimal⟩ := least_exists realized
+  obtain ⟨initial,optimal,_⟩ := least_binary_work s allows depth (by omega : 0 < 2^(stabilityThreshold d)-d) (by omega)
   refine ⟨initial,fun k hk => ?_⟩
   induction hk with
-  | refl => simpa using (show LeastWork s bound _ _ initial from ⟨attains,minimal⟩)
+  | refl => simpa using optimal
   | @step k hk ih =>
     have next := eventual_deficit_step s allows pos hk ih
     simpa only [Nat.succ_sub hk,Nat.mul_succ,Nat.add_assoc] using next

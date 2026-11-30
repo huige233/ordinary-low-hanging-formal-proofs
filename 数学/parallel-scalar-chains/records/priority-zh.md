@@ -67,6 +67,14 @@ Altman 的定理 1.5 给出经典的顺序纯加稳定性。固定 $m$ 后，存
 
 本次候选贡献是对每个 $d>0$ 找到可增删的双门轮次，推出两种模型的最优工作量在显式对数阈值后逐轮恰增二。对给定模型和宽度，最早稳定深度可由一个有限区间的精确计算确定。$d=34,35$ 的数值由随稿 Python 复算。一般性的结论及阈值已由 Lean 对所有参数验证。以上来源中尚未定位到同题定理。[一般定理](../lean/Chains/Eventual.lean) · [增删一轮的引理](../lean/Chains/DepthShift.lean) · [最早阈值复算](../scripts/stability_onset.py)
 
+## 达到无限宽最优值的通道数
+
+2026 年 11 月 30 日，按 *minimum-depth parallel addition chains, optimal work, two processors* 以及 *minimum processors, critical path, binary precedence graph* 分别核查标量链和调度文献。Nöcker 的算法 2 已用双处理器达到最小深度。Gashkov–Sergeev 给出最小深度的二进制工作量上界。这里要求同一调度同时达到无限宽下的最少门数。给定依赖图时，Coffman–Graham 的算法已能求双处理器最短调度，Fernandez–Bussell 还专门研究了在关键路径长度内完成给定图所需的处理器数。处理器最小化本身已有长期研究。[Nöcker 算法 2](https://doi.org/10.1145/345542.345645) · [Gashkov–Sergeev](https://www.mathnet.ru/eng/dm80) · [Coffman–Graham](https://doi.org/10.1007/BF00288685) · [Fernandez–Bussell 的摘要](https://dlnext.acm.org/doi/10.1109/TC.1973.5009153)
+
+Brent 的引理 2 给出 $w$ 个处理器的用时上界 $k+(C-k)/w$。轮数取整后，在 $C-k<w$ 时即可推出仍为 $k$ 轮。本文利用后一轮每个门最多读取两个输入，把充分范围扩大到 $2(C-k+1)\le3w$，包括 $w=2,C=k+2$ 的边界。再结合固定亏损的稳定律，得到与 $k$ 无关的 $\lceil10L/3\rceil$ 通道上界。所查论文中尚未定位到这个固定亏损的上界。这个核查并未确定二元依赖图重排不等式在一般调度文献中的最早出处。[Brent 原文引理 2](https://maths-people.anu.edu.au/brent/pd/rpb022.pdf) · [本专题形式化](../lean/Chains/Width.lean)
+
+单通道部分还与经典纯加链的一个小步分类重合。单通道若在某轮不提高最大值，随后即使一直倍增也达不到 $2^{k-1}<n$，故最小深度的每个单通道门都是提高最大值的加法。二进制位重为一或二的目标恰可在 $k$ 门达到，这已解释有限区间中的 55 个单通道目标。本次 Python 对其余 968 个目标另外排查了无限宽调度能否优于双通道，结果仅覆盖 $2\le n\le1024$。[Thurber 对既有小步下界的回顾](https://msp.org/pjm/1973/49-1/pjm-v49-n1-p25-p.pdf) · [Clift 对零、一个小步的说明](https://additionchains.com/crouton.pdf) · [可复算的宽度比较](../scripts/width_frontier.py)
+
 ## 逐实例求解与模型边界
 
 - Abbas 与 Gustafsson 的整数规划可加入深度约束（第 III-C 节）。第 IV 节含 23 的计算要求同时产生 $\{23,41,67\}$，多个目标可以共享运算。Vos、Conti 与 Erkin 的 MaxSAT 模型更为接近（第 5.1 至 5.3 节，特别是式 (7)）。令平方与普通乘法同价，取精确整数指数且只给初始一次幂，就可以对固定 $n$ 求本文的纯加最优值。其表 1 报告求解时间。逐个可求解的事实已有明确先例。[Abbas 与 Gustafsson 原文](https://arxiv.org/html/2306.15002) · [Vos 等人原文](https://www.usenix.org/system/files/usenixsecurity25-vos.pdf)

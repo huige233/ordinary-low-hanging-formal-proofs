@@ -20,6 +20,13 @@ import Chains
 #print axioms Chains.eventual_deficit_step
 #print axioms Chains.fixed_deficit_eventually
 #print axioms Chains.serial_ceiling_gap
+#print axioms Chains.Width.fit_of_surplus
+#print axioms Chains.Width.optimal_at_width
+#print axioms Chains.Width.two_lanes_of_two_extra
+#print axioms Chains.Width.stable_width_iff
+#print axioms Chains.Width.all_depths_iff
+#print axioms Chains.Width.fixed_deficit_width
+#print axioms Chains.band_width_frontier
 #print axioms Chains.gate_on_points
 #print axioms Chains.Edwards.two_layers
 #print axioms Chains.Edwards.negate_onCurve

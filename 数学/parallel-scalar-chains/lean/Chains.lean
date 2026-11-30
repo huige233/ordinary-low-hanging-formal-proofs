@@ -5,7 +5,7 @@ import Chains.Edwards
 import Chains.Group
 import Chains.Joint
 import Chains.Stability
-import Chains.Eventual
+import Chains.Width
 
 namespace Chains
 
@@ -182,6 +182,46 @@ theorem fixed_deficit_band (s : Bool) (hk : 7 ≤ k) (pos : 0 < d) (small : d �
     Optimal s k (2^k-d) (Stability.atSeven s d + 2*(k-7)) := by
   exact ⟨band_upper s hk pos small, fun _ _ _ run hit =>
     Stability.single_lower run hk ⟨d,by omega⟩ pos hit⟩
+
+private theorem least_of_optimal (opt : Optimal s k n cost) (allows : WidthAllows bound 2) :
+    LeastWork s bound k n cost := by
+  obtain ⟨paid,stock,run,hit,le⟩ := opt.1
+  have same := Nat.le_antisymm le (opt.2 _ _ _ run hit)
+  refine ⟨same ▸ (show WorkAt s bound k n paid from ⟨2,stock,allows,run,hit⟩),?_⟩
+  rintro _ ⟨_,_,_,other,member⟩
+  exact opt.2 _ _ _ other member
+
+private theorem work_le_slots (run : Run s lanes k work stock) : work ≤ k*lanes := by
+  induction run with
+  | start => simp
+  | step _ batch _ fits ih => rw [Nat.succ_mul]; omega
+
+private theorem seven_serial : ∀ (s : Bool) (d : Fin 34), 0 < d.val →
+    7 ≤ Stability.atSeven s d.val ∧ (Stability.atSeven s d.val ≤ 7 → d.val = 32) := by decide +kernel
+
+theorem band_width_frontier (s : Bool) (hk : 7 ≤ k) (pos : 0 < d) (small : d ≤ 33) :
+    Width.Matches s cap k (2^k-d) ↔ 2 ≤ cap ∨ (cap = 1 ∧ k = 7 ∧ d = 32) := by
+  have opt := fixed_deficit_band s hk pos small
+  have free := least_of_optimal (bound := none) opt trivial
+  constructor
+  · rintro ⟨_,_,limited⟩
+    by_cases wide : 2 ≤ cap
+    · exact Or.inl wide
+    right
+    obtain ⟨lanes,_,fit,run,hit⟩ := limited.1
+    change lanes ≤ cap at fit
+    have slots := work_le_slots run
+    have lower := opt.2 _ _ _ run hit
+    obtain ⟨base,unique⟩ := seven_serial s ⟨d,by omega⟩ pos
+    change 7 ≤ Stability.atSeven s d at base
+    change Stability.atSeven s d ≤ 7 → d = 32 at unique
+    rcases (show lanes = 0 ∨ lanes = 1 by omega) with zero|one
+    · simp [zero] at slots; omega
+    · simp [one] at slots; exact ⟨by omega,by omega,unique (by omega)⟩
+  · rintro (wide|⟨rfl,rfl,rfl⟩)
+    · exact ⟨_,free,least_of_optimal opt wide⟩
+    · change LeastWork s none 7 96 7 at free
+      exact ⟨7,free,Width.optimal_at_width free (by decide) (by decide)⟩
 
 theorem fixed_deficit_step (s : Bool) (hk : 7 ≤ k) (pos : 0 < d) (small : d ≤ 33)
     (opt : Optimal s k (2^k-d) cost) : Optimal s (k+1) (2^(k+1)-d) (cost+2) := by

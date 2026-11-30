@@ -3,7 +3,7 @@
 \hypersetup{pdftitle={Work at minimum depth in parallel addition-subtraction chains},pdflang={en}}
 \begin{document}
 \masthead{Work at minimum depth in parallel\\addition-subtraction chains}{Eventual stability at every fixed deficit and the three highest work levels}{Research manuscript\quad · \quad 30 November 2026\quad · \quad Prior to peer review}
-\abstracttext{Abstract.}{Fix $d>0$ and a width of at least two, or allow unlimited width. At minimum depth $k$, the least work to reach $2^k-d$ eventually increases by exactly two per round in both the pure and signed models. If $d$ has $L$ binary digits, $k\ge5L+1$ suffices. The proof identifies a two-gate round that can be inserted or removed. For $1\le d\le33$ we give both exact work values from $k=7$, attained at width two. On the full interval $2^{k-1}<n\le2^k$, one, three and nine targets attain the highest signed work levels for $k\ge6$. Lean~4 verifies the theorems.}
+\abstracttext{Abstract.}{Fix $d>0$ and a width of at least two, or allow unlimited width. At minimum depth $k$, the least work to reach $2^k-d$ eventually increases by exactly two per round in both the pure and signed models. If $d$ has $L$ binary digits, $k\ge5L+1$ suffices. At every admissible depth, $\lceil10L/3\rceil$ lanes attain the unrestricted optimum. For $1\le d\le33$ we give both exact work values from $k=7$, attained at width two. On the full interval $2^{k-1}<n\le2^k$, one, three and nine targets attain the highest signed work levels for $k\ge6$. Lean~4 verifies the theorems.}
 
 \section{Model and results}
 A schedule starts with the positive integer $1$. In each round a gate reads two previously retained values $a,b$ and produces $a+b$ or, in the signed model, $|a-b|>0$. Doubling uses one gate. Gates in one round may share inputs and can read only the stock at the start of the round. All results remain available. Work counts gates, width bounds the gates per round, and depth counts rounds. With a run-time point $P$ in an abelian group, $a$ stands for $[a]P$ and negation is free. The target is the integer coefficient itself. No multiples of $P$ are supplied and no reduction modulo a point order is used.
@@ -194,6 +194,24 @@ Given a set of distinct required outputs at one round, choose for each either re
 In a one-lane run, a retained value $n$ at depth $k$ satisfies $n=2^k$ or $4n\le3\cdot2^k$. To see this, at depth $r$ at most one value exceeds $2^{r-1}$ for $r\ge1$. Adding distinct inputs in round $r+1$ therefore gives at most $2^r+2^{r-1}$. Doubling preserves the claim by induction, and a difference or an old value is at most $2^r$. The initial round is immediate. The endpoint $3\cdot2^{k-2}$ is attained by computing $2,3$ and then doubling. Thus for fixed $d>0$ there is no width-one schedule at minimum depth when $k\ge L+2$. For any two allowed widths, Theorem~7.1 makes their difference in optimal work constant from $K$ onwards. The pure and signed optima at a fixed width likewise have a constant eventual gap.
 
 \newpage
+\section{Width needed to attain minimum work}
+Let $C$ be the unrestricted minimum work for a single target $2^{k-1}<n\le2^k$, with $k\ge1$. A width cap $w$ matches unrestricted width if some $k$-round schedule at this cap uses exactly $C$ gates.
+
+\claim{Theorem}{In either model, width $w$ matches unrestricted width whenever
+\[2(C-k+1)\le3w.\]
+In particular, two lanes suffice whenever $C\le k+2$.}
+Every round must contain a gate. An empty round would leave at most $k-1$ doublings of the maximum and hence $n\le2^{k-1}$. Set $e=C-k$. A round with $m>w$ gates uses at least $w$ of the $e$ gates in excess of one per round. Since $e<2w$, at most one round can exceed the cap. If it is last, keep only the target. For $w=1$ the hypothesis gives $e=0$.
+
+Otherwise let the following round contain $t$ gates. The other $k-2$ rounds give $m+t\le e+2$. Since $m\ge w+1$, we have $2t\le w$ and $m+t\le2w$ for $w\ge2$. Keep one producer for each value from the wide round read by the next round. Its $t$ binary gates read at most $2t$ such values. Fill the remaining slots in the first round up to $w$ and postpone the other $m-w$ gates by one round. Their inputs are still available. Both rounds now fit, and the stock after the second contains every original value. All later gates can run at their original times.\finish
+
+\claim{Corollary}{If $d>0$ has $L$ binary digits, $\lceil10L/3\rceil$ lanes attain the unrestricted optimum for $2^k-d$ at every $k\ge L+1$. For any specified $w\ge2$, equality at all such depths can be decided by checking $L+1\le k\le K=5L+1$.}
+For $k\le K$, binary work gives $C\le2k-2$, hence $2(C-k+1)\le2(k-1)\le10L$. After $K$ the two work values increase at the same rate by Theorem~7.1. This proves both assertions.\finish
+
+\fieldheading{Exact widths.} For $1\le d\le33$ and $k\ge7$ the least matching width is two, except for $k=7,d=32$. There $96=64+32$ takes seven serial gates. Theorem~6.1 attains the optimum at width two throughout. Its depth-seven table has minimum seven only at $d=32$, and subsequent costs grow by two per round. A single lane has only $k$ slots.
+
+An exact Python comparison over $2\le n\le1024$ gives the same counts in both models. Of the 1023 targets, 55 attain the unrestricted optimum at width one and 968 first attain it at width two. Whether two lanes suffice for every scalar remains open here. Coffman and Graham optimize two-processor schedules for a given precedence graph~\cite{coffman}. Brent's simulation bound gives time at most $k+(C-k)/w$~\cite[Lemma~2]{brent}. The theorem above uses the two inputs of a gate to preserve the exact depth.
+
+\newpage
 \section{Prior results and scope of the claims}
 Gashkov and Sergeev give the minimum-depth binary construction in Section~3, the pure Mersenne ladder in Section~9, and a five-round, seven-gate chain for $27=32-5$ in their discussion of depth~\cite{gashkov}. Thus the second tier already has a published instance with the right upper bound. Lemma~4 of Huang, Zhang and Lin gives the two-row binary construction~\cite{huang}. For $2^k-9$ and $2^k-17$, bit weight $k-1$ gives the pure upper bound $2k-3$. The eight-gate schedule for $47$ improves that bound by one.
 
@@ -212,7 +230,7 @@ Every gate acts on $[a]P,[b]P$ by the additive group laws. A separate ring lemma
 
 \newpage
 \section*{Formalization and reproducibility}
-The topic README gives the build and axiom-audit commands for Lean~4.28.0. The public theorem \codeword{fixed_deficit_eventually} allows any positive deficit and any fixed width cap of at least two, including unrestricted width. \codeword{DepthShift.lean} proves that a suitably placed round can be removed or inserted. \codeword{fixed_deficit_band} gives the explicit constants and width-two witnesses for deficits through 33.
+The topic README gives the commands for Lean~4.28.0 and the independent Python searches. \codeword{fixed_deficit_eventually} proves stability by inserting or deleting a round. \codeword{Width.lean} checks the rescheduling and uniform width bound, and \codeword{band_width_frontier} gives the exact widths through deficit 33. The counts in Section~9 come from \codeword{width_frontier.py}.
 
 \codeword{JointBase.lean} checks the finite prefix search. \codeword{Stability.lean} proves closure of the pair table and verifies the binary-weight formula. Independent Python code checks both models at width two and unlimited width, through target $32$, all deficits $1$--$31$ at depth six, and $1$--$33$ at depths seven through eleven. It also regenerates the pair certificate. A separate script checks 512 point operations over $\mathbb F_{17}$. AI assistance was used in drafting and formalization.
 \begingroup\small\biblio\endgroup
