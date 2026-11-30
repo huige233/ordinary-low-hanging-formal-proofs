@@ -4,7 +4,7 @@
 
 ## 未知基点标量乘法的并行加减链
 
-在最小并行深度下，工作量最高的三层分别对应一个、三个和九个标量（$k\ge6$）。点减对 $2^k-9$ 从 $k=5$ 起恰省一次群运算，对 $2^k-17$ 从 $k=7$ 起恰省两次。[Lean 证明、坐标引理与复现](parallel-scalar-chains/README.md) · [中文论文](parallel-scalar-chains/paper/paper-zh.pdf) · [English paper](parallel-scalar-chains/paper/paper-en.pdf) · [首创性核查](parallel-scalar-chains/records/priority-zh.md)
+在最小并行深度下，加减工作量最高的三层分别对应一个、三个和九个标量（$k\ge6$）。对 $2^k-d$，固定 $1\le d\le33$，从 $k=7$ 起两种模型的最优工作量逐轮恰增两门。允许点减在 $d=9,18,25$ 时省一门，在 $d=17,33$ 时省两门。[Lean 证明、坐标引理与复现](parallel-scalar-chains/README.md) · [中文论文](parallel-scalar-chains/paper/paper-zh.pdf) · [English paper](parallel-scalar-chains/paper/paper-en.pdf) · [首创性核查](parallel-scalar-chains/records/priority-zh.md)
 
 ## 毛虫树、Steiner 三元系与带反转的词（第 1、2、4 题）
 

@@ -12,18 +12,7 @@ private theorem parents (prior : Run s width r w stock) (cap : 32 ≤ 2^r) (d : 
     (gate : Gate s stock (2^(r+1)-d.val)) :
     ∃ part : Fin (d.val+1), part.val ≤ d.val-part.val ∧
       2^r-part.val ∈ stock ∧ 2^r-(d.val-part.val) ∈ stock := by
-  rw [Nat.pow_succ] at gate
-  have lim := d.isLt
-  obtain ⟨left,hl,right,hr,sum⟩ := high_parents prior (by omega) gate
-  have bl := (bounds prior hl).2
-  have br := (bounds prior hr).2
-  by_cases order : right ≤ left
-  · refine ⟨⟨2^r-left,by omega⟩,by dsimp; omega,?_,?_⟩
-    · simpa only [show 2^r-(2^r-left) = left by omega] using hl
-    · simpa only [show 2^r-(d.val-(2^r-left)) = right by omega] using hr
-  · refine ⟨⟨2^r-right,by omega⟩,by dsimp; omega,?_,?_⟩
-    · simpa only [show 2^r-(2^r-right) = right by omega] using hr
-    · simpa only [show 2^r-(d.val-(2^r-right)) = left by omega] using hl
+  exact deficit_parents prior (by have := d.isLt; omega) gate
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in

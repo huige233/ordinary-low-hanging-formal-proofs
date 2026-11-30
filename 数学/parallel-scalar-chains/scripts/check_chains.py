@@ -1,9 +1,11 @@
+from argparse import ArgumentParser
 from functools import cache
 from itertools import combinations, combinations_with_replacement, product
 from math import inf
 
 
 THIRD_DEFICITS = {4, 6, 7, 9, 10, 11, 13, 19, 21}
+BAND_LIMIT = 33
 
 
 def outputs(stock, signed):
@@ -65,7 +67,27 @@ def near_ceiling_solver(fourth_round, signed, width):
                      if required & ~available == 0
                      if (fresh := (required & ~stock).bit_count()) <= limit)
             return min(costs, default=inf)
-        assert depth > 5 and max(deficits) < 2**(depth - 1)
+        previous = 2**(depth - 1)
+        assert depth > 5 and all(0 <= deficit < 2*previous for deficit in deficits)
+        if max(deficits) >= previous:
+            options = []
+            for deficit in deficits:
+                value = 2*previous - deficit
+                choices = [(1, (previous-left, previous-(value-left)))
+                           for left in range(max(1, value-previous), value//2 + 1)]
+                if value <= previous:
+                    choices.append((0, (previous-value,)))
+                    if signed:
+                        choices.extend((1, (previous-left, previous-(left+value)))
+                                       for left in range(1, previous-value+1))
+                options.append(choices)
+            best = inf
+            for split in product(*options):
+                work = sum(paid for paid, _ in split)
+                if width is None or work <= width:
+                    parents = frozenset(value for _, operands in split for value in operands)
+                    best = min(best, work + solve(depth-1, parents))
+            return best
         if width is not None and len(deficits) > width:
             return inf
         options = [[(part, deficit - part) for part in range(deficit // 2 + 1)]
@@ -102,7 +124,61 @@ def check_joint_bounds(signed, solve):
                 left, right, parents, cost)
 
 
-def check():
+def work_at_seven(signed, deficit):
+    if deficit == 33:
+        return 8 if signed else 10
+    binary = 12 - (deficit - 1).bit_count()
+    saving = {9: 1, 17: 2, 18: 1, 25: 1}.get(deficit, 0)
+    return binary - saving if signed else binary
+
+
+@cache
+def supporting_pairs(pair):
+    splits = [[(part, deficit - part) for part in range(deficit // 2 + 1)]
+              for deficit in sorted(set(pair))]
+    groups = []
+    for split in product(*splits):
+        parents = sorted({operand for operands in split for operand in operands})
+        groups.append([(left, right) for left, right in combinations_with_replacement(parents, 2)
+                       if right > 0 and (left == right or left + right <= BAND_LIMIT)])
+    return groups
+
+
+def check_stability_certificate(signed, solve, print_certificate):
+    pairs = [(left, right) for right in range(1, BAND_LIMIT + 1) for left in range(right + 1)
+             if left == right or left + right <= BAND_LIMIT]
+    table = {}
+    for pair in pairs:
+        targets = frozenset(pair)
+        exact = solve(6, targets)
+        if pair in {(0, 1), (1, 1)}:
+            table[pair] = exact
+        else:
+            forced = sum(64 - deficit > 32 for deficit in targets)
+            table[pair] = min(exact, 8 + forced)
+
+    def next_bound(pair):
+        previous = min(max(table[parent] for parent in group) for group in supporting_pairs(pair))
+        return len(set(pair)) + previous
+
+    while True:
+        revised = {pair: min(table[pair], next_bound(pair) - 2) for pair in pairs}
+        if revised == table:
+            break
+        table = revised
+    assert min(table.values()) > 0
+    for deficit in range(1, BAND_LIMIT + 1):
+        assert next_bound((deficit, deficit)) == work_at_seven(signed, deficit), (signed, deficit)
+    if print_certificate:
+        print(f"Depth-six certificate ({'add/subtract' if signed else 'add only'})")
+        for left in range((BAND_LIMIT + 1) // 2):
+            row = sum(table.get((left, right), 0) << (4 * right) for right in range(BAND_LIMIT + 1))
+            print(f"row {left:2d}  {row:#x}")
+        diagonal = sum(table[deficit, deficit] << (4 * deficit) for deficit in range(1, BAND_LIMIT + 1))
+        print(f"diagonal {diagonal:#x}")
+
+
+def check(print_certificate=False):
     for signed, width in product((False, True), (2, None)):
         states = {frozenset({1})}
         for depth in range(1, 6):
@@ -114,26 +190,30 @@ def check():
         solve = near_ceiling_solver(states, signed, width)
         if width is None:
             check_joint_bounds(signed, solve)
-        for depth in range(5, 11):
-            expected = {1: 2*depth - 2, 2: 2*depth - 3, 3: 2*depth - 3,
-                        5: 2*depth - 3, 9: 2*depth - (4 if signed else 3)}
+            check_stability_certificate(signed, solve, print_certificate)
+        for depth in range(5, 12):
+            if depth == 5:
+                expected = {1: 8, 2: 7, 3: 7, 5: 7, 9: 6 if signed else 7}
+            elif depth == 6:
+                expected = {d: work_at_seven(signed, d) - 2 for d in range(1, 32)}
+                if not signed:
+                    expected.update({17: 8, 25: 7})
+            else:
+                expected = {d: work_at_seven(signed, d) + 2*(depth - 7) for d in range(1, BAND_LIMIT + 1)}
             for deficit, work in expected.items():
                 actual = solve(depth, frozenset({deficit}))
-                assert actual == work, (depth, deficit, actual, work)
-            if depth >= 6:
-                pure = 8 if depth == 6 else 2*depth - 3
-                actual = solve(depth, frozenset({17}))
-                assert actual == (2*depth - 5 if signed else pure), (depth, actual)
-                if signed:
-                    third = {deficit for deficit in range(32)
-                             if solve(depth, frozenset({deficit})) == 2*depth - 4}
-                    assert third == THIRD_DEFICITS, (depth, third)
+                assert actual == work, (signed, width, depth, deficit, actual, work)
+            if signed and depth >= 6:
+                third = {deficit for deficit in range(32) if solve(depth, frozenset({deficit})) == 2*depth - 4}
+                assert third == THIRD_DEFICITS, (depth, third)
         mode = "add/subtract" if signed else "add only"
         print(f"{mode}, width {width or 'unbounded'}: all targets 2..32; "
-              "deficits 1,2,3,5,9 at depths 5..10; deficit 17 at depths 6..10; "
-              + ("signed third tier among deficits 0..31 at depths 6..10; " if signed else "")
-              + ("joint lower-bound certificate; " if width is None else "") + "OK")
+              "deficits 1..31 at depth 6 and 1..33 at depths 7..11; "
+              + ("signed third tier among deficits 0..31 at depths 6..11; " if signed else "")
+              + ("both joint lower-bound certificates; " if width is None else "") + "OK")
 
 
 if __name__ == "__main__":
-    check()
+    parser = ArgumentParser()
+    parser.add_argument('--print-certificate', action='store_true', help='print the packed Lean pair tables')
+    check(parser.parse_args().print_certificate)

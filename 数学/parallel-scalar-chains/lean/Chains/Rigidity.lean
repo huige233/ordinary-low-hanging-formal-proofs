@@ -34,7 +34,7 @@ private theorem two_members {batch : List Nat} (ha : a ∈ batch) (hb : b ∈ ba
     | cons second tail =>
       cases tail <;> simp_all <;> grind
 
-private theorem pair_rigid (run : Run signed width k work stock) (hk : 1 ≤ k)
+theorem pair_rigid (run : Run signed width k work stock) (hk : 1 ≤ k)
     (hi : 2^k ∈ stock) (lo : 2^k-1 ∈ stock) (budget : work ≤ 2*k-1) :
     work = 2*k-1 ∧ ∀ x, x ∈ stock ↔ x ∈ ladder k := by
   induction run with

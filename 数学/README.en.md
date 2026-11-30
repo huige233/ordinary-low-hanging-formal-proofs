@@ -4,7 +4,7 @@
 
 ## Parallel addition-subtraction chains for variable-base scalar multiplication
 
-At minimum depth, one, three and nine targets attain the three largest signed work values for $k\ge6$. Subtraction saves exactly one group operation for $2^k-9$ when $k\ge5$, and two for $2^k-17$ when $k\ge7$. [Proofs and reproduction instructions (Chinese)](parallel-scalar-chains/README.md) · [English paper](parallel-scalar-chains/paper/paper-en.pdf) · [Chinese paper](parallel-scalar-chains/paper/paper-zh.pdf) · [Prior-art review (Chinese)](parallel-scalar-chains/records/priority-zh.md)
+At minimum depth, one, three and nine targets attain the three largest signed work values for $k\ge6$. For $2^k-d$ with fixed $1\le d\le33$, both optima rise by exactly two gates per round from $k=7$. Subtraction saves one gate at $d=9,18,25$ and two at $d=17,33$. [Proofs and reproduction instructions (Chinese)](parallel-scalar-chains/README.md) · [English paper](parallel-scalar-chains/paper/paper-en.pdf) · [Chinese paper](parallel-scalar-chains/paper/paper-zh.pdf) · [Prior-art review (Chinese)](parallel-scalar-chains/records/priority-zh.md)
 
 ## Caterpillar trees, Steiner triple systems and words with reversal (topics 1, 2 and 4)
 

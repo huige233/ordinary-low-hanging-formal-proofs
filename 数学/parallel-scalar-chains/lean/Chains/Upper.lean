@@ -1,4 +1,5 @@
 import Chains.Model
+import Chains.StabilityTable
 
 namespace Chains
 
@@ -223,6 +224,94 @@ theorem signed_single_zero (hj : 3 ≤ j) (hk : j+2 ≤ k) :
     have cap := Nat.two_pow_pos (k+1)
     have sol := trim pair (by omega)
     rwa [show j+2+2*(k+1-(j+1))-1 = 2*(k+1)-1-j by omega] at sol
+
+private theorem offset_eleven_seed : PairAt false 5 (2^5-11) 7 := by
+  have run := replay_sound (show replay false [[32,21],[16,5],[8],[4],[2]] =
+    some (7,[32,21,16,5,8,4,2,1]) by decide)
+  exact ⟨_,_,run,by decide,by decide,by decide⟩
+
+private theorem offset_eleven_tail (large : 11 ≤ 2^r) (p : PairAt false r (2^r-11) budget) :
+    Feasible false 2 (r+2) (budget+3) (2^(r+2)-33) := by
+  obtain ⟨w,stock,run,top,mem,cost⟩ := p
+  let first := 2^r-11 + (2^r-11)
+  let second := 2^r + (2^r-11)
+  have step := Run.step run [first,second] (by
+    intro v hv
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hv
+    rcases hv with h|h <;> subst v
+    · exact .add mem mem
+    · exact .add top mem) (by simp)
+  let target := first+second
+  have final := Run.step step [target] (by
+    simpa [target] using (Gate.add (left := first) (right := second) (by simp) (by simp))) (by simp)
+  have eq : 2^(r+2)-33 = target := by dsimp [target,first,second]; rw [Nat.pow_succ,Nat.pow_succ]; omega
+  exact ⟨_,_,final,by simp [eq],by simp; omega⟩
+
+theorem pure_thirty_three_upper (hk : 7 ≤ k) :
+    Feasible false 2 k (2*k-4) (2^k-33) := by
+  have pair := propagate offset_eleven_seed (by decide) (r := k-2) (by omega)
+  have cap : 32 ≤ 2^(k-2) := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 5 ≤ k-2)
+  have tail := offset_eleven_tail (by omega) pair
+  rwa [show k-2+2 = k by omega, show 7+2*(k-2-5)+3 = 2*k-4 by omega] at tail
+
+theorem signed_thirty_three_upper (hk : 7 ≤ k) :
+    Feasible true 2 k (2*k-6) (2^k-33) := by
+  have upper := signed_single_zero (j := 5) (by decide) (by omega)
+  simpa [show 2^5 = 32 by decide] using upper
+
+private def bandSchedule (s : Bool) (d : Nat) : List (List Nat) :=
+  let n := 64-d
+  let powers := (List.range 6).reverse.map fun i => 2^(i+1)
+  if s && d ∈ [9,17,18,25] then
+    let extra := match d with
+      | 9 => [55,23,7,0,0,0]
+      | 17 => [47,15,0,0,0,0]
+      | 18 => [46,14,0,0,0,0]
+      | _ => [39,7,0,0,0,0]
+    powers.zipWith (fun top v => if v = 0 then [top] else [top,v]) extra
+  else powers.map fun top =>
+    let residue := n % top
+    if residue > top/2 then [top,residue] else [top]
+
+private theorem bandSeed (s : Bool) (d : Fin 33) (pos : 0 < d.val) :
+    PairAt s 6 (64-d.val) (Stability.atSeven s d - 1) := by
+  have checked : ∀ (mode : Bool) (offset : Fin 33), 0 < offset.val →
+      (bandSchedule mode offset).length = 6 ∧
+      ((replay mode (bandSchedule mode offset)).any fun (w,stock) =>
+        64 ∈ stock && 64-offset.val ∈ stock && w+1 ≤ Stability.atSeven mode offset) = true := by
+    decide +kernel
+  obtain ⟨len,h⟩ := checked s d pos
+  cases eq : replay s (bandSchedule s d) with
+  | none => simp [eq] at h
+  | some result =>
+    obtain ⟨w,stock⟩ := result
+    simp [eq] at h
+    have run := replay_sound eq
+    rw [len] at run
+    exact ⟨_,_,run,h.1.1,h.1.2,by omega⟩
+
+theorem band_upper (s : Bool) (hk : 7 ≤ k) (hd : 0 < d) (limit : d ≤ 33) :
+    Feasible s 2 k (Stability.atSeven s d + 2*(k-7)) (2^k-d) := by
+  by_cases last : d = 33
+  · subst d
+    cases s
+    · simpa only [show Stability.atSeven false 33 + 2*(k-7) = 2*k-4 by
+        change 10 + 2*(k-7) = 2*k-4; omega] using pure_thirty_three_upper hk
+    · simpa only [show Stability.atSeven true 33 + 2*(k-7) = 2*k-6 by
+        change 8 + 2*(k-7) = 2*k-6; omega] using signed_thirty_three_upper hk
+  · let offset : Fin 33 := ⟨d,by omega⟩
+    have seed := bandSeed s offset hd
+    have enough : 1 ≤ Stability.atSeven s d := by
+      have finite : ∀ (mode : Bool) (n : Fin 33), 0 < n.val → 1 ≤ Stability.atSeven mode n := by decide
+      exact finite s offset hd
+    cases k with
+    | zero => omega
+    | succ r =>
+      have pair := propagate (base := 6) (d := d) seed (by change d ≤ 64; omega) (r := r+1) (by omega)
+      have cap : 64 ≤ 2^(r+1) := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 6 ≤ r+1)
+      have sol := trim pair (by omega)
+      rwa [show Stability.atSeven s offset - 1 + 2*(r+1-6) - 1 =
+        Stability.atSeven s d + 2*(r+1-7) by dsimp [offset]; omega] at sol
 
 theorem pure_nine_upper (hk : 5 ≤ k) : Feasible false 2 k (2*k-3) (2^k-9) := by
   let schedule := [[32,23],[16],[8,7],[4,3],[2]]

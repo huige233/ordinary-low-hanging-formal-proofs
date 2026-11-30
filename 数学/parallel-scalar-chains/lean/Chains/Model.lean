@@ -41,4 +41,20 @@ theorem high_parents (run : Run signed width depth work stock)
   | add ha hb => exact ⟨_, ha, _, hb, rfl⟩
   | sub _ ha _ _ => have := bounds run ha; omega
 
+theorem deficit_parents (prior : Run s width r work stock) (large : d < 2^r)
+    (gate : Gate s stock (2^(r+1)-d)) :
+    ∃ part : Fin (d+1), part.val ≤ d-part.val ∧
+      2^r-part.val ∈ stock ∧ 2^r-(d-part.val) ∈ stock := by
+  rw [Nat.pow_succ] at gate
+  obtain ⟨left,hl,right,hr,total⟩ := high_parents prior (by omega) gate
+  have bl := (bounds prior hl).2
+  have br := (bounds prior hr).2
+  by_cases order : right ≤ left
+  · refine ⟨⟨2^r-left,by omega⟩,by dsimp; omega,?_,?_⟩
+    · simpa only [show 2^r-(2^r-left) = left by omega] using hl
+    · simpa only [show 2^r-(d-(2^r-left)) = right by omega] using hr
+  · refine ⟨⟨2^r-right,by omega⟩,by dsimp; omega,?_,?_⟩
+    · simpa only [show 2^r-(2^r-right) = right by omega] using hr
+    · simpa only [show 2^r-(d-(2^r-right)) = left by omega] using hl
+
 end Chains

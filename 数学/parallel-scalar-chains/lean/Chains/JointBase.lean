@@ -44,12 +44,14 @@ set_option maxHeartbeats 10000000 in
 set_option Elab.async false in
 certify_initial_rounds
 
-theorem five (run : Run s width 5 work stock) (i j : Fin 22)
-    (left : Gate s stock (64-i.val)) (right : Gate s stock (64-j.val)) :
-    singleCost s i ≤ work+1 ∧ pairCost s i j ≤ work+2 := by
-  apply five_of_check _ run i j left right
+theorem checked (s : Bool) : inspect s 5 0 (0,[1]) = true := by
   cases s
   · exact check_false_0_0_1
   · exact check_true_0_0_1
+
+theorem five (run : Run s width 5 work stock) (i j : Fin 22)
+    (left : Gate s stock (64-i.val)) (right : Gate s stock (64-j.val)) :
+    singleCost s i ≤ work+1 ∧ pairCost s i j ≤ work+2 := by
+  exact five_of_check (checked s) run i j left right
 
 end Chains.Joint

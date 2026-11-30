@@ -6,7 +6,7 @@
 
 Topics 1, 2 and 4 address four-color reconstruction of caterpillar trees, a nonsequenceable Steiner triple system, and the avoidability index of a formula with reversal. A second collection studies optimal colorings of integer distance graph powers, equal-sum partitions with prescribed block sizes, and numerical semigroups with four generators. [Mathematics](数学/README.en.md) · [Topics 1, 2 and 4](数学/trees-designs-words/README.en.md) · [Graph powers, partitions and semigroups](数学/graphs-partitions-semigroups/README.en.md)
 
-A third topic classifies the three highest work levels at minimum depth in parallel scalar multiplication and proves exact one- and two-operation savings from subtraction for $2^k-9$ and $2^k-17$. [English paper](数学/parallel-scalar-chains/paper/paper-en.pdf) · [Prior-art review (Chinese)](数学/parallel-scalar-chains/records/priority-zh.md)
+A third topic classifies the three highest work levels at minimum depth in parallel scalar multiplication. For $2^k-d$ with $1\le d\le33$ and $k\ge7$, it determines the exact work with and without subtraction. [English paper](数学/parallel-scalar-chains/paper/paper-en.pdf) · [Prior-art review (Chinese)](数学/parallel-scalar-chains/records/priority-zh.md)
 
 ## Physics
 

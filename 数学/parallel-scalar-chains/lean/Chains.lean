@@ -4,6 +4,7 @@ import Chains.Upper
 import Chains.Edwards
 import Chains.Group
 import Chains.Joint
+import Chains.Stability
 
 namespace Chains
 
@@ -186,5 +187,26 @@ theorem third_iff (hk : 6 ≤ k) (lo : 2^(k-1) < n) (hi : n ≤ 2^k) :
     · have lower := Joint.from_seven run (by omega) ⟨d,facts.1⟩ (Or.inr ⟨rfl,special⟩) target
       simp only [facts.2.1,if_false] at lower
       omega
+
+theorem fixed_deficit_band (s : Bool) (hk : 7 ≤ k) (pos : 0 < d) (small : d ≤ 33) :
+    Optimal s k (2^k-d) (Stability.atSeven s d + 2*(k-7)) := by
+  exact ⟨band_upper s hk pos small, fun _ _ _ run hit =>
+    Stability.single_lower run hk ⟨d,by omega⟩ pos hit⟩
+
+theorem fixed_deficit_step (s : Bool) (hk : 7 ≤ k) (pos : 0 < d) (small : d ≤ 33)
+    (opt : Optimal s k (2^k-d) cost) : Optimal s (k+1) (2^(k+1)-d) (cost+2) := by
+  have now := fixed_deficit_band s hk pos small
+  have h₁ := exclude opt now.1
+  have h₂ := exclude now opt.1
+  have later := fixed_deficit_band s (by omega : 7 ≤ k+1) pos small
+  rwa [show Stability.atSeven s d + 2*(k+1-7) = cost+2 by omega] at later
+
+theorem separation_thirty_three (hk : 7 ≤ k) :
+    Optimal false k (2^k-33) (2*k-4) ∧ Optimal true k (2^k-33) (2*k-6) := by
+  have pure := fixed_deficit_band false hk (d := 33) (by decide) (by decide)
+  have signed := fixed_deficit_band true hk (d := 33) (by decide) (by decide)
+  change Optimal false k _ (10+2*(k-7)) at pure
+  change Optimal true k _ (8+2*(k-7)) at signed
+  exact ⟨(show 10+2*(k-7) = 2*k-4 by omega) ▸ pure, (show 8+2*(k-7) = 2*k-6 by omega) ▸ signed⟩
 
 end Chains

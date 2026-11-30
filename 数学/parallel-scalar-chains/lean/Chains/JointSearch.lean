@@ -1,4 +1,5 @@
 import Chains.Upper
+import Chains.StabilityTable
 
 namespace Chains.Joint
 
@@ -118,15 +119,28 @@ private def leaf (s : Bool) (entry : Nat × List Nat) : Bool :=
   deficits.all fun i => singleCost s i ≤ entry.1+1 &&
     deficits.all fun j => pairCost s i j ≤ entry.1+2
 
+private def budgetPair (s : Bool) (i j : Nat) : Nat :=
+  if j = 1 then 0 else Stability.pairCredit s i j
+
+private def freshCharge (oldMask i j : Nat) : Nat :=
+  (if oldMask.testBit (64-i) then 0 else 1) +
+    (if i = j ∨ oldMask.testBit (64-j) then 0 else 1)
+
+private def stabilityLeaf (s : Bool) (entry : Nat × List Nat) : Bool :=
+  let old := bits entry.2
+  let possible := old ||| outputs s entry.2
+  let deficits := (List.range 34).filter fun d => possible.testBit (64-d)
+  deficits.all fun i => deficits.all fun j => budgetPair s i j ≤ entry.1 + freshCharge old i j
+
 def inspect (s : Bool) : Nat → Nat → Nat × List Nat → Bool
-  | 0, _, entry => leaf s entry
+  | 0, _, entry => leaf s entry && stabilityLeaf s entry
   | rest+1, r, entry => (extensions s r entry).all (inspect s rest (r+1))
 
 theorem check_cons {p : α → Bool} {x : α} {xs : List α} (head : p x) (tail : xs.all p) :
     (x::xs).all p := by simp [head,tail]
 
 private theorem inspect_covers (r remaining : Nat) (h : (prefixes s r).all (inspect s remaining r)) :
-    (prefixes s (r+remaining)).all (leaf s) := by
+    (prefixes s (r+remaining)).all (inspect s 0 (r+remaining)) := by
   induction remaining generalizing r with
   | zero => exact h
   | succ rem ih =>
@@ -144,6 +158,9 @@ theorem five_of_check (checked : inspect s 5 0 (0,[1])) (run : Run s width 5 wor
   · obtain ⟨cost,available,mem,le,sub⟩ := prefix_covers run small
     have all := inspect_covers 0 5 (s := s) (by simpa [prefixes] using checked)
     have cert := List.all_eq_true.mp all _ mem
+    change (leaf s _ && stabilityLeaf s _) = true at cert
+    rw [Bool.and_eq_true] at cert
+    obtain ⟨cert,_⟩ := cert
     have hi := recorded sub left
     have hj := recorded sub right
     simp only [leaf,List.all_eq_true,List.mem_filter,List.mem_range,Bool.and_eq_true,
@@ -155,5 +172,59 @@ theorem five_of_check (checked : inspect s 5 0 (0,[1])) (run : Run s width 5 wor
       revert model a b; decide +kernel
     have := limits s i j
     omega
+
+private theorem charge_le (i j : Fin 34) (mask : Nat) {batch : List Nat}
+    (fresh : ∀ d : Fin 34, d = i ∨ d = j → mask.testBit (64-d.val) = false → 64-d.val ∈ batch) :
+    freshCharge mask i j ≤ batch.length := by
+  have left := fresh i (Or.inl rfl)
+  have right := fresh j (Or.inr rfl)
+  have limits := And.intro i.isLt j.isLt
+  unfold freshCharge
+  by_cases hi : mask.testBit (64-i.val) <;> by_cases hj : mask.testBit (64-j.val) <;>
+    by_cases eq : i.val = j.val <;> simp_all <;>
+    first | exact List.length_pos_of_mem (by assumption) | exact distinct_cost left right (by omega)
+
+private theorem budget_cap (s : Bool) (i j : Fin 34) :
+    budgetPair s i j ≤ 8 + freshCharge (2^33-1) i j := by
+  revert s i j
+  decide +kernel
+
+theorem six_of_check (checked : inspect s 5 0 (0,[1])) (run : Run s width 6 work stock)
+    (i j : Fin 34) (other : j.val ≠ 1) (left : 64-i.val ∈ stock) (right : 64-j.val ∈ stock) :
+    Stability.pairCredit s i j ≤ work := by
+  cases run with
+  | @step _ w old prior batch legal fits =>
+    have hit (d : Fin 34) (h : d = i ∨ d = j) : 64-d.val ∈ batch ++ old := by
+      rcases h with rfl|rfl <;> assumption
+    by_cases small : w ≤ 7
+    · obtain ⟨cost,available,mem,le,sub⟩ := prefix_covers prior small
+      have all := inspect_covers 0 5 (s := s) (by simpa [prefixes] using checked)
+      have cert := List.all_eq_true.mp all _ mem
+      change (leaf s _ && stabilityLeaf s _) = true at cert
+      rw [Bool.and_eq_true] at cert
+      obtain ⟨_,cert⟩ := cert
+      have seen {v : Nat} (hv : v ∈ batch ++ old) : (bits available ||| outputs s available).testBit v := by
+        rcases List.mem_append.mp hv with new|oldHit
+        · simp [recorded sub (legal _ new)]
+        · simp [bit_mem (sub _ oldHit)]
+      simp only [stabilityLeaf,List.all_eq_true,List.mem_filter,List.mem_range,decide_eq_true_eq] at cert
+      have bound := cert _ ⟨i.isLt,seen left⟩ _ ⟨j.isLt,seen right⟩
+      have paid := charge_le i j (bits available) (batch := batch) (by
+        intro d hd missing
+        exact (List.mem_append.mp (hit d hd)).resolve_right (fun h => by
+          have := bit_mem (sub _ h); simp_all))
+      simp only [budgetPair,other,if_false] at bound
+      omega
+    · have bound := budget_cap s i j
+      have paid := charge_le i j (2^33-1) (batch := batch) (by
+        intro d hd missing
+        apply (List.mem_append.mp (hit d hd)).resolve_right
+        intro oldHit
+        have range := (bounds prior oldHit).2
+        change 64-d.val ≤ 32 at range
+        have possible : ∀ u : Fin 34, 64-u.val ≤ 32 → (2^33-1 : Nat).testBit (64-u.val) := by decide
+        simp_all [possible d range])
+      simp only [budgetPair,other,if_false] at bound
+      omega
 
 end Chains.Joint

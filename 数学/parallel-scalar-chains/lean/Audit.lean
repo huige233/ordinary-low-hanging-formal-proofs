@@ -12,6 +12,10 @@ import Chains
 #print axioms Chains.third_iff
 #print axioms Chains.separation_seventeen
 #print axioms Chains.forty_seven
+#print axioms Chains.fixed_deficit_band
+#print axioms Chains.Stability.atSeven_binary
+#print axioms Chains.fixed_deficit_step
+#print axioms Chains.separation_thirty_three
 #print axioms Chains.gate_on_points
 #print axioms Chains.Edwards.two_layers
 #print axioms Chains.Edwards.negate_onCurve
