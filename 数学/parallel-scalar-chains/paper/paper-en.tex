@@ -2,8 +2,8 @@
 \input{../../tex/preamble.tex}
 \hypersetup{pdftitle={Work at minimum depth in parallel addition-subtraction chains},pdflang={en}}
 \begin{document}
-\masthead{Work at minimum depth in parallel\\addition-subtraction chains}{The three highest work levels and stability at 33 fixed deficits}{Research manuscript\quad · \quad 30 November 2026\quad · \quad Prior to peer review}
-\abstracttext{Abstract.}{For a run-time point, one, three and nine targets attain the three highest signed work values at minimum depth $k\ge6$. For every $1\le d\le33$ and $k\ge7$, the least work to reach $2^k-d$ increases by exactly two when $k$ increases by one, in both the pure and signed models. Subtraction saves one gate at $d=9,18,25$ and two at $d=17,33$. Width two attains every optimum. Lean~4 checks the lower bounds at arbitrary width by induction on pairs of required coefficients.}
+\masthead{Work at minimum depth in parallel\\addition-subtraction chains}{Eventual stability at every fixed deficit and the three highest work levels}{Research manuscript\quad · \quad 30 November 2026\quad · \quad Prior to peer review}
+\abstracttext{Abstract.}{Fix $d>0$ and a width of at least two, or allow unlimited width. At minimum depth $k$, the least work to reach $2^k-d$ eventually increases by exactly two per round in both the pure and signed models. If $d$ has $L$ binary digits, $k\ge5L+1$ suffices. The proof identifies a two-gate round that can be inserted or removed. For $1\le d\le33$ we give both exact work values from $k=7$, attained at width two. On the full interval $2^{k-1}<n\le2^k$, one, three and nine targets attain the highest signed work levels for $k\ge6$. Lean~4 verifies the theorems.}
 
 \section{Model and results}
 A schedule starts with the positive integer $1$. In each round a gate reads two previously retained values $a,b$ and produces $a+b$ or, in the signed model, $|a-b|>0$. Doubling uses one gate. Gates in one round may share inputs and can read only the stock at the start of the round. All results remain available. Work counts gates, width bounds the gates per round, and depth counts rounds. With a run-time point $P$ in an abelian group, $a$ stands for $[a]P$ and negation is free. The target is the integer coefficient itself. No multiples of $P$ are supplied and no reduction modulo a point order is used.
@@ -148,6 +148,52 @@ To regenerate the 322 entries per model, initialize each with the lesser of the 
 Iterate to equality. Lean independently checks the resulting table at round six and at every possible split.
 
 \newpage
+\section{Eventual stability for every positive deficit}
+Write $F(k)=W_{s,w}(k,2^k-d)$ for the least work with gate model $s$ and at most $w$ gates per round. Take $w=\infty$ to minimize over all widths.
+
+\claim{Theorem}{Fix $d>0$, $s\in\{+,\pm\}$ and $w\in\{2,3,\ldots,\infty\}$. Put $L=\lfloor\log_2 d\rfloor+1$ and $K=5L+1$. Then
+\[
+ F(k)=F(K)+2(k-K)\qquad(k\ge K).
+\]
+In particular, one finite minimum determines the constant $2K-F(K)$ for each choice of model and width.}
+
+\fieldheading{Following one positive deficit.}
+Consider a run of $k\ge K$ rounds with work $C\le2k-2$ attaining the target. At round $r+1$ with $r\ge L$, every required value $2^{r+1}-t$, $0\le t\le d$, exceeds $2^r$. It must be new, with parent deficits $a\le b$, $a+b=t$. Start at $t=d$. If $a>0$, follow $a$ backwards. This at least halves the tracked positive deficit, so it happens at most $L$ times. If $a=0$, follow $b=t$ and mark the previous round as containing its maximum. Once marked, all earlier rounds are marked because a maximum requires doubling the previous maximum.
+
+\fieldheading{Finding a round to change.}
+Suppose a marked round has split $0,t$ and uses exactly two gates. Its only new values are its maximum and its value of deficit $t$, and the preceding round already contains both corresponding deficits. Such a round must occur. Otherwise every marked round with split $0,t$ costs at least three gates. Each halving and the first transition to a marked round cost at least one. The shortfall from three gates in these $k-L$ rounds is therefore at most $2L+2$. This would give
+\[
+ 3(k-L)\le C+2L+2\le2k+2L,
+\]
+contrary to $k\ge5L+1$.
+
+\fieldheading{Replaying the suffix.}
+At the indicated round the deficits $0,t$ cover all available values whose deficit is at most $d$. Earlier stored values are below this range. Delete the round and use the preceding pair, or insert a round taking $A,B=A-t$ to $2A,A+B$. In each subsequent round retain the gates with outputs of deficit at most $d$. Their parent deficits sum to the output deficit, so both parents are still available after shifting the depth. Replaying their additions preserves all needed values and the width cap. Deletion saves at least two gates and insertion costs at most two.
+
+The binary construction ensures $F(k)\le2k-2$ at every allowed width. Insert a round in an optimum at $k$ to obtain $F(k+1)\le F(k)+2$. Delete one from an optimum at $k+1$ to obtain $F(k)\le F(k+1)-2$. Iterating the equality proves the theorem.\finish
+
+\newpage
+\section{Determining the first stable depth}
+The first depth for which $2^k-d$ lies in $(2^{k-1},2^k]$ is $L+1$. Thus a finite computation gives the least onset $k_0$ of the two-gate increment. Compute $F(L+1),\ldots,F(K)$. If every adjacent increment is two, take $k_0=L+1$. Otherwise take the depth immediately following the last increment that differs from two. Theorem~7.1 covers all subsequent depths. For $d\le33$, Theorem~6.1 can shorten this computation.
+
+The table reports the independent Python search at width two and unrestricted width. Both give the displayed values, hence every intermediate width does as well. The general bound for each row is $K=31$.
+\begin{center}\small
+\begin{tabular}{rlrrrrl}\toprule
+$d$ & Model & $F(7)$ & $F(8)$ & $F(9)$ & Least $k_0$ & $F(k)$ for $k\ge k_0$\\\midrule
+34 & Pure   & 9 & 12 & 14 & 8 & $2k-4$\\
+34 & Signed & 8 & 10 & 12 & 7 & $2k-6$\\
+35 & Pure   & 10 & 12 & 14 & 7 & $2k-4$\\
+35 & Signed & 9 & 11 & 13 & 7 & $2k-5$\\\bottomrule
+\end{tabular}\end{center}
+The jump at $d=34$ has a direct upper-bound explanation. Doubling $47$ gives $94=2^7-34$ in nine pure gates, using the exceptional six-round chain in Section~5. Doubling $111$ gives $222$ in twelve gates. Other decompositions of these even targets are included when checking the lower bounds.
+
+\fieldheading{Exact finite computation.}
+Given a set of distinct required outputs at one round, choose for each either retention, a pair of addends, or an allowed positive difference. Charge the number of distinct new outputs and enforce the width cap. Take the union of the required preceding inputs to account for sharing, then minimize the sum of the current charge and the preceding cost. The implementation enumerates forward through round four and evaluates round five directly against those stocks. When every required value exceeds the previous maximum, only addition remains, so this recursion uses the splits of the deficits. The script evaluates every depth up to the proven bound and can also report the bound alone for larger $d$.
+
+\fieldheading{Width one.}
+In a one-lane run, a retained value $n$ at depth $k$ satisfies $n=2^k$ or $4n\le3\cdot2^k$. To see this, at depth $r$ at most one value exceeds $2^{r-1}$ for $r\ge1$. Adding distinct inputs in round $r+1$ therefore gives at most $2^r+2^{r-1}$. Doubling preserves the claim by induction, and a difference or an old value is at most $2^r$. The initial round is immediate. The endpoint $3\cdot2^{k-2}$ is attained by computing $2,3$ and then doubling. Thus for fixed $d>0$ there is no width-one schedule at minimum depth when $k\ge L+2$. For any two allowed widths, Theorem~7.1 makes their difference in optimal work constant from $K$ onwards. The pure and signed optima at a fixed width likewise have a constant eventual gap.
+
+\newpage
 \section{Prior results and scope of the claims}
 Gashkov and Sergeev give the minimum-depth binary construction in Section~3, the pure Mersenne ladder in Section~9, and a five-round, seven-gate chain for $27=32-5$ in their discussion of depth~\cite{gashkov}. Thus the second tier already has a published instance with the right upper bound. Lemma~4 of Huang, Zhang and Lin gives the two-row binary construction~\cite{huang}. For $2^k-9$ and $2^k-17$, bit weight $k-1$ gives the pure upper bound $2k-3$. The eight-gate schedule for $47$ improves that bound by one.
 
@@ -159,14 +205,14 @@ Abbas and Gustafsson impose a depth constraint in an integer program. Their exam
 
 N\"ocker's Algorithm~2 gives an earlier two-processor binary construction~\cite{noecker}. At $47$ the published sequential lengths eight and seven~\cite{tables} are attained at depth six. The signed table also gives eight for $53,55,57,58$ in the third tier. At $95,223$, Mihm's sequential signed lengths are $8,10$~\cite[Appendix~A]{mihm}, already sharp at minimum depth. The sequential pure lengths $9,11$~\cite{tables} are each one below the corresponding minimum-depth optimum.
 
-Altman's stability theorem concerns the sequential length of $2^t m$ for fixed $m$, with eventual increment one~\cite[Theorem~1.5]{altman}. Here $d$ stays fixed in $2^k-d$ and the depth is $k$. In the sources checked through 30 November 2026 we located no all-depth statement of the second- or third-tier equivalence, the exact gaps at $9,17,33$, or the full range of Theorem~6.1. The accompanying priority review gives the search terms and individual overlaps.
+Altman's stability theorem concerns the sequential length of $2^t m$ for fixed $m$, with eventual increment one~\cite[Theorem~1.5]{altman}. Here $d$ stays fixed in $2^k-d$ and the depth is $k$. Gashkov and Sergeev's asymptotic construction allows depth $\lfloor\log_2 n\rfloor+2$~\cite[Section~9]{gashkov}, one extra round for our targets. In the sources checked through 30 November 2026 we located no statement of Theorem~7.1, the full range of Theorem~6.1, the second- or third-tier equivalences, or the all-depth gaps at $9,17,33$. The accompanying review gives the individual overlaps.
 
 \fieldheading{Points and coordinates.}
 Every gate acts on $[a]P,[b]P$ by the additive group laws. A separate ring lemma uses the extended twisted Edwards formula for $a=-1$~\cite{hisil}. Write $XY=ZT$ and $Y^2-X^2=Z^2+\delta T^2$. Negation sends $(X,Y,Z,T)$ to $(-X,Y,Z,-T)$ and preserves both equations. The proof checks the cross-multiplied affine addition and subtraction identities over every commutative ring, as well as $X'Y'=Z'T'$ for the output. Reading affine fractions requires invertible denominators. When linear operations and fixed-scalar products are free, the formula factors into two successive layers of four independent variable products each.
 
 \newpage
 \section*{Formalization and reproducibility}
-The topic README gives the build and axiom-audit commands for Lean~4.28.0. The public results in \codeword{Chains.lean} include \codeword{highest_iff}, \codeword{second_iff}, \codeword{third_iff} and \codeword{fixed_deficit_band}. The last theorem yields \codeword{fixed_deficit_step} and \codeword{separation_thirty_three}. Each optimum includes a width-two witness and an arbitrary-width lower bound.
+The topic README gives the build and axiom-audit commands for Lean~4.28.0. The public theorem \codeword{fixed_deficit_eventually} allows any positive deficit and any fixed width cap of at least two, including unrestricted width. \codeword{DepthShift.lean} proves that a suitably placed round can be removed or inserted. \codeword{fixed_deficit_band} gives the explicit constants and width-two witnesses for deficits through 33.
 
 \codeword{JointBase.lean} checks the finite prefix search. \codeword{Stability.lean} proves closure of the pair table and verifies the binary-weight formula. Independent Python code checks both models at width two and unlimited width, through target $32$, all deficits $1$--$31$ at depth six, and $1$--$33$ at depths seven through eleven. It also regenerates the pair certificate. A separate script checks 512 point operations over $\mathbb F_{17}$. AI assistance was used in drafting and formalization.
 \begingroup\small\biblio\endgroup

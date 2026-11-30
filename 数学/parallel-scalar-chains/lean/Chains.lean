@@ -5,6 +5,7 @@ import Chains.Edwards
 import Chains.Group
 import Chains.Joint
 import Chains.Stability
+import Chains.Eventual
 
 namespace Chains
 
@@ -19,17 +20,6 @@ theorem minimum_rounds (run : Run signed width depth work stock) (hit : target �
   intro small
   have le : 2^depth ≤ 2^r := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega)
   omega
-
-theorem allow_subtraction (run : Run false width depth work stock) :
-    Run true width depth work stock := by
-  induction run with
-  | start => exact .start
-  | step _ batch legal fits ih =>
-    apply Run.step ih batch _ fits
-    intro v hv
-    cases legal v hv with
-    | add a b => exact .add a b
-    | sub h _ _ _ => contradiction
 
 private theorem exclude (opt : Optimal s k n cost) (better : Feasible s width k budget n) :
     cost ≤ budget := by

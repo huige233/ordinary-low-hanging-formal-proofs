@@ -4,7 +4,7 @@
 
 ## 数学
 
-第 1、2、4 题研究毛虫树的四色重构、不可排序的 Steiner 三元系和带反转公式的避免指数。第二组研究整数距离图幂的最优着色、指定组大小的等和分拆和四生成元数值半群。并行标量乘法专题分类了工作量最高的三层，并确定 $2^k-d$ 在 $1\le d\le33$、$k\ge7$ 时的最小深度纯加及加减工作量。[数学分区](数学/README.md) · [第 1、2、4 题](数学/trees-designs-words/README.md) · [图幂、分拆与半群](数学/graphs-partitions-semigroups/README.md) · [未知基点标量乘法的并行加减链](数学/parallel-scalar-chains/README.md)
+第 1、2、4 题研究毛虫树的四色重构、不可排序的 Steiner 三元系和带反转公式的避免指数。第二组研究整数距离图幂的最优着色、指定组大小的等和分拆和四生成元数值半群。并行标量乘法专题分类了工作量最高的三层，并证明对每个固定正亏损 $d$，目标 $2^k-d$ 的最小深度工作量最终逐轮恰增两门。[数学分区](数学/README.md) · [第 1、2、4 题](数学/trees-designs-words/README.md) · [图幂、分拆与半群](数学/graphs-partitions-semigroups/README.md) · [未知基点标量乘法的并行加减链](数学/parallel-scalar-chains/README.md)
 
 ## 物理
 

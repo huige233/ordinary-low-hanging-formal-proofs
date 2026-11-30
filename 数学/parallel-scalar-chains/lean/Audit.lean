@@ -16,6 +16,10 @@ import Chains
 #print axioms Chains.Stability.atSeven_binary
 #print axioms Chains.fixed_deficit_step
 #print axioms Chains.separation_thirty_three
+#print axioms Chains.DepthShift.shift_cheap
+#print axioms Chains.eventual_deficit_step
+#print axioms Chains.fixed_deficit_eventually
+#print axioms Chains.serial_ceiling_gap
 #print axioms Chains.gate_on_points
 #print axioms Chains.Edwards.two_layers
 #print axioms Chains.Edwards.negate_onCurve
