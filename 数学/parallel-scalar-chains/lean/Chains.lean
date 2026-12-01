@@ -6,6 +6,9 @@ import Chains.Group
 import Chains.Joint
 import Chains.Stability
 import Chains.Width
+import Chains.MultipleErasure
+import Chains.Registers
+import Chains.MersenneSlack
 
 namespace Chains
 

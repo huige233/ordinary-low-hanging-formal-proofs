@@ -80,6 +80,16 @@ Brent 的引理 2 给出 $w$ 个处理器的用时上界 $k+(C-k)/w$。轮数取
 - Abbas 与 Gustafsson 的整数规划可加入深度约束（第 III-C 节）。第 IV 节含 23 的计算要求同时产生 $\{23,41,67\}$，多个目标可以共享运算。Vos、Conti 与 Erkin 的 MaxSAT 模型更为接近（第 5.1 至 5.3 节，特别是式 (7)）。令平方与普通乘法同价，取精确整数指数且只给初始一次幂，就可以对固定 $n$ 求本文的纯加最优值。其表 1 报告求解时间。逐个可求解的事实已有明确先例。[Abbas 与 Gustafsson 原文](https://arxiv.org/html/2306.15002) · [Vos 等人原文](https://www.usenix.org/system/files/usenixsecurity25-vos.pdf)
 - Phalakarn 等人（2016）的定义 12、14 和定理 22 处理 $q$ 进制、多操作数加减链；一次链步骤可以含多个操作数，必须另给二元运算的拆分才能换算这里的深度及工作量。扩展 twisted Edwards 坐标则直接采用 Hisil 等人的公式。仓库贡献是交换环恒等式和乘积分层的 Lean 核查。[2016 年论文](https://eprint.iacr.org/2016/899) · [Hisil 等人原文](https://eprint.iacr.org/2008/522) · [EFD 中的具体公式](https://www.hyperelliptic.org/EFD/g1p/auto-twisted-extended-1.html#addition-add-2008-hwcd-3)
 
+## 三个资源问题
+
+2026 年 12 月 2 日补查。对寄存器题使用 *addition chains with a bounded number of registers*、*restricted memory*、*minimum depth* 及 $299,595,1187$。Sauerbrey–Dietel 已比较运算数和寄存器开销，Parker–Plater 的论文直接研究有限寄存器加法链。本文同时规定只读输入、两个并行门及最少轮数。所查来源中未定位到 $t\ge4$ 的该族下界或恰好三个寄存器即可达到不限存储与通道的最优值。单寄存器的奇数界则是末门的直接推论。[Sauerbrey–Dietel](https://doi.org/10.1007/3-540-47555-9_15) · [Parker–Plater](https://doi.org/10.1016/j.ipl.2004.02.015)
+
+对结果丢失检查了 *omission faults, replicated task graphs, fail-silent processors, fault-tolerant scalar multiplication* 及 *adaptive schedules, adversarial gate-output erasures, minimum depth*。Girault 等人 2001 年研究有静默、遗漏故障的实时任务图，以及运算和通信的复制。Zhou 等人研究 Montgomery 梯子硬件的并发检错。复制是已知方法。本文在轮末得知擦除位置，允许修改后续门的父对，在最少轮数内保证交付精确整数系数。所查来源中未定位到任意 $k\ge2,f\ge0$ 的 Mersenne 匹配下界、$2^k-2$ 在一次丢失下的精确式，或对每一固定 $d>0,f\ge0$ 的最终增量 $2(f+1)$。[Girault 等人的模型与摘要](https://lacl.u-pec.fr/dima/work/euromicro01.html) · [Zhou 等人](https://doi.org/10.1587/elex.18.20210160)
+
+对 Mersenne 题检查了 *minimal depth of shortest addition chains*、*Mersenne numbers, one extra round, circuit size*、俄文并行加法链，以及 $255,65535$。Gashkov–Sergeev 第 9 节给多一轮的渐近工作量界及最小深度的纯加梯子；经典 Brauer 构造已给 $k=2^s$ 的顺序上界 $k+s-1$。Vos 等优化给定实例的深度与门数。本文需要的是固定深度 $k+1$ 超过该顺序上界的证明。在所查原文中未定位到这个无穷族下界。十七轮的 $65535$ 精确值可能已在未索引的求解器输出中出现，不单独主张其发表优先权。[Gashkov–Sergeev](https://www.mathnet.ru/eng/dm80) · [深度与门数前沿](https://www.usenix.org/system/files/usenixsecurity25-vos.pdf) · [双语手稿中的证明与核验范围](../paper/resources-zh.pdf)
+
+Gashkov 与 Sergeev 也明确讨论过「最短链的深度」和小整数实例，故同时关注这两种最优性已有先例。补检 *depth of a shortest addition chain, excess depth, binary weight, doubling paths* 还查到 Masierak 的预印本。它以倍增段、路径和进位控制顺序最短链 $\ell(2^t n)$ 的稳定起点，和本文的计数方法有相近之处。本次手稿的目标是门数全局最少时，沿 $k=2^s$ 的 Mersenne 标量 $2^k-1$ 必须付出的额外并行轮数。已查来源中未定位到其 $\Theta(\log_2 k)$ 下界和上界配对；顺序上界及倍增路径计数手法各自已有先例。[Gashkov–Sergeev 的讨论](https://doi.org/10.1007/s10958-013-1350-5) · [Masierak 预印本](https://arxiv.org/abs/2611.37265)
+
 ## 检索线索与局限
 
 使用开放网络和 Exa 检索，并回到 Math-Net、期刊原文、IACR ePrint、USENIX 和 arXiv 核对定义及定理。关键词覆盖 *parallel addition chain*、*addition-subtraction chain*、*minimum depth / minimal depth / bounded depth*、*minimum size / length / work*、*right-to-left parallel scalar multiplication*，以及俄文“аддитивные цепочки / глубина”、中文“并行加减链 / 最小深度”等变体。按标量检索了 $2^k-9$、$2^k-2^3-1$ 及 $23,55,119,247$；按结构检索了近二次幂、Mersenne 梯子与缺一位的指数。顺序最短链数据另与深度受限的结论逐项比对。

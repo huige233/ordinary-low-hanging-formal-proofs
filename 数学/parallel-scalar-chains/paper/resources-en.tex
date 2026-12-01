@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\input{../../tex/preamble.tex}
+\hypersetup{pdftitle={Registers, erasures and the depth of shortest parallel scalar chains},pdflang={en}}
+\begin{document}
+\masthead{Registers, erasures and the depth of\\shortest parallel scalar chains}
+{Three infinite families for a run-time base point}
+{Research manuscript\quad · \quad 2 December 2026\quad · \quad Prior to peer review}
+\abstracttext{Abstract.}{At minimum depth, a third point register saves one gate on $37\cdot2^t+3$ for every $t\ge4$ and attains the unrestricted optimum. With up to $f$ announced output erasures, the worst-case optimum for $2^k-1$ is $(f+1)(2k-2)$. For each fixed $d>0$ and $f\ge0$, the optimum for $2^k-d$ eventually rises by $2(f+1)$ per round. For $k=2^s$, the least depth of any gate-minimal pure chain for $2^k-1$ exceeds $k$ by $\Theta(\log_2 k)$. Section~6 specifies which proofs are kernel-checked.}
+
+\section{Three resource questions}
+A binary gate adds two available positive integer coefficients or, when allowed, takes their positive difference. The sole input is 1. Each coefficient represents the corresponding multiple of the same run-time point; there is no reduction modulo a group order. Gates in a round read its initial stock. The number of gates is the work. Doubling costs one gate. After $r$ rounds every value is at most $2^r$.
+
+\claim{Theorem}{Let $t\ge4$. With two lanes and $t+6$ rounds, $37\cdot2^t+3$ is unreachable with one register. The optimum is $t+9$ gates with two registers and $t+8$ with any number of registers from three upwards, for both gate sets. The last value holds even with unlimited storage and lanes. The input is always readable outside these registers.}
+
+\claim{Theorem}{Allow unlimited width and storage. At most one newly computed gate output may disappear in the entire run, with its location announced at the end of the round. In $k\ge4$ rounds, the minimum worst-case work guaranteeing $2^k-2$ is $4k-7$, with or without subtraction. Independent copies of an output each cost one gate.}
+
+\claim{Theorem}{For $s\ge2^{40}$ put $k=2^s$. A pure chain of depth at most $k+1$ for $2^k-1$ has more than $k+s-1$ gates, even at unlimited width. A sequential chain with $k+s-1$ gates exists. Consequently every gate-minimal chain takes at least $k+2$ rounds.}
+
+The threshold in Theorem~1.3 is sufficient. A smaller example occurs at $k=16$. The least work for $65535$ in seventeen rounds is 21, while a sequential chain uses nineteen gates. The depth-constrained lower bound at this particular target comes from a separate exhaustive computation.
+
+\newpage
+\section{The extra register}
+Write $A=2^t$. Three registers permit $t$ doublings and then the following six rounds, with $X=12A+1$:
+\[
+  2A\mid4A\mid(8A,4A+1)\mid X\mid(2X,X+A)\mid 3X+A .
+\]
+Keep $A$ live until the fifth of the six rounds. With two registers, prepare 3 in parallel with 4 in round two and retain it alongside subsequent doublings. From $(A,3)$ use
+\[
+  (2A,A+3)\mid4A\mid(8A,5A+3)\mid16A\mid32A\mid37A+3.
+\]
+The work counts are $t+8$ and $t+9$. Both schedules use minimum depth since $2^{t+5}<37A+3\le2^{t+6}$.
+
+\fieldheading{Inductive exclusion.}
+Set $k=t+6$. At the end of each round $r$ a retained value must exceed $37\cdot2^r/64$. Otherwise even uninterrupted doubling cannot reach the target. Old values are at most $2^{r-1}$, so this retained value costs a new gate. Count the remaining gates as surplus.
+Represent a live integer $v$ by its residue modulo 64 and the cell containing $256v/2^r$. Each integer point is a separate cell; the gaps are open unit intervals. For retention, divide the cell by two. For a gate, divide the sum or either ordered difference of the input cells by two, take every intersected nonnegative cell, and update the residue. Thus all actual outputs are included, even when two different values occupy the same cell. The constant input is encoded anew at each depth.
+
+From each abstract stock retain one eligible new maximum and optionally a second new cell at an extra gate. Fill available register slots from the aged stock, trying every maximal such subset. Equal cells may be identified: both operands may be chosen from the same cell, and its interval arithmetic allows different representatives. A larger saved set simulates every subset; a cheaper representative with identical saved cells simulates a more expensive one. These facts prove by induction that every concrete run within the surplus budget has a surviving abstract representative.
+
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+Registers & Surplus allowed & First stationary depth reached & Stocks at that depth\\\midrule
+2 & 2 & 27 & 33,901\\
+3 & 1 & 23 & 41,040\\\bottomrule
+\end{tabular}\end{center}
+The Python checker compares the entire maps from stocks to least surplus. It checks the target at every depth from ten. From depth twelve its cell is $(148,149)$ with residue 3. The input cell and all transitions are also stationary there. Equality of consecutive maps excludes the target at every later depth. The signed exclusion covers pure addition. Parker and Plater studied bounded-register chains~\cite{parker}.
+
+\fieldheading{One register and unlimited storage.}
+At the last round with one live register, an odd output is at most $2^{k-1}+1$. Doubling is even, and an addition with distinct operands must use the input 1. A retained value or a positive difference is at most $2^{k-1}$. The target exceeds this bound.
+
+For unlimited storage, try the lower budget $k+1$. Each round needs a value above $37\cdot2^r/64$, leaving at most one extra gate in the entire run, even with unlimited lanes. Before spending it, keep all aged cells and allow either gate type on the extra lane. Afterwards only the mandatory large sum can be formed. Each of its parents at level $r-1$ exceeds $(2\cdot37/64-1)2^{r-1}$. In the scaled cells this cuts off values at 40; aging only lowers the scaled value, so discarded cells can never be parents later. Retain every cell that can exceed 40 and recompute the free input cell each round. With the flag recording the remaining gate, the complete abstract state set equals its successor at depth 17 (804 states). It avoids the target at each tested depth from ten. This gives the unrestricted lower bound for all $t\ge4$.
+
+\newpage
+\section{One detected erasure}
+At the end of round $r\ge2$, record the availability of $2^r,2^r-1,2^r-2$ in bits $0,1,2$ of a mask. For later rounds all three requested values exceed the old maximum. Their possible parent deficits are, respectively,
+\[
+ (0,0),\qquad(0,1),\qquad(1,1)\ \text{or}\ (0,2).
+\]
+A difference cannot cross that maximum. Thus discarding all other gates and values preserves every useful future choice. For a deterministic worst-case guarantee, an omission of an irrelevant output can be ignored and the no-erasure continuation followed. Two copies of one output suffice against a single erasure. Erasing one of two copies leaves all useful values, and the controller can still follow its armed strategy.
+
+For each legal output choose zero, one or two copies, pay the total, and take the maximum of the continuation costs with no loss and with each possible singleton erased. Minimize over the choices. Write $F_h(U)$ and $G_h(U)$ for the unarmed and armed values with $h$ mature rounds left and mask $U$. Infinity denotes failure. At $h=0$ success means that bit 2 is set. For all $h\ge2$ the complete table is
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Mask $U$ & $F_h(U)$ & $G_h(U)$\\\midrule
+3 or 7 & $2h-2$ & $4h-4$\\
+5      & $2h-1$ & $4h-2$\\
+0, 1, 2, 4 or 6 & $\infty$ & $\infty$\\\bottomrule
+\end{tabular}\end{center}
+At $h=2$ this follows from two applications of the recurrence. To advance the table, add two to every finite unarmed entry and four to every finite armed entry. For each legal action at the base table, a finite erased continuation costs at most the finite intact armed continuation. Infinite branches stay infinite. Consequently the maximum for each viable armed action gains four and its minimum gains four; unarmed actions all gain two. The same dominance check covers the two initial rounds. These comparisons and the induction are kernel-checked.
+
+In round one the input 1 always survives. In round two, 2 is retained if available and can also be recomputed. The two-round prefix followed by two mature rounds costs nine at the input. Each additional mature round costs another four, giving $9+4(k-4)$. For $k=4$ an intact path is
+\[
+  (2,2)\mid(4,4,3)\mid(7,7)\mid(14,14).
+\]
+If 3 is erased, compute 6 and 8 in parallel and then add them. A general hardware detection scheme for a Montgomery ladder was studied by Zhou et al.~\cite{zhou}. The theorem counts group operations with an announced erasure and a fixed deadline.
+
+\newpage
+\section*{Any number of announced erasures}
+Fix a total budget $f\ge0$. After any batch the adversary may erase any subset of its new outputs whose size does not exceed its remaining budget. All erasures are announced. Older values remain available. Write $H_{d,f}(k)$ for the least worst-case work guaranteeing $2^k-d$ in $k$ rounds, with unlimited width and storage, in either gate model.
+
+\claim{Theorem}{For all $k\ge2$ and $f\ge0$, $H_{1,f}(k)=(f+1)(2k-2)$.}
+On any successful continuation, working back from $2^k-1$ forces both $2^r$ and $2^r-1$ at each intermediate depth $1\le r<k$. Indeed the sole unordered parent pair for $2^{r+1}-1$ is $\{2^r,2^r-1\}$. Both values are new for $r\ge2$. On the intact path the adversary can still erase every copy of any one needed value if there are at most $f$ copies. Hence one needs $f+1$ copies of 2 in round one, of each of the two values in rounds $2,\ldots,k-1$, and of the target in round $k$. The initial 1 survives. Replicating exactly these gates attains the sum. Lean verifies both bounds against the full adaptive game for all $k,f$, including simultaneous erasures. For example $15P$ takes exactly eighteen gates in four rounds with two erasures.
+
+\claim{Theorem}{For every fixed $d>0$, $f\ge0$ and either gate set, the eventual increment of $H_{d,f}(k)$ is $a=2(f+1)$.}
+Let $2^{L-1}\le d<2^L$ and $r_0=L+1$. Once $r\ge r_0$, every required value $2^{r+1}-x$ with $0\le x\le d$ exceeds the previous maximum and must be a new sum. Its two parent deficits at level $r$ sum to $x$. Only deficits in $[0,d]$ can matter, and a suffix can be shifted one layer later from the same deficit set. At all depths we can cap copies of each value per round at $f+1$. Further copies cannot affect availability. The controller may simulate omitted copies as intact and feed the actual erasures to the original strategy. Thus a fixed-length prefix has bounded cost on every branch.
+
+Call a state good if it contains zero and its deficits generate $d$ under addition. With $m\ge L$ mature rounds left, every successful state is good. Unfolding an intact completion gives $2^m>d$ leaf deficits summing to $d$. At least one is zero. Conversely, from a good state with $m\ge d$, one can finish without loss in at most $2m+d(d+1)$ gates. For $d$ rounds generate all available sums at most $d$, retaining every deficit using $0+x$. A representation of $d$ needs at most $d$ positive summands. Thereafter maintain just $0,d$. With $j$ erasures remaining, $j+1$ copies of each of these gates suffice.
+
+\newpage
+\section*{Inserting a round when erasures are possible}
+On the intact path of an optimal strategy, every round $r_0<r\le k-L$ must produce at least $f+1$ copies of zero and at least $f+1$ outputs of positive deficit in total. Erasing either entire class would leave a state that is not good. Replication of the ordinary binary schedule gives $H_{d,f}(k)\le a(k-1)$, while the mandatory rounds give $H_{d,f}(k)\ge a(k-L-r_0)$. Excess work above the $a$ mandatory gates per such round is therefore bounded by $a(L+r_0)$. For $k$ sufficiently large, some round $h$ with $r_0<h\le r_0+a(L+r_0)+1$ costs exactly $a$ gates on the intact path.
+
+If no output has been erased through $h$, insert one round using $0+x$ to reproduce every output of that batch, with its original multiplicity. If the insertion is intact as well, the old suffix can be replayed one layer later with its full erasure budget. If the insertion loses some outputs, the surviving deficit set agrees with that of the corresponding erasure at $h$ in the original strategy, so it is good. If there was an earlier erasure, follow the original strategy up to $h$. Its state there is also good, as a successful continuation exists. Each recovery thus starts at bounded depth with some $j\le f-1$ erasures left. Its total cost is at most $2fk+C_{d,f}$ by the preceding construction. For large $k$ this is at most $H_{d,f}(k)+a$. When $f=0$ only the intact case occurs.
+
+Hence $H_{d,f}(k+1)\le H_{d,f}(k)+a$ eventually. The bounded integer $ak-H_{d,f}(k)$ is eventually nondecreasing and consequently stabilizes. This proves the claimed increment for every fixed pair $(d,f)$. The general argument supplies existence of an onset. The eight-state table gives the exact $4k-7$ formula from round four when $(d,f)=(2,1)$.
+
+\newpage
+\section{Depth of gate-minimal Mersenne chains}
+Put $N=2^k-1$, $k=2^s$. Repeatedly using $2^{2a}-1=(2^a+1)(2^a-1)$ constructs $N$ in $k+s-1$ sequential gates. Suppose a pure circuit of this size or smaller has depth $D\le k+1$. Discard unused gates, identify equal outputs, and schedule each vertex at its earliest possible layer. Every layer is nonempty, $k\le D$, and the surplus $E$ above one gate per layer is at most $s$. The input is at layer zero.
+
+\fieldheading{Compressing doublings.}
+Mark all gates in multiple-gate layers, singleton gates immediately following such layers, and the root. Also mark a singleton gate with distinct parents when the preceding layer is a singleton. For each of this last kind at layer $r$, the running maximum satisfies $M_r\le M_{r-1}+M_{r-2}\le3M_{r-2}$. Three disjoint two-layer windows of this type would give $N\le(3/4)^3 2^D<2^k-1$ for $k\ge3$. From five such windows one can select three disjoint ones by taking the earliest remaining window each time. There are at most four. Thus the number $I$ of marked gates is at most $3E+5$.
+
+All unmarked layers are singleton doublings of the preceding vertex, including a possible first doubling of the input. Partition their consecutive runs into blocks, cutting after any vertex used by a marked gate. There are at most $3I+1$ blocks: at most $I+1$ runs and at most $2I$ taps. A path that misses the end of a block misses every gate in that block. Call blocks of length at least three long.
+
+\fieldheading{Transfers between long blocks.}
+List the input, the long-block ends in order, and finally the root. Between consecutive listed vertices separated by $h$ layers, let $a$ be the number of expanded paths from the former to the latter, counting a doubling edge twice. It is computed by starting with one at the former and zero at every other available value, then replaying the intervening additions. In particular $0\le a\le2^h$. The product of these transfer counts is the number of expanded input--root paths visiting all listed vertices. In the full binary expansion of the root there are $N$ leaves. Every path missing a long end skips three entire layers, hence has length at most $D-3$. A binary tree has at most $2^{D-3}$ leaves at depths at most $D-3$. Therefore
+\[
+   \prod a/2^h\ \ge\ (N-2^{D-3})/2^D > 1/4 \qquad (k\ge3).
+\]
+
+For a transfer with $e$ surplus gates, $a<2^h$ implies $2^h-a\ge2^{\max(0,h-e-2)}$. Here is the induction used in Lean. At layer $j$ count the surplus $b$ strictly before that layer. A proper coefficient has deficit at least $2^{\max(0,j-b-2)}$. Doubling doubles the deficit. If the previous layer contained several gates, it contributes at least one to the new $b$ and one proper parent suffices. With a singleton previous layer, distinct parents include an older value at most $2^{j-2}$. Retention and the initial $0,1$ satisfy the same bound. This proves the transfer estimate.
+
+\newpage
+\section{Counting possible binary shifts}
+A transfer is exceptional if $a<2^h$. Those with $e\ge32$ number at most $E/32$, since their layer intervals are disjoint. All other exceptional factors $a/2^h$ are at most $1-2^{-34}$. For $A=2^{34}$, $(1-1/A)^A\le1/2$ by the elementary binomial inequality applied to its reciprocal. Thus $2^{35}$ such factors would give a product at most $1/4$. The number $J$ of exceptions satisfies $J\le E/32+2^{35}$.
+
+If a transfer equals $2^h$, every path into its end passes through its start: unfold the intervening arithmetic for $h$ layers. A missing start or an early termination would leave strictly fewer than $2^h$ leaves of weight one. Split the long blocks into consecutive groups separated by exceptional transfers between their ends. There are $g\le J+1$ groups. For a group of size $u$, a path may traverse only an initial segment of its long blocks. This gives at most $u+1$ choices.
+
+For each pattern of these initial segments the total length of traversed long doublings is fixed. Factor out the corresponding power of two. On collapsing doubling blocks there are at most $2^I$ paths: only marked gates can branch backwards. The short blocks have total length at most $2(3I+1)$. Hence the remaining positive coefficient for any pattern is at most $2^{7I+2}$ and has at most $7I+3$ binary ones. Carries can only decrease the sum of binary weights. Writing $u_i$ for the group sizes therefore gives
+\[
+  2^s=k=\operatorname{popcount}(N)
+  \le (7I+3)\prod_{i=1}^g(u_i+1),\qquad \sum_i u_i\le3I+1 .
+\]
+For each $u$, $u+1\le32(\lfloor u/32\rfloor+1)\le2^{5+\lfloor u/32\rfloor}$. For $s\ge2^{40}$ also $7I+3\le2^{\lfloor s/4\rfloor}$, since $I\le3s+5$ and $108x+129\le2^x$ for $x\ge16$. Taking binary logarithms gives
+\[
+ s\le \lfloor s/4\rfloor+(3I+1)/32+5g
+ \le s/4+(9s+16)/32+5(s/32+2^{35}+1)<s .
+\]
+This contradiction proves Theorem~1.3, including for circuits with unlimited parallel width. The argument supplies no sharp onset for the property.
+
+\fieldheading{An upper bound at the same deadline.}
+For $k=mq$, $m,q\ge2$, two lanes suffice for $k+m+q-3$ gates in $k+1$ rounds. Form $B=2^m-1$ by its $m$-round ladder and double $B$ continuously for $(q-1)m$ rounds. Accumulate the multiples $2^{jm}B$, $0\le j<q$, using the other lane; the last addition takes one final round. This gives $k+2\sqrt{k}-3$ for square $k$. At $k=16$, $m=q=4$ gives 21 gates. Unlike the asymptotic construction of Gashkov and Sergeev~\cite[Section~9]{gashkov}, this count specifies an explicit two-lane schedule.
+
+\newpage
+\section*{How far a shortest chain must exceed minimum depth}
+\claim{Theorem}{Let $k=2^s$, and let $D_*(k)$ be the least depth among all gate-minimal pure chains for $2^k-1$. For $s\ge2^{41}$,
+\[
+ k+\lfloor s/2^{40}\rfloor\ \le D_*(k)\le k+s-1.
+\]
+In particular $D_*(k)-k=\Theta(\log_2 k)$ along this family.}
+
+Fix $b\ge1$ and suppose a circuit of at most $k+s-1$ gates has depth $D\le k+b$ with $s\ge 2^{40}(b+1)$. Use the same marking as in Section~4. Of $6b+1$ distinct-parent windows one can select $3b+1$ disjoint ones, which would imply $N/2^D\le(3/4)^{3b+1}<(3/4)2^{-b}$. But $N/2^D\ge(1-2^{-k})2^{-b}$. Thus $I\le3E+6b+1$ with $E\le s$. Now call a block long if it contains at least $b+2$ doublings. Paths missing any long end contribute at most $2^{D-b-2}$ leaves. The product of normalized transfers is consequently greater than $2^{-(b+1)}$.
+
+There are at most $E/32$ transfers with at least 32 surplus gates. Every other exceptional factor is at most $1-2^{-34}$. A group of $2^{34}$ such factors halves the product, so the number of exceptions $J$ is at most $E/32+(b+1)2^{34}$. As before there are $g\le J+1$ groups, comprising at most $3I+1$ long blocks. The short blocks have total length at most $(b+1)(3I+1)$. The same path expansion and binary carry argument now give
+\[
+ 2^s\le B\prod_{i=1}^g(u_i+1),\qquad B=I+(b+1)(3I+1)+1.
+\]
+The threshold gives $I\le4s$ and $g\le3s/64+1$. Also $B\le(4s+2)(12s+5)\le2^{s/4}$. For the latter bound put $x=\lfloor s/16\rfloor$ and use $108x+129\le2^x$ to bound the two factors by $2^x$ and $2^{x+1}$. The group inequality of Section~5 gives
+\[
+ s\le s/4+(12s+1)/32+15s/64+5 <s.
+\]
+This excludes every such circuit. Set $b=\lfloor s/2^{40}\rfloor-1$ to get the lower bound. The depth of a shortest chain is at most its gate count, itself at most $k+s-1$ by the sequential construction. This proves the upper bound and the order of growth. The constants give sufficient thresholds.
+
+\newpage
+\section{Evidence and reproduction}
+\begin{center}\small
+\begin{tabular}{p{.27\linewidth}p{.62\linewidth}}\toprule
+Result & Verification\\\midrule
+Register separation & Lean constructs both schedules, excludes one register and checks the parent cutoff. Python exhausts the bounded and unrestricted state sets. Section~2 proves their coverage and stationarity.\\[3pt]
+Announced erasures & Lean proves the full adaptive-game optimum for $d=1$, all $k,f$. It checks the reduced game at $(d,f)=(2,1)$ and the final bounded-credit lemma for arbitrary rates. Section~3 proves the game reduction and the general insertion argument.\\[3pt]
+Depth of shortest chains & Lean verifies both constructions, transfer deficit, short-leaf and group inequalities, and the two final contradictions under the stated counting hypotheses. Sections~4--5 prove the circuit decomposition and the path-to-weight bound on paper.\\[3pt]
+$65535$ in 17 rounds & The 21-gate construction is formal. An independent C search excludes every pure schedule of at most 20 gates.\\\bottomrule
+\end{tabular}\end{center}
+
+For the last search discard unused vertices. In a pure chain every operand is strictly smaller than its sum. Sort the distinct values and assign each its earliest possible depth over pairs in the prefix. Keeping the earliest depth for a given value dominates all later choices. The search tests every final pair and prunes a prefix if even doubling its maximum at each remaining gate falls short. An intermediate vertex at depth seventeen cannot feed the target. With budget 20 it visits 4,787,162,794 prefixes. Its negative answer, together with the construction, gives the exact finite optimum. No assumption about the exact sequential length enters the large-parameter theorem.
+
+The topic README lists the reproduction commands. The register checker compares full state maps, independently of iteration or hash order. Lean~4.28.0 checks the components in the table. The paper supplies the abstraction argument for storage and the graph decomposition in Sections~4--5. We chose $2^{40}$ to keep the numerical inequalities simple.
+
+Prior work treats register limits~\cite{parker,sauer}, concurrent error detection on a ladder~\cite{zhou}, parallel powering~\cite{noecker,gashkov} and optimization of depth and size for individual inputs~\cite{vos}. Our search did not locate these three parameter statements in the sources reviewed. AI assistance was used for the mathematical draft, code and formalization.
+\begingroup\small\biblio\endgroup
+\end{document}

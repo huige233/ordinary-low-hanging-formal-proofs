@@ -11,6 +11,20 @@
 
 第二行在第四轮同时做 `8−1` 和 `8+8`，第五轮做 `16+7`。证明与复算使用整数系数。固定有限群中允许按点阶约化的算法属于另一个成本模型。例如若 $P$ 的阶为 23，目标 $23P$ 已知为单位元。
 
+## 寄存器、任意次数的丢失与最短链深度
+
+[三项无穷族的中文论文](paper/resources-zh.pdf) · [English companion paper](paper/resources-en.pdf) · [核查记录](records/priority-zh.md#三个资源问题)
+
+| 资源约束 | 一般结果 | 核验 |
+| --- | --- | --- |
+| 双通道、输入免费常驻、轮末保留的中间点数为寄存器数 | 对每个 $t\ge4$，在最少的 $t+6$ 轮算 $37\cdot2^t+3$，一个寄存器无法完成，两个恰用 $t+9$ 门，任意三个及以上恰用 $t+8$ 门。即使存储和通道均不限，仍需 $t+8$ 门，两种门集均成立。取 $t=4$ 即 $595P$ 的十三门和十二门。$t=3$ 的纯加、双通道特例用两、三寄存器分别为十二、十一门。 | [Lean 构造、单寄存器不可达及父节点界](lean/Chains/Registers.lean) · [Python 有限不变量](scripts/register_family.py)。不限存储时只有一道额外门可用；用掉后只需跟踪仍可能成为大和父节点的格子。完整状态集在第十七层稳定，共 804 个状态。 |
+| 全程可丢失至多 $f$ 个新输出，可在同一轮丢多个，轮末知道位置 | 对所有 $k\ge2,f\ge0$，最少的 $k$ 轮内保证算出 $2^k-1$ 的最坏最优门数为 $(f+1)(2k-2)$，纯加和加减相同。例如四轮算 $15P$，容许两次丢失时恰用十八门。对 $2^k-2$，允许一次丢失时从 $k=4$ 起恰用 $4k-7$ 门，$k=3$ 用六门。 | [Mersenne 完整自适应博弈与双向证明](lean/Chains/MultipleErasure.lean)；[亏损二的八状态博弈](lean/Chains/Erasure.lean)。论文第 3 节给出八状态归约，[整数博弈](scripts/erasure_game.py)独立复算小参数。 |
+| 纯加、任意宽度，要求门数全局最少 | 取 $k=2^s$，令 $D_*(k)$ 为所有门数最少的 $2^k-1$ 链中可达到的最小深度。对 $s\ge2^{41}$，有 $k+\lfloor s/2^{40}\rfloor\le D_*(k)\le k+s-1$。故最少额外轮数为 $\Theta(\log_2 k)$。另在 $s\ge2^{40}$ 时，容许多一轮也严格超过 $k+s-1$ 门。 | [Lean 构造与路径计数引理](lean/Chains/MersenneSlack.lean)。论文第 4、5 节证明电路的切分和路径到二进制位重的估计。所列常数给出充分阈值。 |
+
+$65535P$ 在十七轮内用纯加恰需二十一门。一般地，对 $k=mq$、$m,q\ge2$，双通道在 $k+1$ 轮计算 $2^k-1$ 至多用 $k+m+q-3$ 门。取 $m=q=4$ 得上界。[穷举程序](scripts/mersenne17.c)遍历 4,787,162,794 个前缀，排除了任意宽度至多二十门的纯加调度。
+
+在同一无限宽、无限存储模型中，**每固定一对 $d>0,f\ge0$**，保证算出 $2^k-d$ 的最坏最优门数 $H_{d,f}(k)$ 最终每轮恰增 $2(f+1)$。完整分支必须使零亏损和至少一个正亏损都能经受 $f$ 次丢失。长调度中必能插入一个恰花 $2(f+1)$ 门的轮次；一旦较早发生丢失，剩余预算下降，恢复的成本至多 $2fk+O_{d,f}(1)$。一般阈值在此以存在性给出。[论文第 3 节的组合证明](paper/resources-zh.pdf) · [Lean 有界单调引理](lean/Chains/Erasure.lean)
+
 ## 极值定理
 
 取 $2^{k-1}<n\le 2^k$。每轮可读取此前保留的全部结果，允许 $a+b$ 或正差 $a-b$。倍点计一次，取负免费。宽度是同轮的最多运算数，工作量是所有轮的运算数之和。重复计算也计费，最优程序总能删去重复项。由于第 $r$ 轮后每个系数至多为 $2^r$，至少需要 $k$ 轮。下表的构造均只需两个群运算通道，下界对任意宽度成立。
@@ -85,6 +99,20 @@ $K$ 给出可计算的充分阈值。下表的**最早稳定深度**由 Python �
 
 从本专题目录运行。Lean 固定为 4.28.0，只用标准发行版。Python 脚本只用标准库。
 
+本次三个课题共向 `Audit.lean` 增加 18 项，连同原有 32 项共 50 项。寄存器和丢失博弈的独立复算命令如下。
+
+```powershell
+python -B scripts/register_family.py
+python -B scripts/erasure_game.py
+```
+
+十七轮下界的完整搜索需要支持 C99 的优化编译器。以下命令适用于 Visual Studio 的 Developer PowerShell，输出放入临时目录。
+
+```powershell
+cl /nologo /O2 scripts/mersenne17.c "/Fo:$env:TEMP/mersenne17.obj" "/Fe:$env:TEMP/mersenne17.exe"
+& "$env:TEMP/mersenne17.exe"
+```
+
 ```powershell
 cd lean
 lake build
@@ -94,7 +122,7 @@ python scripts/check_chains.py
 python scripts/check_edwards.py
 ```
 
-[加减链脚本](scripts/check_chains.py)独立枚举前四轮的可达集合，再从所需输出倒推父节点集合。在目标仍能沿用或取正差的轮次，脚本完整枚举这些选择。纯加和加减各按宽度二、无限宽运行，覆盖 $2\le n\le32$、第六轮的亏损 $1$ 至 $31$，以及第七至十一轮的亏损 $1$ 至 $33$。无限宽复算从六轮精确成本生成归纳下界，运行 `python scripts/check_chains.py --print-certificate` 可逐行对照 Lean 的十六进制表。[坐标脚本](scripts/check_edwards.py)在 $\mathbb F_{17}$、$d=3$ 的曲线上核对 512 次有符号点加。[公理审计](lean/Audit.lean)列出 32 项定理的传递公理依赖。首次编译五轮前缀的有限证书需要几分钟。
+[加减链脚本](scripts/check_chains.py)独立枚举前四轮的可达集合，再从所需输出倒推父节点集合。在目标仍能沿用或取正差的轮次，脚本完整枚举这些选择。纯加和加减各按宽度二、无限宽运行，覆盖 $2\le n\le32$、第六轮的亏损 $1$ 至 $31$，以及第七至十一轮的亏损 $1$ 至 $33$。无限宽复算从六轮精确成本生成归纳下界，运行 `python scripts/check_chains.py --print-certificate` 可逐行对照 Lean 的十六进制表。[坐标脚本](scripts/check_edwards.py)在 $\mathbb F_{17}$、$d=3$ 的曲线上核对 512 次有符号点加。[公理审计](lean/Audit.lean)列出各定理的传递公理依赖。首次编译五轮前缀的有限证书需要几分钟。
 
 [稳定阈值脚本](scripts/stability_onset.py)给出纯加、加减两种模型从哪个深度起逐轮增二。默认无限宽，传 `--width 2` 可查双通道，`--threshold-only` 直接返回通用充分阈值。精确搜索的规模随亏损增长。复算第 8 节的表可运行：
 
